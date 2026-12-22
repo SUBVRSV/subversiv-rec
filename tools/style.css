@@ -137,8 +137,8 @@ header,header.on,.sub-page header,.home header{background:none;height:96px;trans
 header:before{content:"";position:absolute;inset:0 0 -34px;z-index:-1;pointer-events:none;background:linear-gradient(#000 0,#000c 55%,#0000);opacity:0;transition:opacity .25s}header.on:before,.sub-page header:before{opacity:1}
 .hero{margin-top:0}
 @media(min-width:861px){
-nav#nav{gap:clamp(10px,2.3vw,45px);font-size:clamp(15px,1.02vw,20px);letter-spacing:1px}
-#nav>a,.dd>button,#nav a[aria-current]{display:flex;align-items:center;height:50px;padding:0 8px;box-shadow:none;align-self:auto;color:#fff;text-decoration:none!important;line-height:20px}
+nav#nav{gap:clamp(10px,2.3vw,45px);font-size:clamp(13.5px,.89vw,17.5px);letter-spacing:1px}
+#nav>a,.dd>button,#nav a[aria-current]{display:flex;align-items:center;height:44px;padding:0 8px;box-shadow:none;align-self:auto;color:#fff;text-decoration:none!important;line-height:20px}
 #nav>a:hover,.home #top:not(.on) #nav>a:hover,.dd:hover>button,.dd>button:hover,.dd>button[aria-expanded=true]{background:var(--red);color:#fff;text-decoration:none}
 .dd>span{left:0;padding:0;min-width:200px;background:none}
 .dd>span a,.dd>span a:last-child{padding:14px 12px;border:0;background:#000c;font-size:clamp(13px,.82vw,16px);line-height:16px;white-space:nowrap}.dd>span a:hover,#nav .dd>span a:hover{background:var(--red);color:#fff}
