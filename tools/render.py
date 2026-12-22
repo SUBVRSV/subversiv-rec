@@ -29,7 +29,19 @@ def header(): return '''<a class="skip" href="#main">Skip to content</a><header 
 def footer(): return '''<footer><div class="soc">%s</div><div class="fb"><img src="%s" width="40" height="40" alt=""><p>Copyright © 2002-2026 SUBVERSIV*REC / OFFBEAT*NET</p><p><a href="{{u:imprint/}}">Impressum</a> <a href="{{u:privacy/}}">Datenschutz</a></p></div></footer>
 <div id="search" role="dialog" aria-modal="true" aria-label="Search the archive" hidden><div class="sbox"><label for="q">Search artists, releases, tracks or catalogue numbers</label><input id="q" type="search" autocomplete="off" placeholder="e.g. Bleubird"><button id="sclose">Close</button><div id="res" aria-live="polite"></div></div></div>'''%(''.join('<a href="%s">%s</a>'%(u,svg(d,n)) for n,u,d in SOC),LOGO())
 PG={}
-def page(path,title,desc,body,cls=''): PG[path]=dict(title=title,desc=desc,body=body,cls=cls)
+def me(b,path):
+    "links the name XNDL in running text to the artist page"
+    if path=='artist/xndl/': return b
+    st=[];o=[]
+    for t in re.split(r'(<[^>]+>)',b):
+        if t.startswith('<'):
+            m=re.match(r'<(/?)(a|button|h1|script|style|svg|label)\b',t)
+            if m: st.pop() if m[1] and st else (None if m[1] else st.append(m[2]))
+            o.append(t)
+        else: o.append(t if st else re.sub(r'(?<![\w@/.])XNDL(?!\w)','<a class="me" href="{{u:artist/xndl/}}">XNDL</a>',t))
+    return ''.join(o)
+def page(path,title,desc,body,cls=''):
+    body=me(body,path); PG[path]=dict(title=title,desc=desc,body=body,cls=cls)
 def h1(t,sub=''): return '<h1 class="big ttl"><span>%s</span></h1>'%t+(('<p class="sub">%s</p>'%sub) if sub else '')
 def pv(src,key): return '<img src="%s" alt="" loading="lazy" decoding="async">'%im(src,key,1280,78,480,55)
 def emb(attr,ti,img,verb,site,url): 
@@ -116,10 +128,16 @@ page('arts/','SŪBVRSV*RTS','Audio-visual infiltration: artworks by XNDL.',h1('S
 page('flyers/','Flyers & artwork','Flyers, banners and artwork from the archive.',h1('Flyers &amp; artwork')+gal('03_Flyer-Artwork','flyers'))
 page('people/','People','Photos from the SUBVERSIV*REC. years.',h1('People','Thanks to all of you for the good times and all the memories… in the end that´s all what remains')+gal('04_People','people'))
 # ---- news
+THUMB={'hacked':'Bilder/10_Instagram-Artworks/01-vobis-numquam-subditus-ero.webp','new-project-with-drunken-child':ROOT+'yt/zQvHKRaMbt4.jpg','offbeaters-website':'Bilder/10_Instagram-Artworks/24-subvrsv-gentlemen.webp','subversiv-rec-on-spotify':'Bilder/10_Instagram-Artworks/19-headphones.webp','offbeats-update-june':'Bilder/10_Instagram-Artworks/02-subvrsv-propaganda.webp'}
+for _p in P.values():
+    for _k,_v in THUMB.items():
+        if _p['slug'].startswith(_k): _p['cover']=_v;print('news image',_p['slug'])
+for _p in P.values():
+    if 'STOICH-1st-demo' in str(_p.get('cover')): _p['cover']='Bilder/10_Instagram-Artworks/10-stoich-record-heads.webp'
 NEWS=[2534,2402,1962,1839,1762,1737,1722,2203,1690,1644,973,977,1706]
 def ncard(i,lv='h2'):
     p=P[i];tx_=re.sub(r'\s+',' ',re.sub('<[^>]+>',' ',paras(p['intro'].split('Platforms:')[0].split('You can find')[0])));tx_=html.unescape(tx_).strip().replace('idiots.What','idiots. What');s=tx_[:330];s=s[:s.rfind(' ')]+'…' if len(tx_)>330 else s
-    return '<article class="nc"><a href="{{u:news/%s/}}" tabindex="-1" aria-hidden="true"><span class="nimg"><img src="%s" alt="" loading="lazy"></span></a><%s><a href="{{u:news/%s/}}">%s</a></%s><p>%s</p><a class="more" href="{{u:news/%s/}}" aria-label="Read more: %s">Read more</a></article>'%(p['slug'],cov(p['cover']),lv,p['slug'],E_(p['title']),lv,E_(s),p['slug'],E_(p['title']))
+    return '<article class="nc"><a href="{{u:news/%s/}}" tabindex="-1" aria-hidden="true"><span class="nimg"><img class="bl" src="%s" alt="" loading="lazy"><img src="%s" alt="" loading="lazy"></span></a><%s><a href="{{u:news/%s/}}">%s</a></%s><p>%s</p><a class="more" href="{{u:news/%s/}}" aria-label="Read more: %s">Read more</a></article>'%(p['slug'],cov(p['cover']),cov(p['cover']),lv,p['slug'],E_(p['title']),lv,E_(s),p['slug'],E_(p['title']))
 page('news/','News','News from SUBVERSIV*REC., XNDL and STOICH.',h1('The News')+'<div class="n3">%s</div>'%''.join(ncard(i) for i in NEWS))
 for i in NEWS:
     p=P[i];tx=p['intro'].replace('idiots.What','idiots. What')
@@ -135,7 +153,7 @@ page('about/','About','About the label SUBVERSIV*REC. and the Offbeat Network.',
 +fit('','We do not pursue any','commercial purposes and','do not sell goods or services','via this platform.')+'''<p class="s">Furthermore, we do not receive any advertising revenue, sponsoring or other revenue sharing.</p>'''+fit('','We have also no interest in it!')
 +fit('r','This website','simply exists…','because we can.','Thanks for sharing!')+'</div>')
 page('imprint/','Impressum','Impressum',h1('Impressum')+'<div class="txt"><p>SUBVRSV*RTS<br><a href="mailto:info@subvrsv.de">info@subvrsv.de</a></p><p>Privates, nicht kommerzielles Archiv und Blog von XNDL über das Label SUBVERSIV*REC. Auf dieser Website wird nichts verkauft.</p></div>')
-page('privacy/','Datenschutz','Datenschutzerklärung',h1('Datenschutz')+'<div class="txt"><h2>Verantwortlich</h2><p>SUBVRSV*RTS<br><a href="mailto:info@subvrsv.de">info@subvrsv.de</a></p><h2>Hosting</h2><p>Diese Website wird bei GitHub Pages gehostet, einem Dienst der GitHub Inc. Beim Aufruf verarbeitet GitHub technisch notwendige Daten wie die IP-Adresse.</p><h2>Cookies und Statistik</h2><p>Diese Website setzt keine Cookies und verwendet keine Statistikdienste. Schriften und Bilder werden von dieser Website selbst geladen.</p><h2>Videos und Musik</h2><p>Videos von YouTube und Player von Bandcamp werden erst geladen, wenn du sie anklickst. Dann werden Daten wie deine IP-Adresse an den jeweiligen Anbieter übertragen.</p></div>')
+page('privacy/','Datenschutz','Datenschutzerklärung',h1('Datenschutz')+'<div class="txt"><h2>Verantwortlich</h2><p>SUBVRSV*RTS<br><a href="mailto:info@subvrsv.de">info@subvrsv.de</a></p><h2>Hosting</h2><p>Diese Website liegt bei GitHub Pages, einem Dienst der GitHub Inc. in den USA. Beim Aufruf speichert GitHub deine IP-Adresse aus Sicherheitsgründen. Dabei können Daten in die USA übertragen werden. SUBVRSV*RTS hat keinen Zugriff auf diese Protokolle, wie lange sie gespeichert werden, legt GitHub fest. Mehr dazu in der <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>.</p><p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO, das berechtigte Interesse an einer sicheren und erreichbaren Website.</p><h2>Kein Tracking, keine Formulare</h2><p>Diese Website setzt keine Cookies, verwendet keine Statistik- oder Trackingdienste und hat keine Formulare. SUBVRSV*RTS speichert keine Daten über Besucher. Schriften und Bilder werden von dieser Website selbst geladen, auch die Bilder aus Instagram.</p><p>Damit der Zurück-Knopf wieder zur gleichen Stelle führt, merkt sich dein Browser Position und Filter einer Liste. Das bleibt auf deinem Gerät und wird mit dem Schließen des Tabs gelöscht.</p><h2>Videos und Musik</h2><p>Videos von YouTube (Google) und Player von Bandcamp werden erst geladen, wenn du sie anklickst. Dann werden Daten wie deine IP-Adresse an den jeweiligen Anbieter übertragen, auch in die USA, und der Anbieter kann eigene Cookies setzen. Rechtsgrundlage ist deine Einwilligung durch den Klick, Art. 6 Abs. 1 lit. a DSGVO. Ohne Klick wird nichts übertragen. Es gelten die Datenschutzerklärungen von <a href="https://policies.google.com/privacy">Google</a> und <a href="https://bandcamp.com/privacy">Bandcamp</a>.</p><h2>E-Mail</h2><p>Wenn du eine E-Mail schreibst, werden deine Angaben nur genutzt, um dir zu antworten.</p><h2>Deine Rechte</h2><p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Eine Einwilligung kannst du jederzeit für die Zukunft widerrufen. Du kannst dich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren.</p></div>')
 # ---- home
 cr=lambda f:SRC+'Bilder/09_Seitenelemente/'+f
 al=[r for r in R if r['id']=='stoich-total-rejection-of-pleasure'][0];lp=[r for r in R if r['id']=='stoich-rejection-of-pleasure-lp'][0]
@@ -144,7 +162,7 @@ home='''<h1 class="vh">SUBVERSIV*REC.</h1><section class="hero"><video autoplay 
 <section class="wrap"><h2 class="big">audio-visual infiltration</h2>%s</section>
 <section class="what"><span class="tri"></span><img class="dude" src="%s" alt="A person in a red hoodie reaches out a hand"><div class="wrap"><h2 class="big">SUBVERSIV*REC.</h2><hr><img class="tag" src="%s" width="228" height="103" alt="subversiv records tag"><h3>What?</h3><p>„SUBVERSIV*REC. was founded as an abstract hip hop and experimental music label in 2002 by XNDL and MATT (Vinylkingz Record Store).</p><p>The label has been releasing the „who-is-who“ of the underground &amp; abstract hip hop scene at that time. Underground artists and collectives like Anticon, Project Blowed, Plague Language and artists like Busdriver, Buck65, The Grouch, Astronautalis, The Shapeshifters and many more…</p><p>2007 the label was officially closed“</p><p class="cta"><a class="btn" href="{{u:releases/}}">%d releases</a><a class="btn" href="{{u:artists/}}">%d artists</a></p></div></section>
 <section class="wrap ig"><h2 class="big">Instagram´ism</h2><div class="g4">%s</div><p class="c"><a class="btn" href="https://www.instagram.com/xndl/">Follow @xndl on Instagram</a></p></section>
-<section class="album"><img class="bg" src="%s" alt=""><span class="dots"></span><div class="wrap"><h2 class="big">First STOICH album</h2><p class="big w">[Drunken Child &amp; XNDL]</p><div class="two">%s%s</div></div></section>'''%(im(ROOT+'poster.jpg','img/poster.webp',960,70,640,40),''.join(ncard(i,'h3') for i in(2534,2402,1962)),yt('utmkabxIDl8','XNDL - Antestor'),im(cr('dude8-crop-sv.webp'),'img/dude.webp',930,85,700,70),im(SRC+'Bilder/08_Records/subversiv-logo-trans.webp','img/tag.webp',228,90),len(R),len(ART),''.join('<a href="%s"><img src="%s" alt="%s" loading="lazy"></a>'%(u,im(ROOT+'ig/%d.webp'%(k+1),'img/ig%d.webp'%(k+1),640,80,300,55),E_(t_)) for k,(u,t_) in enumerate(IG)),im(cr('erik-muller-zrfD9aVUVsU-unsplash-1.webp'),'img/hall.webp',1000,75,800,50),tile(al),tile(lp))
+<section class="album"><img class="bg" src="%s" alt=""><span class="dots"></span><div class="wrap"><h2 class="big">First STOICH album</h2><p class="big w">[Drunken Child &amp; XNDL]</p><div class="two">%s%s</div></div></section>'''%(im(ROOT+'poster.jpg','img/poster.webp',960,70,640,40),''.join(ncard(i,'h3') for i in(2534,2402,1962)),yt('utmkabxIDl8','XNDL - Antestor'),im(cr('dude8-crop-sv.webp'),'img/dude.webp',930,85,700,70),im(SRC+'Bilder/08_Records/subversiv-logo-trans.webp','img/tag.webp',228,90),len(R),len(ART),''.join('<a style="--r:%.4f" href="%s"><img src="%s" alt="%s" loading="lazy"></a>'%((lambda z:z[0]/z[1])(Image.open(ROOT+'ig/%d.webp'%(k+1)).size),u,im(ROOT+'ig/%d.webp'%(k+1),'img/ig%d.webp'%(k+1),640,80,300,55),E_(t_)) for k,(u,t_) in enumerate(IG)),im(cr('erik-muller-zrfD9aVUVsU-unsplash-1.webp'),'img/hall.webp',1000,75,800,50),tile(al),tile(lp))
 page('','SUBVERSIV*REC.','Archive of the abstract hip hop label SUBVERSIV*REC., founded in 2002 by XNDL and Matt. Releases, artists, music and artwork.',home,'home')
 # ---- search index
 IX=[]

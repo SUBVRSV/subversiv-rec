@@ -40,7 +40,7 @@ def site():
         if f.endswith('.html'):
             s=open(OUT+f).read();assert '{{' not in s,f
             for u in re.findall(r'(?:href|src|poster|data-src)="([^"#]+?)"',s):
-                if re.match(r'https?:',u):continue
+                if re.match(r'https?:|mailto:',u):continue
                 u=u.split('?')[0]
                 q=os.path.normpath(os.path.join(os.path.dirname(f),u));q=(q+'/index.html').replace('./','',1) if u.endswith('/') else q
                 if q not in files: bad+=1;print('BROKEN',f,u)
