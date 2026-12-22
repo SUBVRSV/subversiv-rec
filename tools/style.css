@@ -117,6 +117,8 @@ body:has(#bar:not([hidden])) #up{bottom:calc(var(--bar,90px) + 16px)}
 @media(min-width:861px){.wide .az{width:min(1144px,100% - 40px);margin-inline:auto}}
 .pl{background:none;border:1px solid #fff9}.pl:before{left:16px;top:13px;border-width:8px 0 8px 12px;border-left-color:#fff}.pl.play:before{left:14px;top:13px;border:solid #fff;border-width:0 4px;width:14px;height:16px;box-sizing:border-box}.pl:hover,.pl.play{background:var(--red);border-color:var(--red)}
 @media(max-width:860px){.letters .jus,.letters .s{text-align:left}}
+.back{position:sticky;top:96px;z-index:30;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px 0 14px;margin:-20px 0 22px;background:#000c;border:1px solid #fffc;border-radius:22px}.back:hover{background:var(--red);border-color:var(--red)}
+.back i{width:9px;height:9px;border:solid #fff;border-width:0 0 2px 2px;transform:rotate(45deg)}
 /* footer */
 .soc{background:var(--red);color:#000;display:flex;justify-content:center;gap:clamp(30px,8vw,110px);padding:34px 20px}.soc svg{width:52px;height:52px;display:block}.soc a:hover{color:#fff}
 .fb{display:flex;align-items:center;gap:24px;width:min(1140px,100% - 40px);margin:auto;padding:22px 0;font-size:12px}.fb p{margin:0}.fb p:last-child{margin-left:auto}.fb a{padding:12px 0 12px 20px}.fb a:hover{color:var(--red)}

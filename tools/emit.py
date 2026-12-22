@@ -2,6 +2,10 @@ from render import *
 from concurrent.futures import ThreadPoolExecutor
 css=open(ROOT+'tools/style.css').read();js=open(ROOT+'tools/app.js').read()
 F=ROOT+'npm/node_modules/@fontsource/';fonts=re.findall(r'FONT/([\w-]+\.woff2)',css);fp=lambda f:F+('anton' if f[0]=='a' else 'cousine')+'/files/'+f
+def back(path):
+    s=path.strip('/').split('/')
+    n={'artist':('artists/','All artists'),'release':('releases/','All releases'),'news':('news/','All news')}.get(s[0]) if len(s)==2 else None
+    return '<a class="back" href="{{u:%s}}"><i></i><span>%s</span></a>'%n if n else ''
 def enc_(src,mx,q):
     a=Image.open(src);a=a.convert('RGBA' if a.mode in('RGBA','LA','P') else 'RGB');a.thumbnail((mx,mx),Image.LANCZOS);b=io.BytesIO();a.save(b,'WEBP',quality=q,method=4);return b.getvalue()
 import hashlib
@@ -17,7 +21,7 @@ def site():
     w('video/clown.mp4',open(ROOT+'clown.mp4','rb').read())
     for f in have: w('audio/'+f,open(ROOT+'audio/'+f,'rb').read())
     def doc(path,g,depth):
-        rel='../'*depth;x=header()+'<main id="main">'+g['body']+'</main>'+footer()
+        rel='../'*depth;x=header()+'<main id="main">'+back(path)+g['body']+'</main>'+footer()
         if not path: x=x.replace('{{u:}}','./')
         x=re.sub(r'\{\{u:([^}]*)\}\}',lambda m:(rel+m[1]) or './',x);x=re.sub(r'\{\{[im]:([^}]*)\}\}',lambda m:rel+m[1],x)
         x=x.replace('href="%s"'%(rel+path),'href="%s" aria-current="page"'%(rel+path)) if path else x
