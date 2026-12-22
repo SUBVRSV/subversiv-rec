@@ -4,6 +4,8 @@ css=open(ROOT+'tools/style.css').read();js=open(ROOT+'tools/app.js').read()
 F=ROOT+'npm/node_modules/@fontsource/';fonts=re.findall(r'FONT/([\w-]+\.woff2)',css);fp=lambda f:F+('anton' if f[0]=='a' else 'cousine')+'/files/'+f
 def enc_(src,mx,q):
     a=Image.open(src);a=a.convert('RGBA' if a.mode in('RGBA','LA','P') else 'RGB');a.thumbnail((mx,mx),Image.LANCZOS);b=io.BytesIO();a.save(b,'WEBP',quality=q,method=4);return b.getvalue()
+import hashlib
+VER=hashlib.sha1((css+js+json.dumps(IX)).encode()).hexdigest()[:8]
 def site():
     shutil.rmtree(OUT,ignore_errors=True)
     def w(p,d):
@@ -19,7 +21,7 @@ def site():
         if not path: x=x.replace('{{u:}}','./')
         x=re.sub(r'\{\{u:([^}]*)\}\}',lambda m:(rel+m[1]) or './',x);x=re.sub(r'\{\{[im]:([^}]*)\}\}',lambda m:rel+m[1],x)
         x=x.replace('href="%s"'%(rel+path),'href="%s" aria-current="page"'%(rel+path)) if path else x
-        return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>%s</title><meta name="description" content="%s">%s<meta property="og:title" content="%s"><meta name="theme-color" content="#000000"><link rel="icon" href="%simg/logo.webp"><link rel="stylesheet" href="%sassets/style.css"></head><body class="%s">%s<script>window.SVURL=p=>"%s"+p</script><script src="%sassets/search.js"></script><script src="%sassets/app.js"></script></body></html>'%(E_(g['title']+('' if not path else ' | SUBVERSIV*REC.')),E_(g['desc']),'<meta name="robots" content="noindex">' if WIP else '',E_(g['title']),rel,rel,g['cls'] or 'sub-page',x,rel,rel,rel)
+        return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>%s</title><meta name="description" content="%s">%s<meta property="og:title" content="%s"><meta name="theme-color" content="#000000"><link rel="icon" href="%simg/logo.webp"><link rel="stylesheet" href="%sassets/style.css?v=VER_"></head><body class="%s">%s<script>window.SVURL=p=>"%s"+p</script><script src="%sassets/search.js?v=VER_"></script><script src="%sassets/app.js?v=VER_"></script></body></html>'.replace('VER_',VER)%(E_(g['title']+('' if not path else ' | SUBVERSIV*REC.')),E_(g['desc']),'<meta name="robots" content="noindex">' if WIP else '',E_(g['title']),rel,rel,g['cls'] or 'sub-page',x,rel,rel,rel)
     for p,g in PG.items(): w(p+'index.html',doc(p,g,p.count('/')))
     nf=dict(title='Page not found',desc='',cls='',body=h1('404','This page does not exist. Use the search or go back to the start page.')+'<p class="c"><a class="btn" href="{{u:}}">Start page</a></p>')
     w('404.html',doc('404',nf,0))
@@ -35,6 +37,7 @@ def site():
             s=open(OUT+f).read();assert '{{' not in s,f
             for u in re.findall(r'(?:href|src|poster|data-src)="([^"#]+?)"',s):
                 if re.match(r'https?:',u):continue
+                u=u.split('?')[0]
                 q=os.path.normpath(os.path.join(os.path.dirname(f),u));q=(q+'/index.html').replace('./','',1) if u.endswith('/') else q
                 if q not in files: bad+=1;print('BROKEN',f,u)
     print('files',len(files),'broken',bad,'MB',round(sum(os.path.getsize(OUT+f) for f in files)/1e6,1),'without audio',round(sum(os.path.getsize(OUT+f) for f in files if not f.startswith('audio'))/1e6,1))

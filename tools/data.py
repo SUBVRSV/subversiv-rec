@@ -46,30 +46,30 @@ REL = {
 2156:("XNDL","16bit",2005,"SV|OB/010/2005","release/555888"),
 2135:("Various","Offbeats 3.0",2006,"SV|ZH/011/2006","release/674456"),
 2153:("Gunporn","Pretty, Pretty, Please (Japan Edition)",2006,"SV|UV/001/2006","release/1171782"),
-2289:("STOICH","Official Live Bootleg",2022,"SV|046/2022",None),
-2284:("STOICH","Instrumentals #1",2022,"SV|047/2022",None),
+2289:("STOICH","Official Live Bootleg",2022,"SV|046/2022","release/24014993"),
+2284:("STOICH","Instrumentals #1",2022,"SV|047/2022","release/24358196"),
 2281:("XNDL","Songs I Really Don't Care About",2007,"CD/DIGITAL/001/2007","release/1149910"),
 2278:("XNDL","Bewusstlos",2008,"C*D|002|03/08","release/1282098"),
 2275:("XNDL","Orgelstunde",2009,"C*D|003|03/08","release/2060130"),
 2271:("XNDL","MMXIV",2014,"C*D|004|12/15","release/6504312"),
 2265:("Elektrojudas & XNDL","Elektrojudas / XNDL",2014,"C*D/AC I LP I 004","release/6647174"),
-2386:("Various","Ponowai Flora Sampler",None,"",None),
-2382:("Various","Intrication",None,"",None),
-2378:("Various","Imputed",None,"",None),
-2375:("Chryso & Edward Atlantis","Lipstick Of The Reddest Color",None,"",None),
-2372:("Various","Goose Bumps 4.0",None,"",None),
-2370:("Various","Goose Bumps Vol. 3",None,"",None),
-2364:("Various","Memory",2010,"mism04",None),
-2354:("Various","Hold Yr Tongue",None,"",None),
-2351:("Brzowski","Blooddrive Vol. 2",None,"",None),
-2348:("Various","The Heart On The Right Spot",None,"",None),
+2386:("Various","Ponowai Flora Sampler",None,"","release/1295119"),
+2382:("Various","Intrication",2014,"","release/5488001"),
+2378:("Various","Imputed",2013,"","release/4526421"),
+2375:("Chryso & Edward Atlantis","Lipstick Of The Reddest Color",2013,"","release/4555858"),
+2372:("Various","Goose Bumps 4.0",2010,"","release/2610500"),
+2370:("Various","Goose Bumps Vol. 3",2009,"","release/2004482"),
+2364:("Various","Memory",2010,"mism04","release/2193015"),
+2354:("Various","Hold Yr Tongue",2008,"","release/1839084"),
+2351:("Brzowski","Blooddrive Vol. 2",2008,"","master/1103455"),
+2348:("Various","The Heart On The Right Spot",2007,"","release/1135438"),
 2344:("Soda","Feat. Soda",2007,"AR06","release/1162369"),
-2340:("The Mole","Mutamigradaptation",2006,"",None),
-2337:("Various","Calderas Of Mind",None,"",None),
-2334:("Various","Best Friends",None,"",None),
-2328:("Various","Wisdom In Chains",2004,"HHV006 / PMC001",None),
-2314:("Various","Dark Rooms",2002,"",None),
-2311:("Various","Tightclub 3",2001,"",None),
+2340:("The Mole","Mutamigradaptation",2006,"","master/296386"),
+2337:("Various","Calderas Of Mind",2006,"","release/722579"),
+2334:("Various","Best Friends",2006,"","release/650185"),
+2328:("Various","Wisdom In Chains",2004,"HHV006 / PMC001","release/557015"),
+2314:("Various","Dark Rooms",2002,"","master/339300"),
+2311:("Various","Tightclub 3",2001,"","release/4216207"),
 }
 D="release/"
 EXTRA=[
@@ -81,14 +81,14 @@ dict(key="stoich-total-rejection-of-pleasure",cat="sv",artist="STOICH",title="To
  det=[("Label","subversiv*rec"),("Format","CD and Cassette, Album, Limited Edition"),("Released","2023")],
  intro="The first full album by STOICH on CD and cassette. Vocals by DRUNKEN CHILD, production by XNDL.",
  tracks=["1 Million Masks","2 Time Lapse","3 Mystics (Tape Version)","4 Bread Crumbs To Empathy","5 Poison feat. StapleMouth","6 Abracadabra","7 Rejection Of Pleasure","8 Circus (Bonus Track)","9 Down South","10 The Long Road","11 One Of Them","12 Medieval Times","13 The Intromental","14 Legba","15 SD Alley feat. Gelly F1sh","16 Counting Pennies","17 Sunrise Over Tijuana"]),
-dict(key="gunporn-xndl-instrumentals",cat="sv",artist="Gunporn / XNDL",title="Pretty, Pretty, Please Instrumentals",year=2005,no="SV|OB/009/2005",dg=D+"363327",cover=None,
+dict(key="gunporn-xndl-instrumentals",cat="sv",artist="Gunporn / XNDL",title="Pretty, Pretty, Please Instrumentals",year=2005,no="SV|OB/009/2005",dg=D+"363327",cover="/home/claude/sv/covers/gunporn-instr.jpg",
  det=[("Label","subversiv*rec"),("Format","CDr"),("Released","2005")],intro="",
  tracks=["01 Sun Up, Gun Down","02 Rappity Rap Rap","03 Pretty, Pretty, Please","04 Deaf People Dance","05 Sandcastle Carnage","06 Dawgville","07 My Cunt Tree Tis Of Thee","08 It´s Funny Cus It´s True","09 Safe And Away","10 U Get On My Tits","11 Go West","12 Aliens","13 Loungin´4 Life"]),
-dict(key="ohmacht-sprachlos",cat="sv",artist="Ohmacht",title="Sprachlos",year=2007,no="zappendust01",dg=D+"1044148",cover=None,
+dict(key="ohmacht-sprachlos",cat="sv",artist="Ohmacht",title="Sprachlos",year=2007,no="zappendust01",dg=D+"1044148",cover="/home/claude/sv/covers/ohmacht.jpg",
  det=[("Label","Zappendust, subversiv*rec"),("Format","CD, Album"),("Released","2007")],intro="",
  tracks=["1 Muur","2 Chrüz","3 Tagebuech","4 Sprachlos","5 Badwanne feat. Notthesame","6 Pedaloboot","7 Schueschachtle","8 Träne","9 Fride feat. Materpfahl","10 Fridhof","11 Grabe","12 Schaf","13 Pyjama","14 Gloube","15 Maisfäud","16 Ängle / Hidden Track"]),
-dict(key="xndl-dharma",cat="sv",artist="XNDL",title="Dharma",year=1999,no="OTM03/99",dg=D+"526323",cover=None,det=[("Label","subversiv*rec"),("Format","CDr, Mixed"),("Released","1999")],intro="Early DJ mix by XNDL, made before the label was founded.",tracks=[]),
-dict(key="xndl-syntax-autism",cat="sv",artist="XNDL & Syntax",title="Autism",year=1998,no="",dg=D+"35635738",cover=None,det=[("Label","subversiv*rec"),("Format","2 × CDr, Mixed, Mixtape"),("Released","1998")],intro="Early mixtape, made before the label was founded.",tracks=[]),
+dict(key="xndl-dharma",cat="sv",artist="XNDL",title="Dharma",year=1999,no="OTM03/99",dg=D+"526323",cover="/home/claude/sv/covers/dharma.jpg",det=[("Label","subversiv*rec"),("Format","CDr, Mixed"),("Released","1999")],intro="Early DJ mix by XNDL, made before the label was founded.",tracks=[]),
+dict(key="xndl-syntax-autism",cat="sv",artist="XNDL & Syntax",title="Autism",year=1998,no="",dg=D+"35635738",cover="/home/claude/sv/covers/autism.jpg",det=[("Label","subversiv*rec"),("Format","2 × CDr, Mixed, Mixtape"),("Released","1998")],intro="Early mixtape, made before the label was founded.",tracks=[]),
 ]
 BC={2116:"2381009835",2156:"2876993078",2289:"4052991193",2284:"2029605769",2271:"731008013"}
 BCURL={"2381009835":"https://xndl.bandcamp.com/album/still-there","2876993078":"https://xndl.bandcamp.com/album/16-bit","4052991193":"https://xndl.bandcamp.com/album/official-live-bootleg-stoich","2029605769":"https://xndl.bandcamp.com/album/stoich-instrumentals-1","731008013":"https://xndl.bandcamp.com/album/mmxiv","993547199":"https://stoich.bandcamp.com/album/total-rejection-of-pleasure","1513443736":"https://xndl.bandcamp.com/album/schattenwelten","1217097490":"https://drunkenchild.bandcamp.com/album/spit-shine-derivatives"}
@@ -255,18 +255,18 @@ Micill Write|606846||
 Conspiracy|229351||2180
 Time|591494||2116
 Gelly F1sh|11570558||
-Ancient Mith||Ancient Mith|
-Kegs||Kegs|2193
-Extra Kool||Extra Kool|
+Ancient Mith|302464|Ancient Mith|
+Kegs|228360|Kegs|2193
+Extra Kool|313866|Extra Kool|
 Circus||feat\. Circus|2189
-Haiir||Haiir|
-Ahmuse||Ahmuse|
-Jo Da Great||Jo Da Great|
-Kommissar Hjuler Und Frau||Kommissar Hjuler|
-Cyne||Cyne|
-Amateur Dramatics||Amateur Dramatics|
-Betties Blues||Betties Blues|
-Mystified||Mystified|
-Edward Atlantis||Edward Atlantis|
-Chryso||Chryso|
-The Mole||The Mole|2340,2187"""
+Haiir|179233|Haiir|
+Ahmuse|179227|Ahmuse|
+Jo Da Great|179228|Jo Da Great|
+Kommissar Hjuler Und Frau|526739|Kommissar Hjuler|
+Cyne|93025|Cyne|
+Amateur Dramatics|338393|Amateur Dramatics|
+Betties Blues|320954|Betties Blues|
+Mystified|249584|Mystified|
+Edward Atlantis|2806298|Edward Atlantis|
+Chryso|986467|Chryso|
+The Mole|214930|The Mole|2340,2187"""
