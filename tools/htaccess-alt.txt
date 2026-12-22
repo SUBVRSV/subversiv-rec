@@ -1,0 +1,7 @@
+# Umleitung der alten Seite auf das neue Archiv (ganz oben in die .htaccess, wp-admin bleibt erreichbar)
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^subversiv-rec\.offbeaters\.de$ [NC]
+RewriteCond %{REQUEST_URI} !^/(wp-admin|wp-login\.php|wp-includes|wp-content|wp-json|wp-cron\.php|\.well-known) [NC]
+RewriteRule ^(.*)$ https://subvrsv.de/subversiv-rec/$1 [R=301,L]
+</IfModule>

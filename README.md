@@ -25,3 +25,10 @@ Look beibehalten (Schwarz, #c01616, Weiss, Anton + Cousine, grosse Typo als Bloc
 - `python3 tools/insta_tags.py xndl` listet die neuesten oeffentlichen Posts und markiert Treffer. Storys sind nicht oeffentlich abrufbar, die schickt XNDL als Datei.
 - Video als `ig/video/NAME.mp4` plus Standbild `NAME.jpg` ablegen und in `tools/render.py` oben in `IGV` eintragen (neueste zuerst).
 - `BASE` in `tools/render.py` beim Domainumzug anpassen (Linkvorschau).
+
+## Domain und Umzug (Dezember 2026)
+- subvrsv.de zeigt per A-Eintraegen auf GitHub Pages (Projekt SUBVRSV.github.io, Datei CNAME). Dadurch liegt dieses Projekt automatisch unter https://subvrsv.de/subversiv-rec/.
+- Startseite von subvrsv.de: `tools/klammer.html`, beim Bauen nach `root/` geschrieben, von dort nach SUBVRSV.github.io kopieren (CNAME dort nie loeschen).
+- Mail: MX, SPF, DKIM, DMARC und autodiscover bei IONOS nie anfassen. `tools/mailcheck.sh` zeigt den aktuellen Stand.
+- Alte Seite subversiv-rec.offbeaters.de: Regeln fuer die Umleitung liegen in `tools/htaccess-alt.txt`.
+- `tools/links.py` (Instagram, Bandcamp, YouTube je Kuenstler ueber Wikidata und MusicBrainz) und `tools/ytnew.py` (neuestes Video) bei Bedarf neu laufen lassen.
