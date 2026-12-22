@@ -25,10 +25,10 @@ css='''@font-face{font-family:Anton;src:url(fonts/anton-latin-400-normal.woff2) 
 body{font:15px/1.75 Cousine,monospace;letter-spacing:1px;text-transform:uppercase}a{color:inherit;text-decoration:none}:focus-visible{outline:3px solid #fff;outline-offset:4px}
 .w{width:min(1140px,100% - 40px);margin:auto}h1,h2,p{margin:0;font-weight:400}h1{container-type:inline-size}
 h1 span{display:block;font:400 calc(99.4cqw/var(--w))/1 Anton,Impact,sans-serif;font-kerning:none;letter-spacing:0;white-space:nowrap;margin:0 0 .06em}.k{color:var(--red)}
-header{padding:clamp(40px,4vw,64px) 0}header .w{display:grid;grid-template-columns:1.12fr 1fr;gap:clamp(30px,5vw,64px);align-items:center}
-header img{display:block;border-radius:50%;margin-inline:auto;width:min(100%,400px);height:auto}header p{margin:26px 0 0}header p a{text-decoration:underline 1px;text-underline-offset:4px}header p a:hover{color:var(--red)}
+header{background:#221f1f url(img/grund.webp) center/cover;border-bottom:8px solid var(--red);padding:clamp(40px,4vw,64px) 0}header .w{display:grid;grid-template-columns:1.12fr 1fr;gap:clamp(30px,5vw,64px);align-items:center}
+header img{display:block;border-radius:50%;box-shadow:0 0 0 8px #000;margin-inline:auto;width:min(100%,400px);height:auto}header p{margin:26px 0 0}header p a{text-decoration:underline 1px;text-underline-offset:4px}header p a:hover{color:var(--red)}
 nav{display:flex;flex-wrap:wrap;gap:10px}nav a{font:400 17px/1 Anton,Impact,sans-serif;letter-spacing:.3px;background:var(--red);padding:15px 22px}nav a:hover{background:#fff;color:#000}header nav{margin-top:24px}
-section{padding:64px 0 0}section:first-child{padding-top:20px}h2{font:400 clamp(38px,5vw,60px)/1 Anton,Impact,sans-serif;letter-spacing:0;color:var(--red);margin-bottom:26px}
+section{padding:64px 0 0}h2{font:400 clamp(38px,5vw,60px)/1 Anton,Impact,sans-serif;letter-spacing:0;color:var(--red);margin-bottom:26px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}.two h2{margin-bottom:20px}
 .v{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:1px solid #333;background:#000;cursor:pointer}.v img,.v iframe{display:block;width:100%;height:100%;object-fit:contain;border:0}
 .v i{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:#000a;border:1px solid #fff9}.v i:after{content:"";position:absolute;left:21px;top:17px;border:solid transparent;border-width:9px 0 9px 15px;border-left-color:#fff}.v:hover i{background:var(--red)}.cap{font-size:12px;color:#bdbdbd;margin-top:8px}
