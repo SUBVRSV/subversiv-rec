@@ -76,6 +76,15 @@ def me(b,path):
             o.append(t)
         else: o.append(t if st else _nr.sub(sub,t))
     return ''.join(o)
+def cut_(s,n=158):
+    s=re.sub(r'\s+',' ',s).strip();return s if len(s)<=n else s[:n-1].rsplit(' ',1)[0].rstrip(' ,.;:-')+'…'
+def adesc(a):
+    t=list(dict.fromkeys([x['title'] for x in a['main']]+[x[0]['title'] for x in a['on']]))
+    return cut_('%s in the archive of the abstract hip hop label SUBVERSIV*REC. %s: %s.'%(a['name'],'Releases and tracks' if len(t)>1 else 'Release',', '.join(t[:4])))
+def rdesc(r):
+    d=r['artist']+' - '+r['title']+(' (%s)'%r['year'] if r.get('year') else '')+'. '+', '.join(v for k,v in r['det'][:2])
+    t=[x[2] for x in r['tracks'] if x[0]!='n']
+    return cut_(d+('. Tracks: '+', '.join(t) if t and len(d)<120 else ''))
 def page(path,title,desc,body,cls=''):
     body=me(body,path); PG[path]=dict(title=title,desc=desc,body=body,cls=cls)
 from fontTools.ttLib import TTFont as _TF
@@ -129,7 +138,7 @@ for r in R:
     if not det: det=[('Section',LAB[r['cat']])]+([('Released',str(r['year']))] if r['year'] else [])
     body='<article class="rel"><div class="rc">%s</div><div class="rt"><h1>%s</h1><p class="by">%s</p><dl>%s</dl>%s</div><div class="rx">%s%s</div><div class="ry">%s</div></article>'%(cover(r,True),E_(r['title']),r['ahtml'],''.join('<div><dt>%s</dt><dd>%s</dd></div>'%(E_(k),E_(v)) for k,v in det),('<a class="btn" href="%s">View on Discogs</a>'%dg if dg else ''),'<h2>About this release</h2>'+paras(r['intro']) if r['intro'].strip() else '',(bc(r['bc'],r['title']) if r['bc'] else '')+''.join(yt(i,n) for i,n,_ in YT if (r['id']==2314 and i=='Qq9grLe5x_U')or(r['id']==2311 and i=='_AAv5chhGyw')or(r['id']=='stoich-total-rejection-of-pleasure' and i in('eb8S3-XcEGs','PGFUTDsfkN8'))or(r['id']==2289 and i in('9w_hcehmrgw','zQvHKRaMbt4','QQg-KNOpa7Q','GVzSgi-pvrA'))),('<h2>Tracklist</h2>'+tl(r)) if r['tracks'] else '')
     if r['cover']: SHARE['release/%s/'%r['slug']]=r['cover']
-    page('release/%s/'%r['slug'],r['title']+' by '+r['artist'],(r['artist']+' - '+r['title']+'. '+', '.join(v for k,v in r['det'][:2]))[:155],body)
+    page('release/%s/'%r['slug'],r['title']+' by '+r['artist'],rdesc(r),body)
 # ---- artists
 def key(a): 
     c=re.sub(r'^the ','',a['name'].lower())[0].upper();return c if c.isalpha() else '#'
@@ -163,7 +172,7 @@ for a in ART:
     if nv and not vs: b+='<section><h2>Latest video</h2><div class="embs one">%s</div></section>'%yt(nv['id'],nv['title'])
     if vs: b+='<section><h2>Videos</h2><div class="embs">%s</div></section>'%''.join(yt(v[0],v[1]) for v in vs)
     if n in PIC: SHARE['artist/%s/'%a['slug']]=PIC[n]
-    page('artist/%s/'%a['slug'],n,'%s in the SUBVERSIV*REC. archive: releases, tracks and Discogs profile.'%n,b)
+    page('artist/%s/'%a['slug'],n,adesc(a),b)
 # ---- music
 def player(rid,ti): 
     r=[r for r in R if r['id']==rid][0];return '<section class="mus"><a class="sq" href="{{u:release/%s/}}">%s</a><div><h2>%s</h2>%s</div></section>'%(r['slug'],cover(r),E_(r['artist']+' - '+r['title']),tl(r))
@@ -176,7 +185,7 @@ def gal(folder,pre,skip=()):
         n+=1;s=SRC+'Bilder/'+folder+'/'+f;w,h=Image.open(s).size;k='img/%s/%s'%(pre,slug(f[:-5]))
         o+='<a href="%s"><img src="%s" width="%d" height="%d" loading="lazy" decoding="async" alt="%s"></a>'%(im(s,k+'.webp',1200,80,0),im(s,k+'-s.webp',420,72,250,42),w,h,E_({'arts':'Artwork','flyers':'Flyer or artwork','people':'Photo','prints':'Print, canvas or object','vinyl':'Rejection Of Pleasure, vinyl and tape'}[pre]+' %d'%n))
     return '<div class="gal">%s</div>'%o
-page('arts/','SŪBVRSV*RTS','Audio-visual infiltration: artworks by XNDL.',h1('SŪBVRSV*RTS','audio-visual infiltration in 365 artworks (to be continued)')+'<div class="txt"><p>Initiated, designed and implemented by XNDL to create non-conform artwork and designs for the label SUBVERSIV*REC. and music projects like STOICH. The concept designs were mostly AI-generated and then post-processed with graphics software.</p><p>Some of the images may be disturbing to some people. They merely reflect a personal perception and are in no way created with a negative intention, even though they might represent negative intentions of purely fictional personalities. Any similarities with living or already deceased persons are purely coincidental.</p></div>'+gal('10_Instagram-Artworks','arts')[:-6]+gal('02_SUBVRSV-ARTS','arts',('sv-logo','Logomark'))[len('<div class="gal">'):]+'<h2 class="big gh">Prints &amp; canvases</h2>'+gal('11_Instagram-Prints','prints')+'<h2 class="big gh">Rejection Of Pleasure on vinyl</h2>'+gal('12_Instagram-Vinyl','vinyl')+'<p class="c"><a class="btn" href="https://www.instagram.com/subversiv_arts/">SŪBVRSV*RTS on Instagram</a></p>')
+page('arts/','SŪBVRSV*RTS','SŪBVRSV*RTS is the label of XNDL for concept art, video and visual design. Artworks, covers and clips for SUBVERSIV*REC. and STOICH.',h1('SŪBVRSV*RTS','audio-visual infiltration in 365 artworks (to be continued)')+'<div class="txt"><p>Initiated, designed and implemented by XNDL to create non-conform artwork and designs for the label SUBVERSIV*REC. and music projects like STOICH. The concept designs were mostly AI-generated and then post-processed with graphics software.</p><p>Some of the images may be disturbing to some people. They merely reflect a personal perception and are in no way created with a negative intention, even though they might represent negative intentions of purely fictional personalities. Any similarities with living or already deceased persons are purely coincidental.</p></div>'+gal('10_Instagram-Artworks','arts')[:-6]+gal('02_SUBVRSV-ARTS','arts',('sv-logo','Logomark'))[len('<div class="gal">'):]+'<h2 class="big gh">Prints &amp; canvases</h2>'+gal('11_Instagram-Prints','prints')+'<h2 class="big gh">Rejection Of Pleasure on vinyl</h2>'+gal('12_Instagram-Vinyl','vinyl')+'<p class="c"><a class="btn" href="https://www.instagram.com/subversiv_arts/">SŪBVRSV*RTS on Instagram</a></p>')
 page('flyers/','Flyers & artwork','Flyers, banners and artwork from the archive.',h1('Flyers &amp; artwork')+gal('03_Flyer-Artwork','flyers'))
 page('people/','People','Photos from the SUBVERSIV*REC. years.',h1('People','Thanks to all of you for the good times and all the memories… in the end that´s all what remains')+gal('04_People','people'))
 # ---- news
@@ -216,7 +225,7 @@ for i in NEWS:
     SHARE['news/%s/'%p['slug']]=p['cover']
     page('news/%s/'%p['slug'],p['title'],p['title'],'<article class="post"><img src="%s" alt=""><h1 class="big">%s</h1><p class="sub"><time datetime="%s">%s</time></p><div class="txt">%s</div>%s</article>'%(cov(p['cover'],True),E_(p['title']),p['date'],'%s.%s.%s'%(p['date'][8:],p['date'][5:7],p['date'][:4]),paras(tx),ex))
 # ---- about, legal
-page('about/','About','About the label SUBVERSIV*REC. and the Offbeat Network.',h1('About')+'<div class="letters">'+fit('r','Founded in 2002','by XNDL and Matt.')+'''<p class="s">SUBVERSIV*REC. was an abstract hip hop and experimental music label. It released the „who-is-who“ of the underground &amp; abstract hip hop scene at that time: Anticon, Project Blowed, Plague Language, Busdriver, Buck65, The Grouch, Astronautalis, The Shapeshifters and many more. More than 50 releases, its own worldwide-operating distribution &amp; event network, two online shops and a clothing line called subversiv*clothing.</p>'''
+page('about/','About','The story of SUBVERSIV*REC., the abstract hip hop label founded in 2002 by XNDL and Matt, and of the Offbeat*Network and SŪBVRSV*RTS.',h1('About')+'<div class="letters">'+fit('r','Founded in 2002','by XNDL and Matt.')+'''<p class="s">SUBVERSIV*REC. was an abstract hip hop and experimental music label. It released the „who-is-who“ of the underground &amp; abstract hip hop scene at that time: Anticon, Project Blowed, Plague Language, Busdriver, Buck65, The Grouch, Astronautalis, The Shapeshifters and many more. More than 50 releases, its own worldwide-operating distribution &amp; event network, two online shops and a clothing line called subversiv*clothing.</p>'''
 +fit('','In 2007 XNDL closed','down the label and started','a side project called','COGNITIVE*DEFECT.')+fit('r','XNDL then founded','SŪBVRSV*RTS','as the follow-up project.')+'''<p class="s">SŪBVRSV*RTS is his label for concept art, video and visual design. It creates non-conform artworks, covers and clips for SUBVERSIV*REC. and music projects like STOICH.</p><p class="arts"><a class="btn" href="{{u:arts/}}">See the artworks</a></p>'''+fit('r','Offbeat*Network')+'''<p class="s">The network formerly hosted SUBVERSIV*REC., the OFFBEATERS, COGNITIVE*DEFECT, VINYLKINGZ and a lot of artists like OTM, RUSHYA, SUBVERSION*SQUAD, GUNPORN and many more. Nonetheless there is still a flame burning and I just want to keep it alive.</p>'''
 +fit('r','Thanks for the','artwork and','photography.')+'''<p class="s">Great works and photography by: Collin Armstrong, Austrian National Library, I.am_nah, Erik Müller, Casey Botticello, Daniel Lincoln, Mylan Meijs, Lukas Hartmann.</p>'''
 +fit('','We do not pursue any','commercial purposes and','do not sell goods or services','via this platform.')+'''<p class="s">Furthermore, we do not receive any advertising revenue, sponsoring or other revenue sharing.</p>'''+fit('','We have also no interest in it!')

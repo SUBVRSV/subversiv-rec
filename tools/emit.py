@@ -10,10 +10,38 @@ def sharepic(src,out):
     bg=ImageEnhance.Brightness(z.crop((x,y,x+150,y+79))).enhance(.4).resize((1200,630),Image.BICUBIC)
     s=min(1120/a.width,590/a.height);a=a.resize((int(a.width*s),int(a.height*s)),Image.LANCZOS);bg.paste(a,((1200-a.width)//2,(630-a.height)//2))
     os.makedirs(os.path.dirname(out),exist_ok=True);bg.save(out,quality=80,optimize=False)
+RS_={'release/%s/'%r['slug']:r for r in R};AS_={'artist/%s/'%a['slug']:a for a in ART}
+ORG_={'@type':'Organization','@id':'https://subvrsv.de/#org','name':'SUBVRSV','url':'https://subvrsv.de/','logo':BASE+'icon-192.png','email':'info@subvrsv.de','sameAs':['https://www.instagram.com/subversivrec/','https://www.instagram.com/subversiv_arts/','https://www.instagram.com/stoich_project/','https://www.instagram.com/xndl/']}
+def ldj(*n): return '<script type="application/ld+json">%s</script>'%json.dumps({'@context':'https://schema.org','@graph':list(n)},ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
+def dg_(k,i): return ['https://www.discogs.com/%s/%s'%(k,i)] if i else []
+def ldm(path,g,img):
+    "structured data: what Yoast wrote before, plus albums and artists. Information only, never an Offer"
+    u=BASE+path;n=[]
+    if not path: n=[ORG_,{'@type':'WebSite','name':'SUBVERSIV*REC.','url':BASE,'inLanguage':'en','description':g['desc'],'publisher':{'@id':ORG_['@id']}}]
+    elif path in RS_:
+        r=RS_[path];d={'@type':'MusicAlbum','@id':u,'name':r['title'],'url':u,'image':img,'byArtist':{'@type':'MusicGroup','name':r['artist']}}
+        s=next((a['slug'] for a in ART if a['name']==r['artist']),None)
+        if s: d['byArtist']['url']=BASE+'artist/%s/'%s
+        if r.get('year'): d['datePublished']=str(r['year'])
+        if r.get('dg'): d['sameAs']=['https://www.discogs.com/'+str(r['dg'])]
+        t=[x for x in r['tracks'] if x[0]!='n']
+        if t: d['numTracks']=len(t);d['track']=[{'@type':'MusicRecording','position':i+1,'name':x[2]} for i,x in enumerate(t)]
+        n=[d]
+    elif path in AS_:
+        a=AS_[path];l=LINKS.get(str(a['id']),{});d={'@type':'MusicGroup','@id':u,'name':a['name'],'url':u,'image':img}
+        s=dg_('artist',a['id'])+[v for k,v in l.items() if isinstance(v,str) and v.startswith('http')]
+        if s: d['sameAs']=s
+        if a['main']: d['album']=[{'@type':'MusicAlbum','name':x['title'],'url':BASE+'release/%s/'%x['slug']} for x in a['main']]
+        n=[d]
+    if path:
+        s=path.strip('/').split('/');m={'artist':('artists/','Artists'),'release':('releases/','Releases'),'news':('news/','News')}.get(s[0]) if len(s)==2 else None
+        c=[('SUBVERSIV*REC.',BASE)]+([(m[1],BASE+m[0])] if m else [])+[(g['title'],u)]
+        n.append({'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':i+1,'name':x,'item':y} for i,(x,y) in enumerate(c)]})
+    return ldj(*n)
 def meta(path,g,rel):
     s=BASE+('share/%s.jpg'%path.strip('/').replace('/','-') if path in SHARE else 'share/start.jpg')
     return ('<link rel="canonical" href="%s"><meta property="og:description" content="%s"><meta property="og:type" content="website"><meta property="og:site_name" content="SUBVERSIV*REC."><meta property="og:url" content="%s"><meta property="og:image" content="%s"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">'%(BASE+path,E_(g['desc']),BASE+path,s)
-      +'<link rel="icon" href="%sfavicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="192x192" href="%sicon-192.png"><link rel="apple-touch-icon" href="%sapple-touch-icon.png">'%(rel,rel,rel))
+      +'<link rel="icon" href="%sfavicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="192x192" href="%sicon-192.png"><link rel="apple-touch-icon" href="%sapple-touch-icon.png">'%(rel,rel,rel)+ldm(path,g,s))
 def back(path):
     s=path.strip('/').split('/')
     n={'artist':('artists/','All artists'),'release':('releases/','All releases'),'news':('news/','All news')}.get(s[0]) if len(s)==2 else None
@@ -44,7 +72,7 @@ def site():
         x=re.sub(r'\{\{u:([^}]*)\}\}',lambda m:(rel+m[1]) or './',x);x=re.sub(r'\{\{[im]:([^}]*)\}\}',lambda m:rel+m[1],x)
         x=x.replace('href="%s"'%(rel+path),'href="%s" aria-current="page"'%(rel+path)) if path else x
         x=re.sub(r'<a ((?:[^>]*? )?)href="(https?://(?!subvrsv\.(?:github\.io|de)/)[^"]*)"',r'<a \1target="_blank" rel="noopener" href="\2"',x)
-        return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>%s</title><meta name="description" content="%s">%s<meta property="og:title" content="%s"><meta name="theme-color" content="#000000">%s<link rel="stylesheet" href="%sassets/style.css?v=VER_"></head><body class="%s">%s<script>window.SVURL=p=>"%s"+p</script><script src="%sassets/search.js?v=VER_"></script><script src="%sassets/app.js?v=VER_"></script></body></html>'.replace('VER_',VER)%(E_(g['title']+('' if not path else ' | SUBVERSIV*REC.')),E_(g['desc']),'<meta name="robots" content="noindex">' if WIP else '',E_(g['title']),meta(path,g,rel),rel,g['cls'] or 'sub-page',x,rel,rel,rel)
+        return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>%s</title><meta name="description" content="%s">%s<meta property="og:title" content="%s"><meta name="theme-color" content="#000000">%s<link rel="stylesheet" href="%sassets/style.css?v=VER_"></head><body class="%s">%s<script>window.SVURL=p=>"%s"+p</script><script src="%sassets/search.js?v=VER_"></script><script src="%sassets/app.js?v=VER_"></script></body></html>'.replace('VER_',VER)%(E_(g['title']+(' | Abstract hip hop label archive' if not path else ' | SUBVERSIV*REC.')),E_(g['desc']),'<meta name="robots" content="noindex">' if WIP else '',E_(g['title']),meta(path,g,rel),rel,g['cls'] or 'sub-page',x,rel,rel,rel)
     for p,g in PG.items(): w(p+'index.html',doc(p,g,p.count('/')))
     # old WordPress addresses without a page of their own: tags, categories, sub-releases, special characters
     import urllib.parse as up
@@ -71,13 +99,14 @@ def site():
     k=open(ROOT+'tools/klammer.html',encoding='utf8').read()
     for a,b in KL.items(): k=k.replace('@@%s@@'%a,b)
     os.makedirs(ROOT+'root',exist_ok=True)
-    m='<link rel="canonical" href="https://subvrsv.de/"><meta property="og:title" content="SUBVRSV"><meta property="og:description" content="Projects by XNDL: SUBVERSIV*REC., SUBVRSV*RTS, STOICH and GREIF*XPEDITION."><meta property="og:url" content="https://subvrsv.de/"><meta property="og:image" content="https://subvrsv.de/subversiv-rec/share/start.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="@@R@@apple-touch-icon.png">'
+    m='<link rel="canonical" href="https://subvrsv.de/"><meta property="og:title" content="SUBVRSV"><meta property="og:description" content="All projects by XNDL: the archive of the abstract hip hop label SUBVERSIV*REC., the artworks of SŪBVRSV*RTS, the music of STOICH and GREIF*XPEDITION."><meta property="og:url" content="https://subvrsv.de/"><meta property="og:image" content="https://subvrsv.de/subversiv-rec/share/start.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="@@R@@apple-touch-icon.png">'+ldj(ORG_,{'@type':'WebSite','name':'SUBVRSV','url':'https://subvrsv.de/','inLanguage':'en','publisher':{'@id':ORG_['@id']}})
     open(ROOT+'root/index.html','w',encoding='utf8').write(k.replace('@@META@@',m).replace('@@R@@','/subversiv-rec/'))
     shutil.copy(OUT+'favicon.ico',ROOT+'root/favicon.ico')
     shutil.copy(ROOT+'birds-web.mp4',ROOT+'root/birds.mp4');shutil.copy(ROOT+'birds.jpg',ROOT+'root/birds.jpg')
     pg=[p for p in PG if not PG[p].get('noindex')]
     w('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>%s</loc></url>'%(BASE+p) for p in pg)+'</urlset>')
-    open(ROOT+'root/robots.txt','w').write('User-agent: *\nAllow: /\nSitemap: https://subvrsv.de/subversiv-rec/sitemap.xml\n')
+    open(ROOT+'root/robots.txt','w').write('User-agent: *\nAllow: /\nSitemap: https://subvrsv.de/sitemap.xml\nSitemap: https://subvrsv.de/subversiv-rec/sitemap.xml\n')
+    open(ROOT+'root/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://subvrsv.de/</loc></url></urlset>')
     nf=dict(title='Page not found',desc='',cls='',body=h1('404','This page does not exist. Use the search or go back to the start page.')+'<p class="c"><a class="btn" href="{{u:}}">Start page</a></p>')
     w('404.html',doc('404',nf,0))
     # old WordPress addresses
