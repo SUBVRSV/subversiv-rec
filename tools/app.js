@@ -60,3 +60,7 @@ document.fonts.load('40px Anton').then(()=>setTimeout(()=>{s.f.forEach(i=>{const
 const d=()=>{g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',s.has(+b.dataset.n)));o.textContent=s.size?'Weg: '+[...s].sort((a,b)=>a-b).join(', '):'Noch nichts ausgewählt';try{localStorage[K]=JSON.stringify([...s])}catch(e){}};
 g.onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.n;s.has(n)?s.delete(n):s.add(n);d()};
 document.querySelector('#selcopy').onclick=async e=>{try{await navigator.clipboard.writeText(o.textContent);e.target.textContent='Kopiert'}catch(x){getSelection().selectAllChildren(o)}};d()})();
+
+/* self-hosted Instagram videos: load only after the click */
+document.addEventListener('click',e=>{const b=e.target.closest('.igv button');if(!b)return;const v=document.createElement('video');v.src=b.dataset.v;v.controls=true;v.playsInline=true;v.poster=b.querySelector('img').src;b.replaceWith(v);v.play().catch(()=>{});v.focus()});
+document.addEventListener('play',e=>{if(e.target.matches&&e.target.matches('.igv video')){if(typeof au!=='undefined'&&au)au.pause();document.querySelectorAll('.igv video').forEach(v=>v!==e.target&&v.pause())}},true);

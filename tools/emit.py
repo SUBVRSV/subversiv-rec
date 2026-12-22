@@ -19,6 +19,7 @@ def site():
     for f in set(fonts): w('assets/'+f,open(fp(f),'rb').read())
     w('assets/style.css',css.replace('FONT/',''));w('assets/app.js',js);w('assets/search.js','window.SVIX='+json.dumps(IX,ensure_ascii=False,separators=(',',':')))
     w('video/clown.mp4',open(ROOT+'clown.mp4','rb').read())
+    for f,_ in IGV: w('video/ig/%s.mp4'%f,open(ROOT+'ig/video/%s.mp4'%f,'rb').read())
     for f in have: w('audio/'+f,open(ROOT+'audio/'+f,'rb').read())
     def doc(path,g,depth):
         rel='../'*depth;x=header()+'<main id="main">'+back(path)+g['body']+'</main>'+footer()
