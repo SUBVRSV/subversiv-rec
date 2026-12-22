@@ -256,6 +256,6 @@ for i in NEWS: IX.append(['News',P[i]['title'],'','news/%s/'%P[i]['slug'],''])
 header();footer()
 
 # ---- umbrella page for subvrsv.de (draft lives in /subvrsv/ until the domain is moved)
-KL=dict(A1='%.4f'%_w('SUBVRSV'),A2='%.4f'%_w('MUSIC, ARTWORKS'),A3='%.4f'%_w('AND A HANDBOOK.'),A6='%.4f'%_w('ALL PROJECTS BY XNDL.'),A4='%.4f'%_w('STOICH'),A5='%.4f'%_w('XNDL'),W1='%.4f'%_w('SUBVERSIV*REC.'),W2='%.4f'%_w('SŪBVRSV*RTS'),W3='%.4f'%(_w('STOICH')+_w('XNDL')+.28),W4='%.4f'%_w('GREIF*XPEDITION'),I1='img/poster.webp',I2='img/k/arts.webp',I3='img/k/stoich.webp',I4='img/k/xndl.webp',I5='img/k/greif.webp')
+KL=dict(A1='%.4f'%_w('SUBVRSV'),A2='%.4f'%_w('MUSIC AND'),A3='%.4f'%_w('ARTWORKS,'),A6='%.4f'%_w('ALL BY XNDL.'),A4='%.4f'%_w('ONE LABEL,'),A5='%.4f'%_w('ONE HANDBOOK.'),W1='%.4f'%_w('SUBVERSIV*REC.'),W2='%.4f'%_w('SŪBVRSV*RTS'),W3='%.4f'%(_w('STOICH')+_w('XNDL')+.28),W4='%.4f'%_w('GREIF*XPEDITION'),I1='img/poster.webp',I2='img/k/arts.webp',I3='img/k/stoich.webp',I4='img/k/xndl.webp',I5='img/k/greif.webp')
 im(SRC+'Bilder/02_SUBVRSV-ARTS/SUBVRSV-arts-potrait03-ape.webp','img/k/arts.webp',600,78)
 im(ROOT+'greif-logo.png','img/k/greif.webp',732,90)

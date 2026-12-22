@@ -7,14 +7,14 @@
 :root{--red:#c01616;color-scheme:dark}*{box-sizing:border-box}html,body{margin:0;background:#000;color:#fff}
 body{font:16px/1.6 Cousine,monospace;-webkit-text-size-adjust:100%}a{color:inherit}:focus-visible{outline:3px solid #fff;outline-offset:4px}
 .w{width:min(1140px,100% - 40px);margin:auto}
-#in{background:var(--red);padding:clamp(48px,5.5vw,90px) 0}#in .w{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(30px,5vw,64px);align-items:center}
-#in a:not(nav a){text-decoration:underline 1px;text-underline-offset:4px}#in p a:hover{color:#000}#in p{margin:0 0 20px}.k{color:#000}#in nav{margin-top:30px}#in nav a{background:#000;color:#fff}#in nav a:hover{background:#fff;color:#000}
-#bi{display:block;width:min(100%,94vh,1000px);height:auto;aspect-ratio:1;margin:10px auto;-webkit-mask:radial-gradient(closest-side,#000 97%,#0000);mask:radial-gradient(closest-side,#000 97%,#0000)}
+#in{background:var(--red);padding:clamp(40px,4vw,64px) 0}#in .w{display:grid;grid-template-columns:1.12fr 1fr;gap:clamp(30px,5vw,64px);align-items:center}
+#in a:not(nav a){text-decoration:underline 1px;text-underline-offset:4px}#in p a:hover{color:#000}#in p{margin:0 0 14px}.k{color:#000}.tx{margin-top:28px}#in nav{margin-top:24px}#in nav a{background:#000;color:#fff}#in nav a:hover{background:#fff;color:#000}
+#bi{display:block;width:min(100%,430px);height:auto;aspect-ratio:1;border-radius:50%;background:#000;margin:0 auto}
 p,footer{font-size:15px;line-height:1.75;letter-spacing:1px;text-transform:uppercase}
 .f{container-type:inline-size}h1,h2{margin:0;font-weight:400}
 .f span,.f a{display:block;font:400 calc(99.4cqw/var(--w))/1 Anton,Impact,sans-serif;font-kerning:none;letter-spacing:0;white-space:nowrap;text-decoration:none;text-transform:uppercase;margin:0 0 .06em}
 html{scroll-behavior:smooth}
-#pr{display:grid;grid-template-columns:1fr 1fr;gap:64px 44px;padding:30px 0 70px}
+#pr{display:grid;grid-template-columns:1fr 1fr;gap:64px 44px;padding:64px 0 70px}
 article{display:flex;flex-direction:column;min-width:0}article.x{grid-column:1/-1}
 article img{display:block;width:100%;height:auto;border:1px solid #333}
 article h2{margin:22px 0 6px}article h2 a{color:var(--red)}article.n h2 a{color:#fff}article h2 a:hover{color:#fff}article.n h2 a:hover{color:var(--red)}
@@ -24,12 +24,11 @@ nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}nav a{font:400 16px/1 A
 .x .g{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start;margin-top:22px}.x h2{margin:0}.x .g p{margin-bottom:18px}
 footer{border-top:1px dashed #8a8a8a;padding:22px 0 40px;font-size:14px;color:#bdbdbd;display:flex;flex-wrap:wrap;gap:6px 24px}footer a{text-decoration:none}footer a:hover{color:#fff;text-decoration:underline}footer :first-child{margin-right:auto}
 @media(max-width:1000px){.s{grid-template-columns:130px 1fr;gap:18px}}
-@media(max-width:760px){#in .w,#pr,.x .g{grid-template-columns:1fr}p{font-size:14px}#bi{margin:0 auto 20px}#pr{gap:44px;padding-top:0}.s{grid-template-columns:110px 1fr;gap:16px}.lg{padding:10px}.x .g{gap:6px}nav a{padding:14px 18px}html{scroll-behavior:auto}}
+@media(max-width:760px){#in .w,#pr,.x .g{grid-template-columns:1fr}p{font-size:14px}#pr{gap:44px;padding-top:40px}.s{grid-template-columns:110px 1fr;gap:16px}.lg{padding:10px}.x .g{gap:6px}nav a{padding:14px 18px}html{scroll-behavior:auto}}
 </style></head><body>
-<header id="in"><div class="w"><h1 class="f"><span class="k" style="--w:3.2900">SUBVRSV</span><span style="--w:6.8184">Music, artworks</span><span style="--w:6.5581">and a handbook.</span><span style="--w:8.6533">All projects by XNDL.</span></h1>
-<div><p>SUBVRSV is the roof over everything <a href="/subversiv-rec/artist/xndl/">XNDL</a> has started since 2002.</p><p>The archive of his label <a href="/subversiv-rec/">SUBVERSIV*REC.</a>, the artworks of <a href="/subversiv-rec/arts/">SŪBVRSV*RTS</a>, the music of <a href="/subversiv-rec/artist/stoich/">STOICH</a> and the German crisis handbook <a href="https://greif-xpedition.subvrsv.de/" target="_blank" rel="noopener">GREIF*XPEDITION</a>.</p>
-<nav aria-label="Start"><a href="/subversiv-rec/">Label archive</a><a href="/subversiv-rec/arts/">Artworks</a><a href="#pr">All projects</a></nav></div></div></header>
-<video id="bi" autoplay muted loop playsinline width="1080" height="1080" poster="/birds.jpg" aria-label="Animated engraving: two figures with bird heads and vinyl records as eyes"><source src="/birds.mp4" type="video/mp4"></video>
+<header id="in"><div class="w"><h1 class="f"><span class="k" style="--w:3.2900">SUBVRSV</span><span style="--w:4.0928">Music and</span><span style="--w:4.2021">artworks,</span><span style="--w:4.0371">one label,</span><span style="--w:5.7578">one handbook.</span><span class="k" style="--w:4.7749">All by XNDL.</span></h1><div class="rt"><video id="bi" autoplay muted loop playsinline width="1080" height="1080" poster="/birds.jpg" aria-label="Animated engraving: two figures with bird heads and vinyl records as eyes"><source src="/birds.mp4" type="video/mp4"></video>
+<div class="tx"><p>SUBVRSV is the roof over everything <a href="/subversiv-rec/artist/xndl/">XNDL</a> has started since 2002.</p><p>The archive of his label <a href="/subversiv-rec/">SUBVERSIV*REC.</a>, the artworks of <a href="/subversiv-rec/arts/">SŪBVRSV*RTS</a>, the music of <a href="/subversiv-rec/artist/stoich/">STOICH</a> and the German crisis handbook <a href="https://greif-xpedition.subvrsv.de/" target="_blank" rel="noopener">GREIF*XPEDITION</a>.</p>
+<nav aria-label="Start"><a href="/subversiv-rec/">Label archive</a><a href="/subversiv-rec/arts/">Artworks</a><a href="#pr">All projects</a></nav></div></div></div></header>
 <main class="w" id="pr">
 <article class="x"><a href="/subversiv-rec/" tabindex="-1" aria-hidden="true"><img src="/subversiv-rec/img/poster.webp" width="960" height="384" alt=""></a><div class="g"><h2 class="f"><a style="--w:5.9712" href="/subversiv-rec/">SUBVERSIV*REC.</a></h2><div><p>Abstract hip hop and experimental music label, founded in 2002 and closed in 2007. The archive holds 75 releases and 174 artists.</p><nav aria-label="SUBVERSIV*REC."><a href="/subversiv-rec/releases/">Releases</a><a href="/subversiv-rec/artists/">Artists</a><a href="/subversiv-rec/news/">News</a><a href="/subversiv-rec/about/">About</a></nav></div></div></article>
 <article class="s n"><a href="/subversiv-rec/arts/" tabindex="-1" aria-hidden="true"><img src="/subversiv-rec/img/k/arts.webp" width="600" height="600" alt="" loading="lazy"></a><div><h2 class="f mac"><a style="--w:5.0757" href="/subversiv-rec/arts/">SŪBVRSV*RTS</a></h2><p>Label for concept art, video and visual design.</p><nav aria-label="SŪBVRSV*RTS"><a href="/subversiv-rec/arts/">Artworks</a><a href="https://www.instagram.com/subversiv_arts/" target="_blank" rel="noopener">Instagram</a></nav></div></article>
