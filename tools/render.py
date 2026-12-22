@@ -78,7 +78,25 @@ def me(b,path):
     return ''.join(o)
 def page(path,title,desc,body,cls=''):
     body=me(body,path); PG[path]=dict(title=title,desc=desc,body=body,cls=cls)
-def h1(t,sub=''): return '<h1 class="big ttl"><span>%s</span></h1>'%t+(('<p class="sub">%s</p>'%sub) if sub else '')
+from fontTools.ttLib import TTFont as _TF
+import glob as _g
+_f=[_TF(p) for p in sorted(_g.glob('/home/claude/sv/site/**/*nton*.woff2',recursive=True))]
+def _w(t):
+    n=0
+    for ch in t.upper():
+        for f in _f:
+            g=f.getBestCmap().get(ord(ch))
+            if g: n+=f['hmtx'][g][0]/f['head'].unitsPerEm;break
+        else: raise SystemExit('Anton glyph missing: '+ch)
+    return n
+def _lw(t):
+    "width of the longest word, so a title always fits the screen"
+    m=0
+    for x in re.split(r'[\s-]+',html.unescape(re.sub(r'<[^>]+>','',t))):
+        try: m=max(m,_w(x))
+        except SystemExit: m=max(m,len(x)*.5)
+    return m or 1
+def h1(t,sub=''): return '<h1 class="big ttl" style="--lw:%.3f"><span>%s</span></h1>'%(_lw(t),t)+(('<p class="sub">%s</p>'%sub) if sub else '')
 def pv(src,key): return '<img src="%s" alt="" loading="lazy" decoding="async">'%im(src,key,1280,78,480,55)
 def emb(attr,ti,img,verb,site,url): 
     if not img: return '<div class="emb"><button %s data-n="%s"><b>%s</b><span>%s. This loads content from %s.</span></button><a class="ext" href="%s">Open on %s</a></div>'%(attr,E_(ti),E_(ti),verb,site,url,site)
@@ -119,17 +137,6 @@ OWN=['XNDL','STOICH','Drunken Child','O.T.M.']
 let={}
 for a in ART: let.setdefault(key(a),[]).append(a)
 L=sorted(let,key=lambda c:(c!='#',c))
-from fontTools.ttLib import TTFont as _TF
-import glob as _g
-_f=[_TF(p) for p in sorted(_g.glob('/home/claude/sv/site/**/*nton*.woff2',recursive=True))]
-def _w(t):
-    n=0
-    for ch in t.upper():
-        for f in _f:
-            g=f.getBestCmap().get(ord(ch))
-            if g: n+=f['hmtx'][g][0]/f['head'].unitsPerEm;break
-        else: raise SystemExit('Anton glyph missing: '+ch)
-    return n
 def fit(cls,*lines):
     "each line set to the full width of the box"
     return '<p class="fit %s">%s</p>'%(cls,' '.join('<span%s style="--w:%.4f">%s</span>'%(' class="mac"' if re.search('[ŪÄÖÜ]',l) else '',_w(l),E_(l)) for l in lines))
