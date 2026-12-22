@@ -31,8 +31,7 @@ def cover(r,big=False):
     return '<span class="nocover" aria-hidden="true"><b>%s</b><i>%s</i></span>'%(E_(r['artist']),E_(r['title']))
 def tile(r,note=''):
     return '<a class="tile" href="{{u:release/%s/}}" data-cat="%s" data-y="%s"><span class="sq">%s</span><strong>%s</strong><em>%s</em>%s</a>'%(r['slug'],r['cat'],r['year'] or 'x',cover(r),E_(r['title']),E_(r['artist'])+(' '+str(r['year']) if r['year'] else ''),note)
-SOC=[('Facebook','https://www.facebook.com/75.xndl/','M24 4a20 20 0 0 0-3 39.8V29.6h-5V24h5v-4.4c0-5 3-7.8 7.5-7.8 2.200 0 4.500.4 4.500.4v5h-2.500c-2.500 0-3.300 1.500-3.300 3.100V24h5.600l-.9 5.600h-4.700v14.200A20 20 0 0 0 24 4z'),
-('Instagram','https://www.instagram.com/subversivrec','M15 5h18a10 10 0 0 1 10 10v18a10 10 0 0 1-10 10H15A10 10 0 0 1 5 33V15A10 10 0 0 1 15 5zm0 4a6 6 0 0 0-6 6v18a6 6 0 0 0 6 6h18a6 6 0 0 0 6-6V15a6 6 0 0 0-6-6zm9 5.500a9.500 9.500 0 1 1 0 19 9.500 9.500 0 0 1 0-19zm0 4a5.500 5.500 0 1 0 0 11 5.500 5.500 0 0 0 0-11zM34.500 11a2.500 2.500 0 1 1 0 5 2.500 2.500 0 0 1 0-5z'),
+SOC=[('Instagram','https://www.instagram.com/subversivrec','M15 5h18a10 10 0 0 1 10 10v18a10 10 0 0 1-10 10H15A10 10 0 0 1 5 33V15A10 10 0 0 1 15 5zm0 4a6 6 0 0 0-6 6v18a6 6 0 0 0 6 6h18a6 6 0 0 0 6-6V15a6 6 0 0 0-6-6zm9 5.500a9.500 9.500 0 1 1 0 19 9.500 9.500 0 0 1 0-19zm0 4a5.500 5.500 0 1 0 0 11 5.500 5.500 0 0 0 0-11zM34.500 11a2.500 2.500 0 1 1 0 5 2.500 2.500 0 0 1 0-5z'),
 ('YouTube','https://www.youtube.com/user/xndl','M10 9h28a7 7 0 0 1 7 7v16a7 7 0 0 1-7 7H10a7 7 0 0 1-7-7V16a7 7 0 0 1 7-7zm10 8v14l12-7z'),
 ('SoundCloud','https://soundcloud.com/xndl','M3 27h2v8H3zm4-4h2v13H7zm4-2h2v15h-2zm4 1h2v14h-2zm4-7h2v21h-2zm4-2c1-.6 2.500-1 4-1a10 10 0 0 1 9.800 8.200A8 8 0 1 1 38 36H23z')]
 def svg(d,l): return '<svg viewBox="0 0 48 48" role="img" aria-label="%s"><path fill="currentColor" fill-rule="evenodd" d="%s"/></svg>'%(l,d)
