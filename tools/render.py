@@ -214,7 +214,7 @@ This is an archive, not a shop. Have a look around, and if something is missing 
 NEWS=[90002,90001,2534,2402,1962,1839,1762,1737,1722,2203,1690,1644,973,977,1706]
 def ncard(i,lv='h2'):
     p=P[i];tx_=re.sub(r'\s+',' ',re.sub('<[^>]+>',' ',paras(p['intro'].split('Platforms:')[0].split('You can find')[0])));tx_=html.unescape(tx_).strip().replace('idiots.What','idiots. What');s=tx_[:330];s=s[:s.rfind(' ')]+'…' if len(tx_)>330 else s
-    return '<article class="nc"><a href="{{u:news/%s/}}" tabindex="-1" aria-hidden="true"><span class="nimg"><img class="bl" src="%s" alt="" loading="lazy"><img src="%s" alt="" loading="lazy"></span></a><%s><a href="{{u:news/%s/}}">%s</a></%s><p>%s</p><a class="more" href="{{u:news/%s/}}" aria-label="Read more: %s">Read more</a></article>'%(p['slug'],cov(p['cover']),cov(p['cover']),lv,p['slug'],E_(p['title']),lv,E_(s),p['slug'],E_(p['title']))
+    return '<article class="nc"><a href="{{u:news/%s/}}" tabindex="-1" aria-hidden="true"><span class="nimg"><img class="bl" src="%s" alt="" loading="lazy"><img src="%s" alt="" loading="lazy"></span></a><%s><a href="{{u:news/%s/}}">%s</a></%s><p>%s</p><a class="more" href="{{u:news/%s/}}">Read more<span class="vh"> about %s</span></a></article>'%(p['slug'],cov(p['cover']),cov(p['cover']),lv,p['slug'],E_(p['title']),lv,E_(s),p['slug'],E_(p['title']))
 page('news/','News','News from SUBVERSIV*REC., XNDL and STOICH.',h1('The News')+'<div class="n3">%s</div>'%''.join(ncard(i) for i in NEWS))
 for i in NEWS:
     p=P[i];tx=p['intro'].replace('idiots.What','idiots. What')
