@@ -74,6 +74,7 @@ def site():
     m='<link rel="canonical" href="https://subvrsv.de/"><meta property="og:title" content="SUBVRSV"><meta property="og:description" content="Projects by XNDL: SUBVERSIV*REC., SUBVRSV*RTS, STOICH and GREIF*XPEDITION."><meta property="og:url" content="https://subvrsv.de/"><meta property="og:image" content="https://subvrsv.de/subversiv-rec/share/start.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="@@R@@apple-touch-icon.png">'
     open(ROOT+'root/index.html','w',encoding='utf8').write(k.replace('@@META@@',m).replace('@@R@@','/subversiv-rec/'))
     shutil.copy(OUT+'favicon.ico',ROOT+'root/favicon.ico')
+    shutil.copy(ROOT+'birds-web.mp4',ROOT+'root/birds.mp4');shutil.copy(ROOT+'birds.jpg',ROOT+'root/birds.jpg')
     pg=[p for p in PG if not PG[p].get('noindex')]
     w('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>%s</loc></url>'%(BASE+p) for p in pg)+'</urlset>')
     open(ROOT+'root/robots.txt','w').write('User-agent: *\nAllow: /\nSitemap: https://subvrsv.de/subversiv-rec/sitemap.xml\n')

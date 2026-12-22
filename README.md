@@ -32,3 +32,7 @@ Look beibehalten (Schwarz, #c01616, Weiss, Anton + Cousine, grosse Typo als Bloc
 - Mail: MX, SPF, DKIM, DMARC und autodiscover bei IONOS nie anfassen. `tools/mailcheck.sh` zeigt den aktuellen Stand.
 - Alte Seite subversiv-rec.offbeaters.de: Regeln fuer die Umleitung liegen in `tools/htaccess-alt.txt`.
 - `tools/links.py` (Instagram, Bandcamp, YouTube je Kuenstler ueber Wikidata und MusicBrainz) und `tools/ytnew.py` (neuestes Video) bei Bedarf neu laufen lassen.
+
+
+## Dachseite subvrsv.de
+`tools/klammer.html` ist die Vorlage, `emit.py` baut daraus `root/`. Das Vogel-Video liegt als `birds-web.mp4` + `birds.jpg` (Schleife ohne Sprung, Schwarz angeglichen, ohne Ton). `root/` in das Repo SUBVRSV.github.io kopieren, dort CNAME und die Google-Datei nie loeschen.
