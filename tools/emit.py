@@ -97,12 +97,14 @@ def site():
         w(d+'/index.html','<!DOCTYPE html><meta charset="utf-8"><title>SUBVERSIV*REC.</title><meta name="robots" content="noindex"><link rel="canonical" href="%s"><meta http-equiv="refresh" content="0;url=%s"><a href="%s">SUBVERSIV*REC.</a>'%(BASE+z,p,p));nr+=1
     print('extra redirects',nr)
     k=open(ROOT+'tools/klammer.html',encoding='utf8').read()
-    for a,b in KL.items(): k=k.replace('@@%s@@'%a,b)
+    for a,b in KL.items(): k=k.replace('@@%s@@'%a,b).replace('@@%sF@@'%a,b.split('/')[-1])
     os.makedirs(ROOT+'root',exist_ok=True)
     m='<link rel="canonical" href="https://subvrsv.de/"><meta property="og:title" content="SUBVRSV*RTS"><meta property="og:description" content="All projects by XNDL: the archive of the abstract hip hop label SUBVERSIV*REC., the artworks of SUBVRSV*RTS, the music of STOICH and GREIF*XPEDITION."><meta property="og:url" content="https://subvrsv.de/"><meta property="og:image" content="https://subvrsv.de/subversiv-rec/share/start.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="@@R@@apple-touch-icon.png">'+ldj(ORG_,{'@type':'WebSite','name':'SUBVRSV*RTS','url':'https://subvrsv.de/','inLanguage':'en','publisher':{'@id':ORG_['@id']}})
     open(ROOT+'root/index.html','w',encoding='utf8').write(k.replace('@@META@@',m).replace('@@R@@','/subversiv-rec/'))
     shutil.copy(OUT+'favicon.ico',ROOT+'root/favicon.ico')
     shutil.copy(ROOT+'birds-web.mp4',ROOT+'root/birds.mp4');shutil.copy(ROOT+'birds.jpg',ROOT+'root/birds.jpg')
+    os.makedirs(ROOT+'root/img',exist_ok=True)
+    for f in ('I1','I2','I5'): shutil.copy(OUT+KL[f],ROOT+'root/img/')
     pg=[p for p in PG if not PG[p].get('noindex')]
     w('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>%s</loc></url>'%(BASE+p) for p in pg)+'</urlset>')
     open(ROOT+'root/robots.txt','w').write('User-agent: *\nAllow: /\nSitemap: https://subvrsv.de/sitemap.xml\nSitemap: https://subvrsv.de/subversiv-rec/sitemap.xml\n')
