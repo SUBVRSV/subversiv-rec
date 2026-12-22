@@ -46,6 +46,28 @@ def site():
         x=re.sub(r'<a ((?:[^>]*? )?)href="(https?://(?!subvrsv\.(?:github\.io|de)/)[^"]*)"',r'<a \1target="_blank" rel="noopener" href="\2"',x)
         return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>%s</title><meta name="description" content="%s">%s<meta property="og:title" content="%s"><meta name="theme-color" content="#000000">%s<link rel="stylesheet" href="%sassets/style.css?v=VER_"></head><body class="%s">%s<script>window.SVURL=p=>"%s"+p</script><script src="%sassets/search.js?v=VER_"></script><script src="%sassets/app.js?v=VER_"></script></body></html>'.replace('VER_',VER)%(E_(g['title']+('' if not path else ' | SUBVERSIV*REC.')),E_(g['desc']),'<meta name="robots" content="noindex">' if WIP else '',E_(g['title']),meta(path,g,rel),rel,g['cls'] or 'sub-page',x,rel,rel,rel)
     for p,g in PG.items(): w(p+'index.html',doc(p,g,p.count('/')))
+    # old WordPress addresses without a page of their own: tags, categories, sub-releases, special characters
+    import urllib.parse as up
+    have_=set(PG);t_=open(SRC+'Daten/seitenscan.json').read()
+    old=sorted({m.rstrip('/') for m in re.findall(r'http://subversiv-rec\.offbeaters\.de/([a-z0-9%_-]+(?:/[a-z0-9%_-]+)*)/?"',t_) if not m.startswith(('wp-','feed','comments'))})
+    sl={a['slug'] for a in ART};al={'d-stylez':'d-styles','otm':'o-t-m','shapeshifters':'the-shape-shifters','grouch':'the-grouch','mole':'the-mole'}
+    fix={'releases/mmxiv-xndl':'release/xndl-mmxiv/','releases/offbeats-vol-1':'release/offbeats-vol-1/','releases/xndl-official-live-bootleg-stoich':'release/stoich-official-live-bootleg/','stoich-total-rejection-of-pleasure-order':'release/stoich-total-rejection-of-pleasure/'}
+    nr=0
+    for o in old:
+        d=up.unquote(o)
+        if os.path.exists(OUT+d+'/index.html'): continue
+        if os.path.exists(OUT+o+'/index.html'): z=re.search(r'url=(?:\.\./)*([^"]*)"',open(OUT+o+'/index.html').read())[1]
+        elif o in fix: z=fix[o]
+        elif o.startswith('tag/'):
+            s=al.get(o[4:],o[4:]);z='artist/%s/'%s if s in sl else 'releases/'
+        elif o.startswith('category/'): z='news/' if 'news' in o else 'music/' if 'mixes' in o else 'releases/'
+        elif o.startswith('releases/'): z='releases/'
+        elif 'remix' in o or 'rmx' in o or 'emcees' in o: continue   # live remixes stay offline on purpose
+        else: z=''
+        if z and z not in have_: z='releases/'
+        p='../'*(d.count('/')+1)+z
+        w(d+'/index.html','<!DOCTYPE html><meta charset="utf-8"><title>SUBVERSIV*REC.</title><meta name="robots" content="noindex"><link rel="canonical" href="%s"><meta http-equiv="refresh" content="0;url=%s"><a href="%s">SUBVERSIV*REC.</a>'%(BASE+z,p,p));nr+=1
+    print('extra redirects',nr)
     k=open(ROOT+'tools/klammer.html',encoding='utf8').read()
     for a,b in KL.items(): k=k.replace('@@%s@@'%a,b)
     os.makedirs(ROOT+'root',exist_ok=True)
