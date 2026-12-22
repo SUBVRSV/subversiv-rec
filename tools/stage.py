@@ -1,4 +1,4 @@
-# seamless grain tile for the xndl.de stage: python3 tools/stage.py <alpha> <out>
+# seamless grain tile for the xndl.de stage: python3 tools/stage.py .047 xndl/img/grain2.webp
 import sys,numpy as np,cv2
 from PIL import Image
 r=np.random.default_rng(11);N=512
