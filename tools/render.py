@@ -257,4 +257,5 @@ header();footer()
 
 # ---- umbrella page for subvrsv.de (draft lives in /subvrsv/ until the domain is moved)
 KL=dict(A1='%.4f'%_w('SUBVRSV'),A2='%.4f'%_w('MUSIC, ARTWORKS'),A3='%.4f'%_w('AND A HANDBOOK.'),A6='%.4f'%_w('ALL PROJECTS BY XNDL.'),A4='%.4f'%_w('STOICH'),A5='%.4f'%_w('XNDL'),W1='%.4f'%_w('SUBVERSIV*REC.'),W2='%.4f'%_w('SŪBVRSV*RTS'),W3='%.4f'%(_w('STOICH')+_w('XNDL')+.28),W4='%.4f'%_w('GREIF*XPEDITION'),I1='img/poster.webp',I2='img/k/arts.webp',I3='img/k/stoich.webp',I4='img/k/xndl.webp',I5='img/k/greif.webp')
-for k,f in dict(arts=SRC+'Bilder/10_Instagram-Artworks/24-subvrsv-gentlemen.webp',stoich=SRC+'Bilder/10_Instagram-Artworks/00-stoich-mushroom-heads.webp',xndl=SRC+'Bilder/10_Instagram-Artworks/11-xndl-nostalgie.webp',greif=ROOT+'ig/posts/DZqN20ljUid.jpg').items(): im(f,'img/k/%s.webp'%k,1400,72)
+im(SRC+'Bilder/02_SUBVRSV-ARTS/SUBVRSV-arts-potrait03-ape.webp','img/k/arts.webp',600,78)
+im(ROOT+'greif-logo.png','img/k/greif.webp',732,90)
