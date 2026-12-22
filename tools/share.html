@@ -1,0 +1,13 @@
+<!DOCTYPE html><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(../site/assets/anton-latin-400-normal.woff2)}
+*{box-sizing:border-box;margin:0}body{background:#333}.c{position:relative;width:1200px;height:630px;overflow:hidden;background:#000;font:400 60px/1 Anton;color:#fff;text-transform:uppercase}
+.c>*{position:absolute}.sd{width:225px;top:0;height:630px;display:flex;flex-direction:column;justify-content:center;gap:10px}.sd span{display:block;white-space:nowrap;transform-origin:0 0}.l{left:44px}.r{right:44px}
+#u{background:#c01616}#u .g,#x .g{inset:0}#u video,#u .b{left:315px;top:30px;width:570px;height:570px;border-radius:50%}
+#x .p{left:287px;top:26px;height:612px}#x{background:linear-gradient(#0000 45%,#000 90%),radial-gradient(520px 420px at 50% 38%,#353131,#141212 60%,#000)}
+#x svg{width:225px;height:auto;display:block}
+#l .p{left:50%;top:-64px;width:1500px;margin-left:-900px}#l .f{inset:0;background:linear-gradient(#0000 55%,#000 84%)}#l .n{left:315px;width:570px;bottom:44px;color:#c01616;white-space:nowrap}
+</style>
+<div class="c" id="u"><img class="b" src="../birds.jpg"><div class="g" style="background:url(../tools/dirt.webp) 0 0/262px"></div><div class="sd l"><span>Noise</span><span>for the</span><span>eyes,</span></div><div class="sd r"><span>pictures</span><span>for the</span><span>ears.</span></div></div>
+<div class="c" id="x"><img class="p" src="../xndl/img/xndl-portrait6.webp"><div class="g" style="background:url(../xndl/img/grain2.webp) 0 0/350px"></div><div class="sd l" id="lo"></div><div class="sd r"><span>Producer,</span><span>DJ and</span><span>visual</span><span>concepter.</span></div></div>
+<div class="c" id="l"><img class="p" src="../poster.jpg"><div class="f"></div><div class="n"><span>SUBVERSIV*REC.</span></div></div>
+<script>document.fonts.ready.then(()=>{document.querySelectorAll('.sd span,.n span').forEach(s=>{s.style.display='inline-block';s.style.alignSelf='flex-start';const w=s.offsetWidth,W=s.closest('.n')?570:225;s.style.fontSize=60*W/w+'px'})})</script>

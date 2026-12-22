@@ -39,8 +39,9 @@ def ldm(path,g,img):
         n.append({'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':i+1,'name':x,'item':y} for i,(x,y) in enumerate(c)]})
     return ldj(*n)
 def meta(path,g,rel):
-    s=BASE+('share/%s.jpg'%path.strip('/').replace('/','-') if path in SHARE else 'share/start.jpg')
+    s=BASE+('share/%s.jpg'%path.strip('/').replace('/','-') if path in SHARE else 'share/start2.jpg')
     return ('<link rel="canonical" href="%s"><meta property="og:description" content="%s"><meta property="og:type" content="website"><meta property="og:site_name" content="SUBVERSIV*REC."><meta property="og:url" content="%s"><meta property="og:image" content="%s"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">'%(BASE+path,E_(g['desc']),BASE+path,s)
+      +''.join('<link rel="preload" href="%sassets/%s-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>'%(rel,f) for f in ('anton','cousine'))
       +'<link rel="icon" href="%sfavicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="192x192" href="%sicon-192.png"><link rel="apple-touch-icon" href="%sapple-touch-icon.png">'%(rel,rel,rel)+ldm(path,g,s))
 def back(path):
     s=path.strip('/').split('/')
@@ -59,7 +60,7 @@ def site():
     for f in set(fonts): w('assets/'+f,open(fp(f),'rb').read())
     w('assets/style.css',css.replace('FONT/',''));w('assets/app.js',js);w('assets/search.js','window.SVIX='+json.dumps(IX,ensure_ascii=False,separators=(',',':')))
     for p_,s_ in SHARE.items(): sharepic(s_,OUT+'share/%s.jpg'%p_.strip('/').replace('/','-'))
-    w('share/start.jpg',open(ROOT+'ig/share-start.jpg','rb').read())
+    w('share/start2.jpg',open(ROOT+'ig/share-start.jpg','rb').read())
     lg=Image.open(SRC+'Bilder/02_SUBVRSV-ARTS/sv-logo-round-120x120.webp').convert('RGBA')
     lg.resize((48,48),Image.LANCZOS).save(OUT+'favicon.ico',sizes=[(16,16),(32,32),(48,48)]);lg.resize((192,192),Image.LANCZOS).save(OUT+'icon-192.png')
     ap=Image.new('RGBA',(180,180),'black');l2=lg.resize((164,164),Image.LANCZOS);ap.alpha_composite(l2,(8,8));ap.convert('RGB').save(OUT+'apple-touch-icon.png')
@@ -99,11 +100,12 @@ def site():
     k=open(ROOT+'tools/klammer.html',encoding='utf8').read()
     for a,b in KL.items(): k=k.replace('@@%s@@'%a,b).replace('@@%sF@@'%a,b.split('/')[-1])
     os.makedirs(ROOT+'root',exist_ok=True)
-    m='<link rel="canonical" href="https://subvrsv.de/"><meta property="og:title" content="SUBVRSV*RTS"><meta property="og:description" content="All projects by XNDL: the archive of the abstract hip hop label SUBVERSIV*REC., the artworks of SUBVRSV*RTS and the music of STOICH."><meta property="og:url" content="https://subvrsv.de/"><meta property="og:image" content="https://subvrsv.de/subversiv-rec/share/start.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="@@R@@apple-touch-icon.png">'+ldj(ORG_,{'@type':'WebSite','name':'SUBVRSV*RTS','url':'https://subvrsv.de/','inLanguage':'en','publisher':{'@id':ORG_['@id']}})
+    m='<link rel="canonical" href="https://subvrsv.de/"><meta property="og:title" content="SUBVRSV*RTS"><meta property="og:description" content="All projects by XNDL: the archive of the abstract hip hop label SUBVERSIV*REC., the artworks of SUBVRSV*RTS and the music of STOICH."><meta property="og:url" content="https://subvrsv.de/"><meta property="og:image" content="https://subvrsv.de/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="@@R@@apple-touch-icon.png">'+ldj(ORG_,{'@type':'WebSite','name':'SUBVRSV*RTS','url':'https://subvrsv.de/','inLanguage':'en','publisher':{'@id':ORG_['@id']}})
     open(ROOT+'root/index.html','w',encoding='utf8').write(k.replace('@@META@@',m).replace('@@R@@','/subversiv-rec/'))
     shutil.copy(OUT+'favicon.ico',ROOT+'root/favicon.ico')
     shutil.copy(ROOT+'birds-web.mp4',ROOT+'root/birds.mp4');shutil.copy(ROOT+'birds.jpg',ROOT+'root/birds.jpg')
     os.makedirs(ROOT+'root/img',exist_ok=True)
+    shutil.copy(ROOT+'ig/share-dach.jpg',ROOT+'root/share.jpg')
     shutil.copy(ROOT+'tools/dirt.webp',ROOT+'root/img/dirt.webp')
     for f in ('I1','I2','I5'): shutil.copy(OUT+KL[f],ROOT+'root/img/')
     pg=[p for p in PG if not PG[p].get('noindex')]
