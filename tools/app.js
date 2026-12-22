@@ -58,3 +58,6 @@ document.fonts.load('40px Anton').then(()=>setTimeout(()=>{s.f.forEach(i=>{const
 /* self-hosted Instagram videos: load only after the click */
 document.addEventListener('click',e=>{const b=e.target.closest('.igv button');if(!b)return;const v=document.createElement('video');v.src=b.dataset.v;v.controls=true;v.playsInline=true;v.poster=b.querySelector('img').src;b.replaceWith(v);v.play().catch(()=>{});v.focus()});
 document.addEventListener('play',e=>{if(e.target.matches&&e.target.matches('.igv video')){if(typeof au!=='undefined'&&au)au.pause();document.querySelectorAll('.igv video').forEach(v=>v!==e.target&&v.pause())}},true);
+
+/* Instagram´ism: reveal older posts, 12 at a time */
+document.addEventListener('click',e=>{if(e.target.id!=='igmore')return;const h=[...document.querySelectorAll('.ig .g4 a[hidden]')];h.slice(0,12).forEach(a=>a.hidden=false);if(h.length<=12)e.target.parentNode.remove()});
