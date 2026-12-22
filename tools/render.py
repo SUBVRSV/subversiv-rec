@@ -125,6 +125,16 @@ def gal(folder,pre,skip=()):
         o+='<a href="%s"><img src="%s" width="%d" height="%d" loading="lazy" decoding="async" alt="%s"></a>'%(im(s,k+'.webp',1200,80,0),im(s,k+'-s.webp',420,72,250,42),w,h,E_({'arts':'Artwork','flyers':'Flyer or artwork','people':'Photo','prints':'Print, canvas or object','vinyl':'Rejection Of Pleasure, vinyl and tape'}[pre]+' %d'%n))
     return '<div class="gal">%s</div>'%o
 page('arts/','SŪBVRSV*RTS','Audio-visual infiltration: artworks by XNDL.',h1('SŪBVRSV*RTS','audio-visual infiltration in 365 artworks (to be continued)')+'<div class="txt"><p>Initiated, designed and implemented by XNDL to create non-conform artwork and designs for the label SUBVERSIV*REC. and music projects like STOICH. The concept designs were mostly AI-generated and then post-processed with graphics software.</p><p>Some of the images may be disturbing to some people. They merely reflect a personal perception and are in no way created with a negative intention, even though they might represent negative intentions of purely fictional personalities. Any similarities with living or already deceased persons are purely coincidental.</p></div>'+gal('10_Instagram-Artworks','arts')[:-6]+gal('02_SUBVRSV-ARTS','arts',('sv-logo','Logomark'))[len('<div class="gal">'):]+'<h2 class="big gh">Prints &amp; canvases</h2>'+gal('11_Instagram-Prints','prints')+'<h2 class="big gh">Rejection Of Pleasure on vinyl</h2>'+gal('12_Instagram-Vinyl','vinyl')+'<p class="c"><a class="btn" href="https://www.instagram.com/subversiv_arts/">SŪBVRSV*RTS on Instagram</a></p>')
+def pick():
+    o='';n=0
+    for f in ('10_Instagram-Artworks','02_SUBVRSV-ARTS','11_Instagram-Prints','12_Instagram-Vinyl'):
+        for x in sorted(os.listdir(SRC+'Bilder/'+f)):
+            if x.startswith(('sv-logo','Logomark')): continue
+            n+=1;k='img/%s/%s-s.webp'%({'1':'arts','0':'arts'}.get(f[0]) if f[:2] in('10','02') else {'11':'prints','12':'vinyl'}[f[:2]],slug(x[:-5]))
+            o+='<button type="button" aria-pressed="false" data-n="%d"><img src="{{i:%s}}" alt="Bild %d" loading="lazy"><b>%d</b></button>'%(n,k,n,n);PICK.append((n,f+'/'+x))
+    return o
+PICK=[]
+if WIP: page('auswahl/','Bilder aussortieren','Interne Auswahlseite',h1('Aussortieren','Klick an, was weg soll. Unten steht die Liste, die kopierst du mir in den Chat.')+'<div class="sel">%s</div><div class="selbar"><button class="btn" type="button" id="selcopy">Liste kopieren</button><output>Noch nichts ausgewählt</output></div>'%pick())
 page('flyers/','Flyers & artwork','Flyers, banners and artwork from the archive.',h1('Flyers &amp; artwork')+gal('03_Flyer-Artwork','flyers'))
 page('people/','People','Photos from the SUBVERSIV*REC. years.',h1('People','Thanks to all of you for the good times and all the memories… in the end that´s all what remains')+gal('04_People','people'))
 # ---- news
