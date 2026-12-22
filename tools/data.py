@@ -53,7 +53,7 @@ REL = {
 2275:("XNDL","Orgelstunde",2009,"C*D|003|03/08","release/2060130"),
 2271:("XNDL","MMXIV",2014,"C*D|004|12/15","release/6504312"),
 2265:("Elektrojudas & XNDL","Elektrojudas / XNDL",2014,"C*D/AC I LP I 004","release/6647174"),
-2386:("Various","Ponowai Flora Sampler",None,"","release/1295119"),
+2386:("Various","Ponowai Flora Sampler",2008,"FLORA SP","release/1295119"),
 2382:("Various","Intrication",2014,"","release/5488001"),
 2378:("Various","Imputed",2013,"","release/4526421"),
 2375:("Chryso & Edward Atlantis","Lipstick Of The Reddest Color",2013,"","release/4555858"),

@@ -123,6 +123,11 @@ for e in EXTRA:
     x=dict(e);x['id']=e['key'];x['slug']=e['key'];x['old']=None;x.setdefault('bc',None)
     if x['cover']=='__preorder__': x['cover']=P[2482]['cover']
     x['tracks']=[['t',*(lambda m:(m[1],m[2]))(re.match(r'(\S+) (.*)',z))] for z in x['tracks']];R.append(x)
+# facts from discogs.com/release/1295119, the old post had none
+for r in R:
+    if r['id']==2386:
+        r['det']=[('Label','Ponowai Flora – FLORA SP'),('Format','Vinyl, 12″, EP'),('Released','2008')]
+        r['tracks']=[['t',*x] for x in (('A1','Tullie The Rapper – Lincoln Continental'),('A2','Tullie The Rapper – Lincoln Continental Edited'),('A3','Tullie The Rapper – True Romance'),('B1','Demune – Vent'),('B2','Rush Ya – Heart Called Machine'),('B3','Otem Rellik – I’m Back Home / Tear Me Apart'),('B4','Hungry Giant – What I Said!'))]
 assert len({r['slug'] for r in R})==len(R),[r['slug'] for r in R]
 # ---------- who is on what
 for a in ART:a['main']=[];a['on']=[]
