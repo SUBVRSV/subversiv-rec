@@ -1,0 +1,44 @@
+# Holt jeden Abend neue oeffentliche Posts der eigenen Instagram-Konten und baut die Website neu.
+name: Instagram abends
+on:
+  schedule:
+    - cron: '23 19 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: instagram
+jobs:
+  posts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: source, path: src}
+      - uses: actions/checkout@v4
+        with: {ref: main, path: web}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q pillow fonttools brotli
+      - name: Arbeitsordner anlegen
+        run: |
+          sudo mkdir -p /home/claude && sudo chown "$USER" /home/claude
+          cp -a src /home/claude/sv && rm -rf /home/claude/sv/.git
+          cd /home/claude/sv && mkdir -p audio site
+          cp "$GITHUB_WORKSPACE"/web/audio/*.mp3 audio/
+          cp -a "$GITHUB_WORKSPACE"/web/assets site/
+          for f in anton cousine; do mkdir -p npm/node_modules/@fontsource/$f/files; cp "$GITHUB_WORKSPACE"/web/assets/$f-*.woff2 npm/node_modules/@fontsource/$f/files/; done
+      - name: Neue Posts holen
+        id: neu
+        run: |
+          cd /home/claude/sv && cp ig/posts.json /tmp/alt.json
+          python3 tools/insta_posts.py
+          if cmp -s ig/posts.json /tmp/alt.json; then echo "neu=nein" >> "$GITHUB_OUTPUT"; echo "Keine neuen Posts"; else echo "neu=ja" >> "$GITHUB_OUTPUT"; fi
+      - name: Bauen und veroeffentlichen
+        if: steps.neu.outputs.neu == 'ja'
+        run: |
+          cd /home/claude/sv && python3 tools/emit.py s | tee /tmp/bau.txt
+          grep -q "broken 0" /tmp/bau.txt
+          git config --global user.name "instagram-job" && git config --global user.email "actions@users.noreply.github.com"
+          cd "$GITHUB_WORKSPACE/web" && find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .github ! -name README.md -exec rm -rf {} + && cp -a /home/claude/sv/site/. .
+          git add -A && git commit -qm "Neue Instagram-Posts" && git push
+          cd "$GITHUB_WORKSPACE/src" && cp -a /home/claude/sv/ig . && git add -A && git commit -qm "Neue Instagram-Posts" && git push

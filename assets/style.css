@@ -128,7 +128,7 @@ body:has(#bar:not([hidden])) #up{bottom:calc(var(--bar,90px) + 16px)}
 .n3{row-gap:0}.nc{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0;margin-bottom:64px}.nc h2,.nc h3,.nc p{align-self:stretch}.nc .more{align-self:start}
 .hero{margin-top:88px;height:auto;min-height:0;aspect-ratio:960/384;background:#000}.home header{background:#000}.emb.pic img{object-fit:contain}
 @media(max-width:860px){.hero{aspect-ratio:1}}
-.me{text-decoration:underline 1px;text-underline-offset:3px}.me:hover{color:var(--red)}.fit .me,h2 .me,.big .me{text-decoration:none}.fit .me:hover{color:inherit;text-decoration:underline .05em;text-underline-offset:.08em}.fit.r .me:hover{color:#fff}
+.me{text-decoration:underline 1px;text-underline-offset:3px}.me:hover{color:var(--red)}.fit .me,h2 .me,.big .me{text-decoration:none}.big.w .me{text-decoration:underline 3px;text-underline-offset:.12em}.fit .me:hover{color:inherit;text-decoration:underline .05em;text-underline-offset:.08em}.fit.r .me:hover{color:#fff}
 .cap{padding-top:10px;line-height:1.5}.emb .cap b,.embs .cap b{font-size:17px!important;letter-spacing:.2px;margin-bottom:2px}.emb .cap span{font-size:11px;letter-spacing:.6px;color:#a8a8a8}.embs .emb:not(.pic) b{font-size:19px!important}
 .letters .arts{font-size:14px;margin:26px 0 0}
 .fit .mac{padding-top:.14em}
@@ -157,6 +157,14 @@ nav#nav{gap:clamp(14px,2.7vw,60px)}
 .ig .g4{flex-wrap:wrap;justify-content:center}.ig .g4 a{position:relative;flex:var(--r) 1 calc(var(--r)*330px);max-width:calc(var(--r)*460px)}
 .g4 i{position:absolute;left:12px;bottom:12px;width:34px;height:34px;border-radius:50%;background:#0009;border:1px solid #fffc}.g4 i:before{content:"";position:absolute;left:12px;top:9px;border:solid #0000;border-width:7px 0 7px 10px;border-left-color:#fff}
 @media(max-width:860px){.ig .g4 a{flex-basis:calc(var(--r)*46vw);max-width:100%}}
+.st .igv figure{flex-basis:calc(var(--r)*200px)}.mo{margin:26px 0 0}.mo .btn{background:none;border:1px solid #fff}.mo .btn:hover{background:#fff}.ig .c:not(.mo){display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.ig .c .btn{margin:0}
+/* poster: full width, lettering behind the hand */
+.poster{position:relative;overflow:hidden;background:var(--red);height:47vw;margin:40px 0 0}
+.poster h2:not(.big){position:absolute;left:0;right:0;top:2.2vw;color:#000;font-size:calc(96vw/var(--w));line-height:1.1;letter-spacing:0;font-kerning:none;white-space:nowrap;text-align:center;margin:0}
+.poster .hand{position:absolute;bottom:0;left:50%;width:54vw;max-width:none;transform:translateX(-46%)}
+.wt{display:grid;grid-template-columns:6fr 5fr;gap:60px;align-items:center}.wt .letters{width:100%;margin:0}.wt .fit{margin:0!important}.wt .tag{margin:0 0 24px -6px}.wt .cta{margin:28px 0 0}
+.back{background:#0009;border:1px solid var(--red);font-size:15px;min-height:40px}.back:hover{background:var(--red);color:#fff}.back:hover i{border-color:#fff}
+@media(max-width:860px){.wt{grid-template-columns:1fr;gap:34px}.poster{height:84vw}.poster .hand{width:82vw}.poster h2:not(.big){top:4vw}}
 /* footer */
 .soc{background:var(--red);color:#000;display:flex;justify-content:center;gap:clamp(30px,8vw,110px);padding:34px 20px}.soc svg{width:52px;height:52px;display:block}.soc a:hover{color:#fff}
 .fb{display:flex;align-items:center;gap:24px;width:min(1140px,100% - 40px);margin:auto;padding:22px 0;font-size:12px}.fb p{margin:0}.fb p:last-child{margin-left:auto}.fb a{padding:12px 0 12px 20px}.fb a:hover{color:var(--red)}
