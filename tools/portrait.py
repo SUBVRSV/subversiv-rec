@@ -9,6 +9,9 @@ if os.path.exists('/tmp/M.npy'):
     sh=np.zeros((1000,1000),np.uint8);cv2.fillPoly(sh,[np.int32([[948,600],[1000,632],[1000,1000],[322,1000],[352,870],[392,790],[430,742],[545,700],[560,730],[610,752],[720,742],[840,690],[915,640]])],255)
     sh=cv2.GaussianBlur(sh,(0,0),2.5).astype(np.float32)/255
     m=np.where(y<688,head,np.maximum(b,np.where(x>540,M[0],0)));m=np.maximum(m,sh*(y>600))
+    # the tattooed arm, traced by hand (both models took it for background)
+    ar=np.zeros((1000,1000),np.uint8);cv2.fillPoly(ar,[np.int32([[400,727],[375,734],[340,737],[302,755],[272,768],[242,781],[212,801],[187,823],[158,838],[143,858],[137,880],[120,892],[102,905],[90,920],[95,935],[106,950],[113,975],[116,1000],[345,1000],[360,850],[410,760]])],255)
+    m=np.maximum(m,cv2.GaussianBlur(ar,(0,0),2.2).astype(np.float32)/255*(y>715))
     m=np.clip((m-.12)/.8,0,1);cv2.imwrite(D+'xndl-maske.png',(m*255).astype(np.uint8))
 m=cv2.imread(D+'xndl-maske.png',0).astype(np.float32)/255
 import PIL.Image as P
@@ -18,4 +21,4 @@ g=.78*g+.22*c;g=np.clip((g-.12)/.86,0,1);g=g**1.45;g=g*.93
 l=cv2.GaussianBlur(g,(0,0),18);g=np.clip(g+(g-l)*.18,0,1)
 y,x=np.mgrid[:1000,:1000]
 w=np.interp(np.arange(1000),[0,560,640,780,1000],[12,12,55,210,230])[:,None];f=np.clip((1000-x)/w,0,1);m=m*f*f*(3-2*f)
-P.fromarray(np.dstack([(g*255).astype(np.uint8)]*3+[(m*255).astype(np.uint8)])).crop((250,0,1000,1000)).save(D+'xndl/img/xndl-frei.webp',quality=86)
+P.fromarray(np.dstack([(g*255).astype(np.uint8)]*3+[(m*255).astype(np.uint8)])).crop((80,0,1000,1000)).save(D+'xndl/img/xndl-arm.webp',quality=86)
