@@ -130,6 +130,7 @@ body:has(#bar:not([hidden])) #up{bottom:calc(var(--bar,90px) + 16px)}
 @media(max-width:860px){.hero{aspect-ratio:1}}
 .me{text-decoration:underline 1px;text-underline-offset:3px}.me:hover{color:var(--red)}.fit .me,h2 .me,.big .me{text-decoration:none}.fit .me:hover{color:inherit;text-decoration:underline .05em;text-underline-offset:.08em}.fit.r .me:hover{color:#fff}
 .cap{padding-top:10px;line-height:1.5}.emb .cap b,.embs .cap b{font-size:17px!important;letter-spacing:.2px;margin-bottom:2px}.emb .cap span{font-size:11px;letter-spacing:.6px;color:#a8a8a8}.embs .emb:not(.pic) b{font-size:19px!important}
+.letters .arts{font-size:14px;margin:26px 0 0}
 /* footer */
 .soc{background:var(--red);color:#000;display:flex;justify-content:center;gap:clamp(30px,8vw,110px);padding:34px 20px}.soc svg{width:52px;height:52px;display:block}.soc a:hover{color:#fff}
 .fb{display:flex;align-items:center;gap:24px;width:min(1140px,100% - 40px);margin:auto;padding:22px 0;font-size:12px}.fb p{margin:0}.fb p:last-child{margin-left:auto}.fb a{padding:12px 0 12px 20px}.fb a:hover{color:var(--red)}
