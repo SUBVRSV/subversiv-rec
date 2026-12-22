@@ -22,7 +22,8 @@ LOGO=lambda:im(SRC+'Bilder/02_SUBVRSV-ARTS/sv-logo-round-120x120.webp','img/logo
 def header(): return '''<a class="skip" href="#main">Skip to content</a><header id="top"><a class="logo" href="{{u:}}"><img src="%s" width="56" height="56" alt="SUBVERSIV*REC. home"></a>
 <button id="burger" aria-expanded="false" aria-controls="nav">Menu</button>
 <nav id="nav" aria-label="Main"><a href="{{u:releases/}}">Releases</a><a href="{{u:artists/}}">Artists</a><a href="{{u:arts/}}">SŪBVRSV*RTS</a><a href="{{u:about/}}">About</a>
-<span class="dd"><button aria-expanded="false">Media</button><span><a href="{{u:music/}}">music &amp; videos</a><a href="{{u:people/}}">people</a><a href="{{u:flyers/}}">flyers &amp; artwork</a><a href="{{u:news/}}">news</a></span></span>
+<a href="{{u:music/}}">Music</a>
+<span class="dd"><button aria-expanded="false">Media</button><span><a href="{{u:people/}}">people</a><a href="{{u:flyers/}}">flyers &amp; artwork</a><a href="{{u:news/}}">news</a></span></span>
 <span class="dd"><button aria-expanded="false">External</button><span><a href="https://open.spotify.com/playlist/4PLXSY5QTFoOuBzYRHa3lU">spotify</a><a href="https://www.youtube.com/user/xndl/playlists">youtube</a><a href="https://www.instagram.com/xndl">Instagram (XNDL)</a><a href="https://xndl.bandcamp.com/">bandcamp</a><a href="https://www.discogs.com/label/7301-subversivrec">discogs</a></span></span></nav>
 <button id="find" aria-label="Search the archive"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.500" d="M10 3a7 7 0 1 1 0 14 7 7 0 0 1 0-14zm5 12 6 6"/></svg></button></header>'''%LOGO()
 def footer(): return '''<footer><div class="soc">%s</div><div class="fb"><img src="%s" width="40" height="40" alt=""><p>Copyright © 2002-2026 SUBVERSIV*REC / OFFBEAT*NET</p><p><a href="{{u:imprint/}}">Impressum</a> <a href="{{u:privacy/}}">Datenschutz</a></p></div></footer>
@@ -102,7 +103,7 @@ for a in ART:
 # ---- music
 def player(rid,ti): 
     r=[r for r in R if r['id']==rid][0];return '<section class="mus"><a class="sq" href="{{u:release/%s/}}">%s</a><div><h2>%s</h2>%s</div></section>'%(r['slug'],cover(r),E_(r['artist']+' - '+r['title']),tl(r))
-page('music/','Music & videos','Listen to XNDL, STOICH, O.T.M. and Drunken Child.',h1('Music &amp; videos','Press play next to a track. Videos start after a click.')+player(2289,'')+player(2271,'')+'<section><h2>Videos</h2><div class="embs">%s</div></section>'%''.join(yt(v[0],v[1]) for v in YT))
+page('music/','Music & videos','Listen to XNDL, STOICH, O.T.M. and Drunken Child.',h1('Music &amp; videos','Press play next to a track. Videos start after a click.')+player(2289,'')+player(2271,'')+player(2278,'')+player(2263,'')+'<section><h2>Complete albums on Bandcamp</h2><div class="embs">%s</div></section>'%''.join(bc(i,BCN[i]) for i in ['731008013','4052991193','993547199','2029605769','1513443736','2381009835','2876993078','1217097490'])+'<section><h2>Videos</h2><div class="embs">%s</div></section>'%''.join(yt(v[0],v[1]) for v in YT))
 # ---- galleries
 def gal(folder,pre,skip=()):
     o='';n=0
