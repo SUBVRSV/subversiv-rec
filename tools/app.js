@@ -27,8 +27,8 @@ const play=b=>{if(!au){au=new Audio();bar=document.createElement('div');bar.id='
 document.addEventListener('click',e=>{const p=e.target.closest('.pl');if(p)return play(p);
  const g=e.target.closest('.gal a');if(g){e.preventDefault();return lb(g)}
  const f=e.target.closest('.filt button');if(f){$$('.filt button').forEach(b=>b.setAttribute('aria-pressed',b===f));$$('.yr').forEach(y=>{let n=0;$$('.tile',y).forEach(t=>{t.hidden=!!f.dataset.f&&t.dataset.cat!==f.dataset.f;n+=!t.hidden});y.hidden=!n});return}
- const m=e.target.closest('.emb button');if(m&&!window.SVPREVIEW){const w=m.parentNode,fr=document.createElement('iframe');fr.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';fr.title=$('b',m).textContent;fr.referrerPolicy='strict-origin-when-cross-origin';fr.src=m.dataset.yt?'https://www.youtube-nocookie.com/embed/'+m.dataset.yt+'?autoplay=1':'https://bandcamp.com/EmbeddedPlayer/album='+m.dataset.bc+'/size=large/bgcol=000000/linkcol=ff0000/artwork=small/transparent=true/';m.remove();w.prepend(fr);w.classList.add('live')}
- else if(m){m.lastChild.textContent='Not available in this preview. Use the link below.'}});
+ const m=e.target.closest('.emb button');if(m&&!window.SVPREVIEW){const w=m.parentNode,fr=document.createElement('iframe');fr.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';fr.title=m.dataset.n;if(m.dataset.bc)fr.className='bcp';fr.referrerPolicy='strict-origin-when-cross-origin';fr.src=m.dataset.yt?'https://www.youtube-nocookie.com/embed/'+m.dataset.yt+'?autoplay=1':'https://bandcamp.com/EmbeddedPlayer/album='+m.dataset.bc+'/size=large/bgcol=000000/linkcol=ff0000/artwork=small/transparent=true/';m.remove();w.prepend(fr);w.classList.add('live')}
+ else if(m){(m.parentNode.querySelector('span')).textContent='Not available in this preview. Use the link below.'}});
 if(matchMedia('(prefers-reduced-motion:reduce)').matches)$$('video').forEach(v=>{v.autoplay=false;v.pause()});
 window.SVCLOSE=()=>{nav.classList.remove('open');$$('.dd>button').forEach(x=>x.setAttribute('aria-expanded','false'));bur.setAttribute('aria-expanded','false');lbx&&shut()};
 })();

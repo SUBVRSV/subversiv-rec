@@ -30,8 +30,14 @@ def footer(): return '''<footer><div class="soc">%s</div><div class="fb"><img sr
 PG={}
 def page(path,title,desc,body,cls=''): PG[path]=dict(title=title,desc=desc,body=body,cls=cls)
 def h1(t,sub=''): return '<h1 class="big">%s</h1>'%t+(('<p class="sub">%s</p>'%sub) if sub else '')
-def yt(i,ti,extra=''): return '<div class="emb"><button data-yt="%s"><b>%s</b><span>Play video. This loads content from YouTube.</span></button><a class="ext" href="https://www.youtube.com/watch?v=%s">Watch on YouTube</a></div>'%(i,E_(ti),i)
-def bc(i,ti): return '<div class="emb"><button data-bc="%s"><b>%s</b><span>Open player. This loads content from Bandcamp.</span></button><a class="ext" href="%s">Listen on Bandcamp</a></div>'%(i,E_(ti),BCURL[i])
+def pv(src,key): return '<img src="%s" alt="" loading="lazy" decoding="async">'%im(src,key,1280,78,480,55)
+def emb(attr,ti,img,verb,site,url): 
+    if not img: return '<div class="emb"><button %s data-n="%s"><b>%s</b><span>%s. This loads content from %s.</span></button><a class="ext" href="%s">Open on %s</a></div>'%(attr,E_(ti),E_(ti),verb,site,url,site)
+    return '<div class="emb pic"><button %s data-n="%s" aria-label="%s: %s">%s<i></i></button><div class="cap"><b>%s</b><span>Loads from %s after your click. <a href="%s">Open on %s</a></span></div></div>'%(attr,E_(ti),verb,E_(ti),img,E_(ti),site,url,site)
+def yt(i,ti,extra=''): return emb('data-yt="%s"'%i,ti,pv(ROOT+'yt/%s.jpg'%i,'img/video/%s.webp'%i),'Play video','YouTube','https://www.youtube.com/watch?v='+i)
+def bc(i,ti):
+    r=next((r for r in R if r['bc']==i and r['cover']),None)
+    return emb('data-bc="%s"'%i,ti,'<img src="%s" alt="" loading="lazy" decoding="async">'%cov(r['cover'],True) if r else '','Open player','Bandcamp',BCURL[i])
 def tl(r):
     o='';au=AUD.get(r['id'],{});n=0
     for k,pos,x,h in r['tracks']:
