@@ -104,6 +104,7 @@ def site():
     shutil.copy(OUT+'favicon.ico',ROOT+'root/favicon.ico')
     shutil.copy(ROOT+'birds-web.mp4',ROOT+'root/birds.mp4');shutil.copy(ROOT+'birds.jpg',ROOT+'root/birds.jpg')
     os.makedirs(ROOT+'root/img',exist_ok=True)
+    shutil.copy(ROOT+'tools/dirt.webp',ROOT+'root/img/dirt.webp')
     for f in ('I1','I2','I5'): shutil.copy(OUT+KL[f],ROOT+'root/img/')
     pg=[p for p in PG if not PG[p].get('noindex')]
     w('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>%s</loc></url>'%(BASE+p) for p in pg)+'</urlset>')
