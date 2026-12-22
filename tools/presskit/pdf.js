@@ -1,0 +1,3 @@
+const {chromium}=require('/home/claude/sv/npm/node_modules/playwright');(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--allow-file-access-from-files']});const p=await b.newPage();await p.goto('file:///home/claude/kit/kit.html');await p.waitForTimeout(900);
+console.log(await p.evaluate(()=>[...document.querySelectorAll('.p')].map(s=>{const f=s.querySelector('.f');if(!f)return 0;const l=[...s.children].filter(c=>c!==f).pop();return Math.round((f.getBoundingClientRect().top-l.getBoundingClientRect().bottom)/3.78)+'mm'})));
+await p.pdf({path:'XNDL Press Kit 2026.pdf',preferCSSPageSize:true,printBackground:true});await b.close()})()
