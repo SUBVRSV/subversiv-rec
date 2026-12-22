@@ -1,0 +1,140 @@
+﻿Welcome
+
+THIS VISIONARY PROJECT EMERGES AS A COLLABORATIVE EFFORT BETWEEN TWO ECLECTIC MUSICIANS, DRUNKEN CHILD (VOCALS/LYRICS) AND XNDL (PRODUCTION/TURNTABLISM): TO PUSH THE ENVELOPE OF WHAT’S POSSIBLE IN THE WORLD OF ADVANCED HIP HOP.-John Doe [National post]
+	Order NowJTNDZGl2JTIwYWxpZ24lM0QlMjJjZW50ZXIlMjIlM0UlMEElM0NhJTIwaHJlZiUzRCUyMiUyMyUyMiUyMHRhcmdldCUzRCUyMl9ibGFuayUyMiUyMHN0eWxlJTNEJTIyJTIwcGFkZGluZy1yaWdodCUzQSUyMDdweCUzQiUyMiUzRSUzQ2ltZyUyMHdpZHRoJTNEJTIyMTMxJTIyJTIwaGVpZ2h0JTNEJTIyNDYlMjIlMjBzcmMlM0QlMjIlMkYlMkZjcm9tYS5pcm9udGVtcGxhdGVzLmNvbSUyRnRoZWdyaWQlMkZ3cC1jb250ZW50JTJGdXBsb2FkcyUyRnNpdGVzJTJGOCUyRjIwMTYlMkYwNCUyRm15dHVuZXMtYnV0dG9uLnBuZyUyMiUyMGNsYXNzJTNEJTIydmNfc2luZ2xlX2ltYWdlLWltZyUyMGF0dGFjaG1lbnQtZnVsbCUyMiUyMGFsdCUzRCUyMmJ1dHRvbm15dHVuZXMlMjIlM0UlM0MlMkZhJTNFJTBBJTBBJTBBJTNDYSUyMGhyZWYlM0QlMjIlMjMlMjIlMjB0YXJnZXQlM0QlMjJfYmxhbmslMjIlMjBzdHlsZSUzRCUyMiUyMHBhZGRpbmctbGVmdCUzQSUyMDdweCUzQiUyMiUzRSUzQ2ltZyUyMHdpZHRoJTNEJTIyMTMxJTIyJTIwaGVpZ2h0JTNEJTIyNDYlMjIlMjBzcmMlM0QlMjIlMkYlMkZjcm9tYS5pcm9udGVtcGxhdGVzLmNvbSUyRnRoZWdyaWQlMkZ3cC1jb250ZW50JTJGdXBsb2FkcyUyRnNpdGVzJTJGOCUyRjIwMTYlMkYwNCUyRmRvb2RsZS1idXR0b24ucG5nJTIyJTIwY2xhc3MlM0QlMjJ2Y19zaW5nbGVfaW1hZ2UtaW1nJTIwYXR0YWNobWVudC1mdWxsJTIyJTIwYWx0JTNEJTIyYnV0dG9uZG9vZGxlJTIyJTNFJTNDJTJGYSUzRSUwQSUwQSUzQyUyRmRpdiUzRQ==„SUBVERSIV*REC. was founded as a Abstract Hip Hop and experimental Music-Label in 2002 by XNDL and MATT (Vinylkingz Record Store).
+
+The label has been releasing the „who-is-who“ of the Underground & Abstract Hip Hop szene at that time.Underground Artists and Collectives like Anticon, Project Blowed, Plague Language and artists like Busdriver, Buck65, The Grouch, Astronautalis, The Shapeshifters and many more… 2007 the label was officially closed“				
+
+	
+		
+			
+				
+							
+			
+				XNDL – brecher
+
+			
+		
+	
+								
+
+JTVCaW5zdGFncmFtLWZlZWQlMjBmZWVkJTNEMiU1RA==	
+		
+			#countdown-6b2a8d05164ba {
+
+			}
+			#countdown-6b2a8d05164ba .countdown-amount{
+				font-family: "Anton"!important;
+				color:#ffffff;
+				font-style:regular;
+				font-weight:400;
+			}
+			#countdown-6b2a8d05164ba .countdown-period{
+				font-family: "Cousine"!important;
+				color:#ffffff;
+				font-style:;
+				font-weight:;
+			}
+			#countdown-6b2a8d05164ba .count_splitter{
+				font-family: "Cousine"!important;
+				color:#ffffff;
+				font-style:regular;
+				font-weight:400;
+			}
+
+						#countdown-6b2a8d05164ba .countdown-block .countdown-amount{
+								font-size:128px;
+												line-height:120px;
+												letter-spacing:-5px;
+							}
+			#countdown-6b2a8d05164ba .countdown-block .countdown-period{
+								font-size: 19px;
+												line-height: 19px;
+												letter-spacing: 2px;
+							}
+			#countdown-6b2a8d05164ba .countdown-block .count_splitter{
+								font-size:128px;
+												line-height:120px;
+							}
+			#countdown-6b2a8d05164ba .countdown-block span.countdown-section{
+								padding-left: 25px;
+				padding-right: 25px;
+							}
+			#countdown-6b2a8d05164ba .countdown-block span.countdown-section span.countdown-amount{
+								margin-bottom: 40px;
+							}
+
+						@media only screen and (max-width:768px){
+				#countdown-6b2a8d05164ba .countdown-block .countdown-amount{
+										font-size: 60px;
+															line-height: 55px;
+															letter-spacing: 1px;
+									}
+				#countdown-6b2a8d05164ba .countdown-block .countdown-period{
+										font-size: 16px;
+															line-height: 16px;
+														}
+				#countdown-6b2a8d05164ba .countdown-block .count_splitter{
+										font-size: 60px;
+															line-height: 55px;
+									}
+				#countdown-6b2a8d05164ba .countdown-block span.countdown-section{
+										padding-left: 5px;
+					padding-right: 5px;
+									}
+				#countdown-6b2a8d05164ba .countdown-block span.countdown-section span.countdown-amount{
+										margin-bottom: 40px;
+									}
+			}
+
+						@media only screen and (max-width:480px){
+				#countdown-6b2a8d05164ba .countdown-block .countdown-amount{
+										font-size: 30px;
+															line-height: 28px;
+															letter-spacing: 1px;
+									}
+				#countdown-6b2a8d05164ba .countdown-block .countdown-period{
+										font-size: 12px;
+															line-height: 12px;
+															letter-spacing: 1px;
+									}
+				#countdown-6b2a8d05164ba .countdown-block .count_splitter{
+										font-size: 30px;
+															line-height: 28px;
+									}
+				#countdown-6b2a8d05164ba .countdown-block span.countdown-section{
+										padding-left: 5px;
+					padding-right: 5px;
+									}
+				#countdown-6b2a8d05164ba .countdown-block span.countdown-section span.countdown-amount{
+										margin-bottom: 40px;
+									}
+			}
+		
+	
+	
+	
+	jQuery(function(){
+		function showsplitter(){
+			var count_id = 'countdown-6b2a8d05164ba';
+			var splitter = ':';
+			var count_path = '#'+count_id+' .countdown-block .countdown-row .countdown-section';
+			jQuery(count_path).after('<div class="count_splitter">'+splitter+'</div>');
+		}
+		/* Countdown Call */
+		function CountCall(Row,Day){
+			jQuery('#'+Row+' .countdown-block').countdown({
+				until: Day,
+				padZeroes: true,
+				format:'D',
+				timezone: +1,
+				onTick: showsplitter,
+				timeSeparator: ':'
+			});
+		};
+		var targetRow = 'countdown-6b2a8d05164ba';
+		var targetDay = new Date(1701443580000);
+
+		CountCall(targetRow,targetDay);
+		//jQuery('.countdown-block').countdown('pause');
+	});

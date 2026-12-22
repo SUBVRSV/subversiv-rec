@@ -1,4 +1,20 @@
-# Build
+# SUBVERSIV*REC. website, Quellen
 
-`python3 tools/emit.py s` writes the website to `site/`. Needs Pillow, ffmpeg and the npm packages @fontsource/anton and @fontsource/cousine in `npm/`. Audio files are in the branch `main` under `audio/`. Set ROOT in tools/build.py and S in tools/parse.py.
-For the final launch set WIP=False in tools/render.py (removes noindex) and fill in the imprint.
+Branch `main`: fertige Website (GitHub Pages). Branch `source`: alles, woraus sie gebaut wird.
+
+## Bauen
+1. Branch `source` nach `/home/claude/sv` auschecken, Branch `main` nach `/home/claude/subversiv-rec`.
+2. Audio: `mkdir -p /home/claude/sv/audio && cp /home/claude/subversiv-rec/audio/*.mp3 /home/claude/sv/audio/`
+3. `pip install pillow fonttools brotli`, Schriften Anton und Cousine liegen in `main/assets` (npm: @fontsource/anton, @fontsource/cousine in `npm/`).
+4. `cd /home/claude/sv && python3 tools/emit.py s` baut nach `site/` und prueft Links.
+5. `bash push.sh "Beschreibung"` veroeffentlicht beide Branches.
+
+## Wo steht was
+- `tools/data.py`: Releases, Kuenstler mit Discogs-ID, Videos, Bandcamp
+- `tools/render.py`: alle Seiten und Texte (About, Impressum, Datenschutz, News-Auswahl, Galerien). `WIP=True` sperrt Suchmaschinen.
+- `tools/style.css`, `tools/app.js`: Aussehen und Funktionen
+- `tools/insta.py`: holt Bilder eigener Instagram-Posts
+- `src/Daten`: Texte der alten WordPress-Seite, `src/Bilder`: alle Bilder (jedes Bild im Ordner erscheint automatisch in der passenden Galerie)
+
+## Regeln
+Look beibehalten (Schwarz, #c01616, Weiss, Anton + Cousine, grosse Typo als Block). Nichts verkaufen. Keine Live-Remixe. Bilder nicht beschneiden. Kuenstler korrekt zu Discogs verlinken, XNDL immer auf artist/xndl. GREIF ist ein eigenes Projekt. Mail-Eintraege (MX) der Domains nie aendern.
