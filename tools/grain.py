@@ -1,5 +1,5 @@
 # film grain on the xndl.de portrait: python3 tools/grain.py <strength> <lines 0..1> <out>
-# used on the site: python3 tools/grain.py .055 0 xndl/img/xndl-portrait4.webp
+# used on the site: python3 tools/grain.py .07 0 xndl/img/xndl-portrait5.webp
 import sys,numpy as np,cv2
 from PIL import Image
 s,l,o=float(sys.argv[1]),float(sys.argv[2]),sys.argv[3]
