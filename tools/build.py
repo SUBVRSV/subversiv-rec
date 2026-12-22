@@ -109,7 +109,7 @@ def paras(s):
     s=re.sub(r'\nJTN\w+={0,2}','',s);s=re.sub(r'Free Download @ Jamendo','',s);s=re.sub(r'\n[^\n]*by XNDL$','',s)
     ps=[x.strip() for x in re.split(r'\n\s*\n',s) if x.strip()]
     return clean(''.join('<p>%s</p>'%esc(x).replace('\n','<br>') for x in ps))
-AUD={'xndl-uar':{4:'uar-beast-from-the-east.mp3'},2271:{i:'mmxiv-%02d.mp3'%i for i in range(1,12)},2278:{1:'landung.mp3'},2289:{i:'bootleg-%02d.mp3'%i for i in range(1,5)},2263:{4:'buck65-ice.mp3',9:'sixtoo-paper-people.mp3'}}
+AUD={'xndl-uar':{1:'uar-begins.mp3'},2271:{i:'mmxiv-%02d.mp3'%i for i in range(1,12)},2278:{1:'landung.mp3'},2289:{i:'bootleg-%02d.mp3'%i for i in range(1,5)},2263:{4:'buck65-ice.mp3',9:'sixtoo-paper-people.mp3'}}
 have=set(os.listdir(ROOT+'audio'))
 R=[]
 for pid,(ar,ti,y,no,dg) in REL.items():

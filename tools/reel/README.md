@@ -4,5 +4,5 @@ Hochkant 1080x1920, 30 fps, unter 60 s, harte Schnitte auf Kick und Snare der ei
 - Dreck: angefressene Fotokopie-Schrift, Korn, Kratzer, Staub, Falten, Halbton-Raster, gerissene Papierkanten, verrutschter Rotdruck und zerrissene Streifen auf dem Schnitt.
 - Klebezettel mit Adresse oder Zahl, leicht schief. Echte Seitenaufnahmen, die auf den Beat springen, dort weniger Dreck, damit man sie lesen kann.
 - Kurze schwarze Pause vor dem zweiten Drop. Ende: Voegel, Adressen, Musiknennung.
-- "Beast from the East": 75 bpm (die 88 im Dateinamen stimmen nicht), Drops bei 45,36 s und 71,1 s.
+- "UAR begins": 75 bpm (die Datei hiess zuerst falsch "beast_from_the_east_88bpm"), Drops bei 45,36 s und 71,1 s.
 Ablauf: srv.py starten, `node film.js` filmt die Seiten, `python3 cut.py 0 1728 out.mp4` rendert, davor 6 Bilder leeres Papier aus `pre.py`, Ton mit ffmpeg dazu (Start 38,76 s, also 0,2 s vor der ersten Kick, 0,12 s einblenden; nie in den Anschlag schneiden). Pfade zeigen auf /home/claude/clip.

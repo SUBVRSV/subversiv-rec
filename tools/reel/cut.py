@@ -182,7 +182,7 @@ def scene(t,f):
     if b>=67:ink(im,typ('e2b',['XNDL.DE'],w=560,cy=.795)[j%3],(255,255,255))
     if b>=68:
         if 'cr' not in _tc:
-            p=Image.new('L',(W,H));d=ImageDraw.Draw(p);f_=font('cousine',34);s='MUSIC: XNDL - BEAST FROM THE EAST';d.text(((W-d.textlength(s,font=f_))/2,1636),s,font=f_,fill=255);_tc['cr']=np.array(p)
+            p=Image.new('L',(W,H));d=ImageDraw.Draw(p);f_=font('cousine',34);s='MUSIC: XNDL - UAR BEGINS';d.text(((W-d.textlength(s,font=f_))/2,1636),s,font=f_,fill=255);_tc['cr']=np.array(p)
         ink(im,_tc['cr'],(255,255,255))
     return im,0
 ART_T=[0,.5,1,1.5,2,3,3.5,4,4.5,5,5.25,5.5]
