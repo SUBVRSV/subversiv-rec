@@ -123,6 +123,8 @@ for e in EXTRA:
     x=dict(e);x['id']=e['key'];x['slug']=e['key'];x['old']=None;x.setdefault('bc',None)
     if x['cover']=='__preorder__': x['cover']=P[2482]['cover']
     x['tracks']=[['t',*(lambda m:(m[1],m[2]))(re.match(r'(\S+) (.*)',z))] for z in x['tracks']];R.append(x)
+for r in R:
+    if r['id']==2116: r['cover']='/home/claude/sv/covers/still-there.jpg'  # larger one from Bandcamp
 # facts from discogs.com/release/1295119, the old post had none
 for r in R:
     if r['id']==2386:
