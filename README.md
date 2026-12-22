@@ -36,3 +36,6 @@ Look beibehalten (Schwarz, #c01616, Weiss, Anton + Cousine, grosse Typo als Bloc
 
 ## Dachseite subvrsv.de
 `tools/klammer.html` ist die Vorlage, `emit.py` baut daraus `root/`. Das Vogel-Video liegt als `birds-web.mp4` + `birds.jpg` (Schleife ohne Sprung, Schwarz angeglichen, ohne Ton). `root/` in das Repo SUBVRSV.github.io kopieren, dort CNAME und die Google-Datei nie loeschen.
+
+## xndl.de
+Eigenstaendige Seite, Repo SUBVRSV/xndl.de. Texte und Links stehen oben in `tools/xndl.py`, `python3 tools/xndl.py` baut `xndl/index.html`. Danach den Inhalt von `xndl/` ins Repo kopieren.

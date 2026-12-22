@@ -11,7 +11,7 @@ def sharepic(src,out):
     s=min(1120/a.width,590/a.height);a=a.resize((int(a.width*s),int(a.height*s)),Image.LANCZOS);bg.paste(a,((1200-a.width)//2,(630-a.height)//2))
     os.makedirs(os.path.dirname(out),exist_ok=True);bg.save(out,quality=80,optimize=False)
 RS_={'release/%s/'%r['slug']:r for r in R};AS_={'artist/%s/'%a['slug']:a for a in ART}
-ORG_={'@type':'Organization','@id':'https://subvrsv.de/#org','name':'SUBVRSV','url':'https://subvrsv.de/','logo':BASE+'icon-192.png','email':'info@subvrsv.de','sameAs':['https://www.instagram.com/subversivrec/','https://www.instagram.com/subversiv_arts/','https://www.instagram.com/stoich_project/','https://www.instagram.com/xndl/']}
+ORG_={'@type':'Organization','@id':'https://subvrsv.de/#org','name':'SUBVRSV*RTS','url':'https://subvrsv.de/','logo':BASE+'icon-192.png','email':'info@subvrsv.de','sameAs':['https://www.instagram.com/subversivrec/','https://www.instagram.com/subversiv_arts/','https://www.instagram.com/stoich_project/','https://www.instagram.com/xndl/']}
 def ldj(*n): return '<script type="application/ld+json">%s</script>'%json.dumps({'@context':'https://schema.org','@graph':list(n)},ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
 def dg_(k,i): return ['https://www.discogs.com/%s/%s'%(k,i)] if i else []
 def ldm(path,g,img):
@@ -99,7 +99,7 @@ def site():
     k=open(ROOT+'tools/klammer.html',encoding='utf8').read()
     for a,b in KL.items(): k=k.replace('@@%s@@'%a,b)
     os.makedirs(ROOT+'root',exist_ok=True)
-    m='<link rel="canonical" href="https://subvrsv.de/"><meta property="og:title" content="SUBVRSV"><meta property="og:description" content="All projects by XNDL: the archive of the abstract hip hop label SUBVERSIV*REC., the artworks of SŪBVRSV*RTS, the music of STOICH and GREIF*XPEDITION."><meta property="og:url" content="https://subvrsv.de/"><meta property="og:image" content="https://subvrsv.de/subversiv-rec/share/start.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="@@R@@apple-touch-icon.png">'+ldj(ORG_,{'@type':'WebSite','name':'SUBVRSV','url':'https://subvrsv.de/','inLanguage':'en','publisher':{'@id':ORG_['@id']}})
+    m='<link rel="canonical" href="https://subvrsv.de/"><meta property="og:title" content="SUBVRSV*RTS"><meta property="og:description" content="All projects by XNDL: the archive of the abstract hip hop label SUBVERSIV*REC., the artworks of SUBVRSV*RTS, the music of STOICH and GREIF*XPEDITION."><meta property="og:url" content="https://subvrsv.de/"><meta property="og:image" content="https://subvrsv.de/subversiv-rec/share/start.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="@@R@@apple-touch-icon.png">'+ldj(ORG_,{'@type':'WebSite','name':'SUBVRSV*RTS','url':'https://subvrsv.de/','inLanguage':'en','publisher':{'@id':ORG_['@id']}})
     open(ROOT+'root/index.html','w',encoding='utf8').write(k.replace('@@META@@',m).replace('@@R@@','/subversiv-rec/'))
     shutil.copy(OUT+'favicon.ico',ROOT+'root/favicon.ico')
     shutil.copy(ROOT+'birds-web.mp4',ROOT+'root/birds.mp4');shutil.copy(ROOT+'birds.jpg',ROOT+'root/birds.jpg')
