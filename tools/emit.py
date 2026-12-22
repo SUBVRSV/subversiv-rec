@@ -1,0 +1,69 @@
+from render import *
+from concurrent.futures import ThreadPoolExecutor
+css=open(ROOT+'tools/style.css').read();js=open(ROOT+'tools/app.js').read()
+F=ROOT+'npm/node_modules/@fontsource/';fonts=re.findall(r'FONT/([\w-]+\.woff2)',css);fp=lambda f:F+('anton' if f[0]=='a' else 'cousine')+'/files/'+f
+def enc_(src,mx,q):
+    a=Image.open(src);a=a.convert('RGBA' if a.mode in('RGBA','LA','P') else 'RGB');a.thumbnail((mx,mx),Image.LANCZOS);b=io.BytesIO();a.save(b,'WEBP',quality=q,method=4);return b.getvalue()
+def site():
+    shutil.rmtree(OUT,ignore_errors=True)
+    def w(p,d):
+        p=OUT+p;os.makedirs(os.path.dirname(p),exist_ok=True);open(p,'wb').write(d if isinstance(d,bytes) else d.encode())
+    with ThreadPoolExecutor(2) as ex: 
+        for k,d in ex.map(lambda k:(k,enc_(*IMG[k][:3])),IMG): w(k,d)
+    for f in set(fonts): w('assets/'+f,open(fp(f),'rb').read())
+    w('assets/style.css',css.replace('FONT/',''));w('assets/app.js',js);w('assets/search.js','window.SVIX='+json.dumps(IX,ensure_ascii=False,separators=(',',':')))
+    w('video/clown.mp4',open(ROOT+'clown.mp4','rb').read())
+    for f in have: w('audio/'+f,open(ROOT+'audio/'+f,'rb').read())
+    def doc(path,g,depth):
+        rel='../'*depth;x=header()+'<main id="main">'+g['body']+'</main>'+footer()
+        if not path: x=x.replace('{{u:}}','./')
+        x=re.sub(r'\{\{u:([^}]*)\}\}',lambda m:(rel+m[1]) or './',x);x=re.sub(r'\{\{[im]:([^}]*)\}\}',lambda m:rel+m[1],x)
+        x=x.replace('href="%s"'%(rel+path),'href="%s" aria-current="page"'%(rel+path)) if path else x
+        return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>%s</title><meta name="description" content="%s">%s<meta property="og:title" content="%s"><meta name="theme-color" content="#000000"><link rel="icon" href="%simg/logo.webp"><link rel="stylesheet" href="%sassets/style.css"></head><body class="%s">%s<script>window.SVURL=p=>"%s"+p</script><script src="%sassets/search.js"></script><script src="%sassets/app.js"></script></body></html>'%(E_(g['title']+('' if not path else ' | SUBVERSIV*REC.')),E_(g['desc']),'<meta name="robots" content="noindex">' if WIP else '',E_(g['title']),rel,rel,g['cls'] or 'sub-page',x,rel,rel,rel)
+    for p,g in PG.items(): w(p+'index.html',doc(p,g,p.count('/')))
+    nf=dict(title='Page not found',desc='',cls='',body=h1('404','This page does not exist. Use the search or go back to the start page.')+'<p class="c"><a class="btn" href="{{u:}}">Start page</a></p>')
+    w('404.html',doc('404',nf,0))
+    # old WordPress addresses
+    old={r['old']:'release/%s/'%r['slug'] for r in R if r['old']};old.update({P[i]['slug']:'news/%s/'%P[i]['slug'] for i in NEWS});old.update({'subversivrecords':'releases/','discography':'releases/','subversivarts':'arts/','2-4':'flyers/','subversiv-impressions':'people/','cognitive-defect-rec':'about/','videos':'music/'})
+    for o,n in old.items():
+        if o+'/' in PG: continue
+        w(o+'/index.html','<!DOCTYPE html><meta charset="utf-8"><title>Moved</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=../%s"><a href="../%s">This page has moved</a>'%(n,n))
+    w('.nojekyll','')
+    bad=0;files={os.path.relpath(os.path.join(d,f),OUT) for d,_,fs in os.walk(OUT) for f in fs}
+    for f in files:
+        if f.endswith('.html'):
+            s=open(OUT+f).read();assert '{{' not in s,f
+            for u in re.findall(r'(?:href|src|poster|data-src)="([^"#]+?)"',s):
+                if re.match(r'https?:',u):continue
+                q=os.path.normpath(os.path.join(os.path.dirname(f),u));q=(q+'/index.html').replace('./','',1) if u.endswith('/') else q
+                if q not in files: bad+=1;print('BROKEN',f,u)
+    print('files',len(files),'broken',bad,'MB',round(sum(os.path.getsize(OUT+f) for f in files)/1e6,1),'without audio',round(sum(os.path.getsize(OUT+f) for f in files if not f.startswith('audio'))/1e6,1))
+def preview():
+    D={};uri=lambda b,m:'data:%s;base64,'%m+base64.b64encode(b).decode()
+    with ThreadPoolExecutor(2) as ex:
+        for k,d in ex.map(lambda k:(k,enc_(IMG[k][0],IMG[k][3],IMG[k][4]) if IMG[k][3] else None),[k for k in IMG if not (k.startswith(('img/arts','img/flyers','img/people')) and not k.endswith('-s.webp'))]): D[k]=uri(d,'image/webp')
+    os.makedirs(ROOT+'pv',exist_ok=True)
+    subprocess.run('ffmpeg -v error -y -i clown.mp4 -vf scale=720:-2 -an -c:v libx264 -crf 31 -preset slow -movflags +faststart pv/clown.mp4',shell=True,cwd=ROOT,check=True)
+    D['video/clown.mp4']=uri(open(ROOT+'pv/clown.mp4','rb').read(),'video/mp4')
+    for f in sorted(have):
+        subprocess.run('ffmpeg -v error -y -i audio/%s -t 40 -af afade=t=out:st=37:d=3 -ac 1 -b:a 48k pv/%s'%(f,f),shell=True,cwd=ROOT,check=True);D['audio/'+f]=uri(open(ROOT+'pv/'+f,'rb').read(),'audio/mpeg')
+    hid=lambda p:'p-'+(p.strip('/').replace('/','-') or 'home')
+    pages={}
+    def conv(x):
+        x=re.sub(r'\{\{u:([^}]*)\}\}',lambda m:'#'+hid(m[1]),x)
+        x=re.sub(r'href="\{\{i:([^}]*)\}\}"',lambda m:'href="#" data-l="%s"'%m[1].replace('.webp','-s.webp'),x)
+        x=re.sub(r'(src|poster)="\{\{[im]:([^}]*)\}\}"',lambda m:'data-%s="%s"'%('i' if m[1]=='src' else 'p',m[2]),x)
+        return re.sub(r'data-src="\{\{m:([^}]*)\}\}"',r'data-src="\1"',x).replace('data-data-i=','data-src=')
+    for p,g in PG.items(): pages[hid(p)]=[g['title'],g['cls'] or 'sub-page',conv(g['body'])]
+    c=css
+    for f in set(fonts): c=c.replace('FONT/'+f,uri(open(fp(f),'rb').read(),'font/woff2'))
+    rt='''const IMGS=window.SVD,PAGES=window.SVP;window.SVPREVIEW=true;const hid=p=>'p-'+(p.replace(/\\/$/,'').replace(/\\//g,'-')||'home');window.SVURL=p=>'#'+hid(p);window.SVMEDIA=k=>IMGS[k];
+const fill=r=>{r.querySelectorAll('[data-i]').forEach(e=>{e.src=IMGS[e.dataset.i];if(e.tagName==='SOURCE')e.parentNode.load()});r.querySelectorAll('[data-p]').forEach(e=>e.poster=IMGS[e.dataset.p]);r.querySelectorAll('[data-l]').forEach(e=>e.setAttribute('href',IMGS[e.dataset.l]))};
+const go=()=>{const h=location.hash.slice(1);if(h==='main')return;if(h&&!PAGES[h]){const t=document.getElementById(h);t&&t.scrollIntoView();return}const g=PAGES[h||'p-home'];document.title=g[0];document.body.className=g[1];const m=document.getElementById('main');m.innerHTML=g[2];fill(m);const v=m.querySelector('video');if(v){v.muted=true;v.play().catch(()=>{})}scrollTo({top:0,behavior:'instant'});window.SVCLOSE&&window.SVCLOSE()};
+fill(document.body);addEventListener('hashchange',go);'''
+    J=lambda o:json.dumps(o,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
+    o='<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SUBVERSIV*REC. website draft</title><meta name="claude:search" content="Draft of the new SUBVERSIV*REC. label archive website: start page with video, releases by year, an A to Z of artists with their own pages, galleries, music player and search. Black, red and white."><style>'+c+'</style></head><body class="home">'+conv(header())+'<main id="main"></main>'+conv(footer())+'<script>window.SVIX='+J(IX)+';window.SVP='+J(pages)+'</script><script>window.SVD='+J(D)+'</script><script>'+rt+'</script><script>'+js+'</script><script>go()</script></body></html>'
+    open(ROOT+'vorschau.html','w').write(o);print('preview MB',round(len(o)/1e6,1),len(D))
+if __name__=='__main__':
+    if 'p' not in sys.argv[1:]: site()
+    if 's' not in sys.argv[1:]: preview()
