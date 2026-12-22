@@ -149,9 +149,17 @@ for n in('XNDL','Drunken Child'):
 for r in R:
     if r['artist'] in('Gunporn',): 
         for n in('XNDL','Bleubird','Siaz','Marcus Graap','Nomad'): BY[n]['on'].append((r,None)) if not any(q[0] is r for q in BY[n]['on']) and r not in BY[n]['main'] else 0
+# his own groups: their releases are releases of the members, not guest appearances
+def own(n,r):
+    if r not in BY[n]['main']: BY[n]['main'].append(r)
+    BY[n]['on']=[q for q in BY[n]['on'] if q[0] is not r]
 for r in R:
-    if r['id']=='rushya-a-modern-day-mccarthy':
-        for n in('XNDL','Ancient Mith'):
-            if not any(q[0] is r for q in BY[n]['on']): BY[n]['on'].append((r,None))
+    if 'Rushya' in r['artist']: own('XNDL',r);own('Ancient Mith',r)
+    if r['artist']=='Gunporn': own('XNDL',r)
+    elif r['artist']=='Various':
+        for x in r['tracks']:
+            if x[0]=='t' and re.match(r'rush ?ya\b',x[2],re.I):
+                for n in('XNDL','Rushya','Ancient Mith'):
+                    if not any(q[0] is r and q[1] is x for q in BY[n]['on']): BY[n]['on']=[q for q in BY[n]['on'] if not(q[0] is r and q[1] is None)]+[(r,x)]
 ART=[a for a in ART if a['main'] or a['on']]
 ART.sort(key=lambda a:re.sub(r'^the ','',a['name'].lower()))
