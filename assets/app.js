@@ -46,3 +46,11 @@ document.fonts.load('40px Anton').then(lay,lay);addEventListener('resize',()=>{i
 (()=>{const b=document.createElement('button');b.id='up';b.type='button';b.setAttribute('aria-label','Back to top');document.body.append(b);
 b.onclick=()=>{scrollTo({top:0});const s=document.querySelector('.logo');s&&s.focus({preventScroll:true})};
 const f=()=>{b.classList.toggle('on',scrollY>innerHeight*.8);const p=document.querySelector('#bar');if(p&&p.offsetHeight)document.body.style.setProperty('--bar',p.offsetHeight+'px')};addEventListener('scroll',f,{passive:true});f()})();
+
+/* back link: returns to the previous page of this site, lists keep filter and position */
+(()=>{const b=document.querySelector('.back');let same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin&&new URL(document.referrer).pathname!==location.pathname&&history.length>1}catch(e){}
+if(b&&same){b.querySelector('span').textContent='Back';b.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();history.back()})}
+const F=()=>[...document.querySelectorAll('.az button,.filt button')],K='sv:'+location.pathname;if(!F().length)return;
+addEventListener('pagehide',()=>{try{sessionStorage[K]=JSON.stringify({y:scrollY,f:F().map((x,i)=>x.getAttribute('aria-pressed')==='true'?i:-1).filter(i=>i>=0)})}catch(e){}});
+const n=performance.getEntriesByType('navigation')[0];if(!n||n.type!=='back_forward')return;let s;try{s=JSON.parse(sessionStorage[K])}catch(e){}if(!s)return;
+document.fonts.load('40px Anton').then(()=>setTimeout(()=>{s.f.forEach(i=>{const x=F()[i];if(x&&x.getAttribute('aria-pressed')!=='true')x.click()});scrollTo({top:s.y,behavior:'instant'})},60))})();
