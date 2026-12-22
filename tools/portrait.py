@@ -28,4 +28,4 @@ from scipy.interpolate import PchipInterpolator as PI
 xs=np.arange(1000);top=PI([70,100,140,200,260,320,375,410],[948,909,863,806,768,743,731,727])(np.clip(xs,70,410))[None]
 rim=np.clip(1-(y-top)/34,0,1)*np.clip((372-x)/30,0,1)*(y>725);soft=cv2.GaussianBlur(g,(0,0),9);g=g*(1-rim)+np.maximum(g,np.clip(.34+.55*soft,0,.8))*rim
 w=np.interp(np.arange(1000),[0,560,640,780,1000],[8,8,28,80,95])[:,None];f=np.clip((1000-x)/w,0,1);m=m*f*f*(3-2*f)
-P.fromarray(np.dstack([(g*255).astype(np.uint8)]*3+[(m*255).astype(np.uint8)])).crop((80,0,1000,928)).save(D+'xndl/img/xndl-portrait3.webp',quality=86)
+P.fromarray(np.dstack([(g*255).astype(np.uint8)]*3+[(m*255).astype(np.uint8)])).crop((80,0,1000,928)).save(D+'tools/portrait-ohne-korn.webp',quality=86)
