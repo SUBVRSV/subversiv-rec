@@ -20,5 +20,7 @@ c=cv2.createCLAHE(1.6,(6,6)).apply(g).astype(np.float32)/255;g=g.astype(np.float
 g=.78*g+.22*c;g=np.clip((g-.12)/.86,0,1);g=g**1.45;g=g*.93
 l=cv2.GaussianBlur(g,(0,0),18);g=np.clip(g+(g-l)*.18,0,1)
 y,x=np.mgrid[:1000,:1000]
-w=np.interp(np.arange(1000),[0,560,640,780,1000],[12,12,55,210,230])[:,None];f=np.clip((1000-x)/w,0,1);m=m*f*f*(3-2*f)
-P.fromarray(np.dstack([(g*255).astype(np.uint8)]*3+[(m*255).astype(np.uint8)])).crop((80,0,1000,1000)).save(D+'xndl/img/xndl-arm.webp',quality=86)
+# lift the shadows on the lower arm, it reads as cut off otherwise
+q=np.clip((335-x)/25,0,1)*np.clip((y-790)/90,0,1);g=g*(1-q)+np.clip(g**.62*1.02,0,1)*q
+w=np.interp(np.arange(1000),[0,560,640,780,1000],[8,8,28,80,95])[:,None];f=np.clip((1000-x)/w,0,1);m=m*f*f*(3-2*f)
+P.fromarray(np.dstack([(g*255).astype(np.uint8)]*3+[(m*255).astype(np.uint8)])).crop((80,0,1000,928)).save(D+'xndl/img/xndl-portrait.webp',quality=86)
