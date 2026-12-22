@@ -31,7 +31,7 @@ body{font:15px/1.75 Cousine,monospace;letter-spacing:1px;text-transform:uppercas
 h1 span{display:block;font:400 calc(99.4cqw/var(--w))/1 Anton,Impact,sans-serif;font-kerning:none;letter-spacing:0;white-space:nowrap;margin:0 0 .06em}.k{color:var(--red)}.lo{display:block;width:99.4%;height:auto;margin:0 0 .5em}h1{font-size:26px}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}header p b{font-weight:400;color:#fff;background:var(--red);padding:1px 7px}
 header{background:linear-gradient(#0000 34%,#000 74%),radial-gradient(34vw 68vh at 60% 32%,#2b2828,#141212 55%,#000);border-bottom:8px solid var(--red);padding:clamp(40px,4vw,64px) 0}header .w{display:grid;grid-template-columns:1.12fr 1fr;gap:clamp(30px,5vw,64px);align-items:center}
 header{position:relative}header::before{content:"";position:absolute;inset:0;background:url(img/grain2.webp) 0 0/350px;pointer-events:none}header .tx{position:relative}header img{display:block;align-self:end;justify-self:center;width:auto;max-width:100%}h1{max-width:440px}header p{margin:26px 0 0}header p a{text-decoration:underline 1px;text-underline-offset:4px}header p a:hover{color:var(--red)}
-nav{display:flex;flex-wrap:wrap;gap:10px}nav a{font:400 17px/1 Anton,Impact,sans-serif;letter-spacing:.3px;background:var(--red);padding:15px 22px}nav a:hover{background:#fff;color:#000}header nav{margin-top:24px}
+nav{display:flex;flex-wrap:wrap;gap:10px}nav a{font:400 17px/1 Anton,Impact,sans-serif;letter-spacing:.3px;background:var(--red);padding:15px 22px}nav a:hover{background:#fff;color:#000}header nav{margin-top:24px}@media(min-width:1101px){header nav{gap:8px;flex-wrap:nowrap}header nav a{padding:15px 17px;white-space:nowrap}}nav a.pk{background:#000;box-shadow:inset 0 0 0 1px #fff}nav a.pk:hover{background:#fff}
 section{padding:64px 0 0}h2{font:400 clamp(38px,5vw,60px)/1 Anton,Impact,sans-serif;letter-spacing:0;color:var(--red);margin-bottom:26px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}.two h2{margin-bottom:20px}
 .v{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:1px solid #333;background:#000;cursor:pointer}.v img,.v iframe{display:block;width:100%;height:100%;object-fit:contain;border:0}
@@ -58,13 +58,15 @@ H='''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="view
 <main class="w"><section class="two"><div><h2>Listen</h2><ol>%s</ol><p class="cap">The first two from %s, the second loads from Bandcamp after your click. The rest from %s.</p></div><div><h2>Watch</h2><button class="v" data-id="%s" data-t="%s" aria-label="Play video: %s"><img src="img/video.webp" width="640" height="360" alt=""><i></i></button><p class="cap">%s. Loads from YouTube after your click.</p></div></section>
 <section><h2>Projects</h2><div class="pr">%s</div></section>
 <section class="two"><div><h2>More music</h2><nav aria-label="More music">%s</nav></div><div><h2>Social</h2><nav aria-label="Social">%s</nav></div></section></main>
-<footer class="w"><a href="mailto:info@subvrsv.de">info@subvrsv.de</a>%s%s</footer>
+<footer class="w"><a href="mailto:info@subvrsv.de">info@subvrsv.de</a><a href="press/">Press kit</a>%s%s</footer>
 <script>%s</script></body></html>'''%(E(desc),E(desc),json.dumps(ld,ensure_ascii=False).replace('<','\\u003c'),css,LOGO+'<b class="vh">XNDL</b> '+''.join('<span%s style="--w:%s">%s</span>'%(' class="k"' if c else '',w(t),E(t)) for c,t in WALL),
- *[a(PROJ[i][3],E(PROJ[i][0])) for i in range(6)],bt(MAIN),
+ *[a(PROJ[i][3],E(PROJ[i][0])) for i in range(6)],bt(MAIN)+'<a class="pk" href="press/">Press kit</a>',
  ''.join('<li><button class="t" data-s="audio/%s.mp3" aria-pressed="false"><i></i><span>%s</span><em>UAR</em></button><div class="bar"><b></b></div></li>'%(f,E(t)) for f,t in TOP)+''.join('<li><button class="t" data-b="%s" aria-expanded="false"><i></i><span>%s</span><em>UAR</em></button></li>'%(i,E(t)) for i,t in BC)+''.join('<li><a class="t ex" href="%s" target="_blank" rel="noopener me"><i></i><span>%s</span><em>%s</em></a></li>'%(E(u),E(t),E(n)) for u,t,n in EXT)+''.join('<li><button class="t" data-s="audio/%s.mp3" aria-pressed="false"><i></i><span>%s</span></button><div class="bar"><b></b></div></li>'%(f,E(t)) for f,t in TR),a('https://xndl.bandcamp.com/album/uar','UAR'),a(A+'release/xndl-mmxiv/','MMXIV'),VID[0],E(VID[1]),E(VID[1]),E(VID[1]),
  ''.join(a(u,'<span class="im">%s</span><span><strong>%s</strong><small>%s</small></span>'%(im(f),E(n),E(d)),'p') for n,d,f,u in PROJ),bt(MUSIC),bt(SOC),a(A+'imprint/','Impressum'),a(A+'privacy/','Datenschutz'),js)
 open(O+'index.html','w',encoding='utf8').write(H)
 open(O+'robots.txt','w').write('User-agent: *\nAllow: /\nSitemap: https://xndl.de/sitemap.xml\n')
-open(O+'sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://xndl.de/</loc></url></urlset>')
+open(O+'sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://xndl.de/</loc></url><url><loc>https://xndl.de/press/</loc></url></urlset>')
 open(O+'CNAME','w').write('xndl.de\n');open(O+'.nojekyll','w').close()
 print(len(H))
+
+import subprocess,sys;subprocess.run([sys.executable,'/home/claude/sv/tools/press.py'],check=True)
