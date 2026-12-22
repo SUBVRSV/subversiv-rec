@@ -1,9 +1,15 @@
 from build import *
 E_=esc
 WIP=True
-IG=[("https://www.instagram.com/p/Dgi0ap-gIty/","Assassin LP on the turntable"),("https://www.instagram.com/p/DgQgexuAyy3/","XNDL in front of a mirror"),("https://www.instagram.com/reel/Dfe01Q4g9I2/","Sampler pads in red light"),("https://www.instagram.com/p/DfP9rNlgPy4/","She Wants Revenge LP on the turntable")]
+IG=json.load(open('/home/claude/sv/ig/posts.json'))  # all posts of @xndl, newest first, filled by tools/insta_posts.py
 # Instagram´ism videos: (file in ig/video without extension, title). Newest first. Rule: only posts/stories tagged #xndl #subversivrec #subversivrts #stoichproject
 IGV=[('DgkBaP7x-Ob','STOICH - Operation W-E-I-R-D-O (edit)')]
+def igp():
+    o=''
+    for p in IG:
+        j=ROOT+'ig/posts/%s.jpg'%p['code'];w,h=Image.open(j).size;ti=(p['cap'].split('\n')[0].strip() or 'Post')[:90]
+        o+='<a style="--r:%.4f" href="https://www.instagram.com/p/%s/"><img src="%s" alt="%s" loading="lazy">%s</a>'%(w/h,p['code'],im(j,'img/ig/%s.webp'%p['code'],900,80,300,55),E_('Instagram: '+ti),'<i></i>' if p['video'] else '')
+    return o
 def igv(n=99):
     o=''
     for f,ti in IGV[:n]:
@@ -191,7 +197,7 @@ home='''<h1 class="vh">SUBVERSIV*REC.</h1><section class="hero"><video autoplay 
 <section class="wrap"><h2 class="big">audio-visual infiltration</h2>%s</section>
 <section class="what"><span class="tri"></span><img class="dude" src="%s" alt="A person in a red hoodie reaches out a hand"><div class="wrap"><h2 class="big">SUBVERSIV*REC.</h2><hr><img class="tag" src="%s" width="228" height="103" alt="subversiv records tag"><h3>What?</h3><p>„SUBVERSIV*REC. was founded as an abstract hip hop and experimental music label in 2002 by XNDL and MATT (Vinylkingz Record Store).</p><p>The label has been releasing the „who-is-who“ of the underground &amp; abstract hip hop scene at that time. Underground artists and collectives like Anticon, Project Blowed, Plague Language and artists like Busdriver, Buck65, The Grouch, Astronautalis, The Shapeshifters and many more…</p><p>2007 the label was officially closed“</p><p class="cta"><a class="btn" href="{{u:releases/}}">%d releases</a><a class="btn" href="{{u:artists/}}">%d artists</a></p></div></section>
 <section class="wrap ig"><h2 class="big">Instagram´ism</h2><div class="g4">%s</div><p class="c"><a class="btn" href="https://www.instagram.com/xndl/">Follow @xndl on Instagram</a></p></section>@@IGV@@
-<section class="album"><img class="bg" src="%s" alt=""><span class="dots"></span><div class="wrap"><h2 class="big">First STOICH album</h2><p class="big w">[Drunken Child &amp; XNDL]</p><div class="two">%s%s</div></div></section>'''%(im(ROOT+'poster.jpg','img/poster.webp',960,70,640,40),''.join(ncard(i,'h3') for i in NEWS[:3]),yt('utmkabxIDl8','XNDL - Antestor'),im(cr('dude8-crop-sv.webp'),'img/dude.webp',930,85,700,70),im(SRC+'Bilder/08_Records/subversiv-logo-trans.webp','img/tag.webp',228,90),len(R),len(ART),''.join('<a style="--r:%.4f" href="%s"><img src="%s" alt="%s" loading="lazy"></a>'%((lambda z:z[0]/z[1])(Image.open(ROOT+'ig/%d.webp'%(k+1)).size),u,im(ROOT+'ig/%d.webp'%(k+1),'img/ig%d.webp'%(k+1),640,80,300,55),E_(t_)) for k,(u,t_) in enumerate(IG)),im(cr('erik-muller-zrfD9aVUVsU-unsplash-1.webp'),'img/hall.webp',1000,75,800,50),tile(al),tile(lp))
+<section class="album"><img class="bg" src="%s" alt=""><span class="dots"></span><div class="wrap"><h2 class="big">First STOICH album</h2><p class="big w">[Drunken Child &amp; XNDL]</p><div class="two">%s%s</div></div></section>'''%(im(ROOT+'poster.jpg','img/poster.webp',960,70,640,40),''.join(ncard(i,'h3') for i in NEWS[:3]),yt('utmkabxIDl8','XNDL - Antestor'),im(cr('dude8-crop-sv.webp'),'img/dude.webp',930,85,700,70),im(SRC+'Bilder/08_Records/subversiv-logo-trans.webp','img/tag.webp',228,90),len(R),len(ART),igp(),im(cr('erik-muller-zrfD9aVUVsU-unsplash-1.webp'),'img/hall.webp',1000,75,800,50),tile(al),tile(lp))
 home=home.replace('@@IGV@@','<section class="wrap st"><h2 class="big">Story´ism</h2>%s</section>'%igv() if IGV else '')
 page('','SUBVERSIV*REC.','Archive of the abstract hip hop label SUBVERSIV*REC., founded in 2002 by XNDL and Matt. Releases, artists, music and artwork.',home,'home')
 # ---- search index
