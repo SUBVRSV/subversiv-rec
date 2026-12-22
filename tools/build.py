@@ -149,5 +149,9 @@ for n in('XNDL','Drunken Child'):
 for r in R:
     if r['artist'] in('Gunporn',): 
         for n in('XNDL','Bleubird','Siaz','Marcus Graap','Nomad'): BY[n]['on'].append((r,None)) if not any(q[0] is r for q in BY[n]['on']) and r not in BY[n]['main'] else 0
+for r in R:
+    if r['id']=='rushya-a-modern-day-mccarthy':
+        for n in('XNDL','Ancient Mith'):
+            if not any(q[0] is r for q in BY[n]['on']): BY[n]['on'].append((r,None))
 ART=[a for a in ART if a['main'] or a['on']]
 ART.sort(key=lambda a:re.sub(r'^the ','',a['name'].lower()))
