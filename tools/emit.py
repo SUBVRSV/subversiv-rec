@@ -12,7 +12,7 @@ def sharepic(src,out):
     os.makedirs(os.path.dirname(out),exist_ok=True);bg.save(out,quality=80,optimize=False)
 def meta(path,g,rel):
     s=BASE+('share/%s.jpg'%path.strip('/').replace('/','-') if path in SHARE else 'share/start.jpg')
-    return ('<meta property="og:description" content="%s"><meta property="og:type" content="website"><meta property="og:site_name" content="SUBVERSIV*REC."><meta property="og:url" content="%s"><meta property="og:image" content="%s"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">'%(E_(g['desc']),BASE+path,s)
+    return ('<link rel="canonical" href="%s"><meta property="og:description" content="%s"><meta property="og:type" content="website"><meta property="og:site_name" content="SUBVERSIV*REC."><meta property="og:url" content="%s"><meta property="og:image" content="%s"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">'%(BASE+path,E_(g['desc']),BASE+path,s)
       +'<link rel="icon" href="%sfavicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="192x192" href="%sicon-192.png"><link rel="apple-touch-icon" href="%sapple-touch-icon.png">'%(rel,rel,rel))
 def back(path):
     s=path.strip('/').split('/')
@@ -43,12 +43,18 @@ def site():
         if not path: x=x.replace('{{u:}}','./')
         x=re.sub(r'\{\{u:([^}]*)\}\}',lambda m:(rel+m[1]) or './',x);x=re.sub(r'\{\{[im]:([^}]*)\}\}',lambda m:rel+m[1],x)
         x=x.replace('href="%s"'%(rel+path),'href="%s" aria-current="page"'%(rel+path)) if path else x
-        x=re.sub(r'<a ((?:[^>]*? )?)href="(https?://(?!subvrsv\.github\.io)[^"]*)"',r'<a \1target="_blank" rel="noopener" href="\2"',x)
+        x=re.sub(r'<a ((?:[^>]*? )?)href="(https?://(?!subvrsv\.(?:github\.io|de)/)[^"]*)"',r'<a \1target="_blank" rel="noopener" href="\2"',x)
         return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>%s</title><meta name="description" content="%s">%s<meta property="og:title" content="%s"><meta name="theme-color" content="#000000">%s<link rel="stylesheet" href="%sassets/style.css?v=VER_"></head><body class="%s">%s<script>window.SVURL=p=>"%s"+p</script><script src="%sassets/search.js?v=VER_"></script><script src="%sassets/app.js?v=VER_"></script></body></html>'.replace('VER_',VER)%(E_(g['title']+('' if not path else ' | SUBVERSIV*REC.')),E_(g['desc']),'<meta name="robots" content="noindex">' if WIP else '',E_(g['title']),meta(path,g,rel),rel,g['cls'] or 'sub-page',x,rel,rel,rel)
     for p,g in PG.items(): w(p+'index.html',doc(p,g,p.count('/')))
     k=open(ROOT+'tools/klammer.html',encoding='utf8').read()
     for a,b in KL.items(): k=k.replace('@@%s@@'%a,b)
-    w('subvrsv/index.html',k.replace('@@META@@','<meta name="robots" content="noindex"><link rel="icon" href="@@R@@favicon.ico" sizes="48x48">').replace('@@R@@','../'))
+    os.makedirs(ROOT+'root',exist_ok=True)
+    m='<link rel="canonical" href="https://subvrsv.de/"><meta property="og:title" content="SUBVRSV"><meta property="og:description" content="Projects by XNDL: SUBVERSIV*REC., SUBVRSV*RTS, STOICH and GREIF*XPEDITION."><meta property="og:url" content="https://subvrsv.de/"><meta property="og:image" content="https://subvrsv.de/subversiv-rec/share/start.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="@@R@@apple-touch-icon.png">'
+    open(ROOT+'root/index.html','w',encoding='utf8').write(k.replace('@@META@@',m).replace('@@R@@','/subversiv-rec/'))
+    shutil.copy(OUT+'favicon.ico',ROOT+'root/favicon.ico')
+    pg=[p for p in PG if not PG[p].get('noindex')]
+    w('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>%s</loc></url>'%(BASE+p) for p in pg)+'</urlset>')
+    open(ROOT+'root/robots.txt','w').write('User-agent: *\nAllow: /\nSitemap: https://subvrsv.de/subversiv-rec/sitemap.xml\n')
     nf=dict(title='Page not found',desc='',cls='',body=h1('404','This page does not exist. Use the search or go back to the start page.')+'<p class="c"><a class="btn" href="{{u:}}">Start page</a></p>')
     w('404.html',doc('404',nf,0))
     # old WordPress addresses

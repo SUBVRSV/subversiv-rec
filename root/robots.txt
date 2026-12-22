@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://subvrsv.de/subversiv-rec/sitemap.xml
