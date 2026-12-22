@@ -95,10 +95,20 @@ def details(p):
         elif re.match(r'^(Limited edition|Lim\.edition)',l,re.I): o.append(('Edition',re.sub(r'^\S+ ?edition:? *','',re.sub(r'^Lim\.edition','Limited edition',l),flags=re.I)))
         elif re.match(r'^(Artwork|Audio)',l): o.append(('Credits',l))
     return o
+# archive only: no wording that offers something for sale
+DROP=('The album is available on stoich','We are open to collaborations','Sharing the production costs','Affiliate marketing','6 Million ways to die','Projected shipping dates','The images do not yet show')
+SWAP=[(' and can be purchased here',''),(' and are still looking for partners regarding production and distribution',''),(' However, instrumental versions can be purchased/licensed individually for further artistic purposes after review.',''),('It´s only available at a few stores and in the Offbeat*Mailorder.',' It was only available at a few stores and in the Offbeat*Mailorder.'),('For more info or buying a copy check','For more info check'),('More information and buy your copy @','More information @'),('The release is available on limited','The release came out on limited')]
+def clean(h):
+    for a,c in SWAP: h=h.replace(a,c)
+    o=[]
+    for q in re.findall(r'<p>.*?</p>',h,re.S):
+        l=[x for x in q[3:-4].split('<br>') if not re.sub('<[^>]+>','',x).strip().startswith(DROP)]
+        if ''.join(l).strip(): o.append('<p>%s</p>'%'<br>'.join(l))
+    return ''.join(o)
 def paras(s):
     s=re.sub(r'\nJTN\w+={0,2}','',s);s=re.sub(r'Free Download @ Jamendo','',s);s=re.sub(r'\n[^\n]*by XNDL$','',s)
     ps=[x.strip() for x in re.split(r'\n\s*\n',s) if x.strip()]
-    return ''.join('<p>%s</p>'%esc(x).replace('\n','<br>') for x in ps)
+    return clean(''.join('<p>%s</p>'%esc(x).replace('\n','<br>') for x in ps))
 AUD={2271:{i:'mmxiv-%02d.mp3'%i for i in range(1,12)},2278:{1:'landung.mp3'},2289:{i:'bootleg-%02d.mp3'%i for i in range(1,5)},2263:{4:'buck65-ice.mp3',9:'sixtoo-paper-people.mp3'}}
 have=set(os.listdir(ROOT+'audio'))
 R=[]
