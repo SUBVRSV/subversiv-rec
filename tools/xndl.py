@@ -6,7 +6,7 @@ R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/'
 O=R+'xndl/';E=html.escape;A='https://subvrsv.de/subversiv-rec/'
 _f=TTFont(O+'fonts/anton-latin-400-normal.woff2');_c=_f.getBestCmap();_h=_f['hmtx'];_u=_f['head'].unitsPerEm
 w=lambda s:'%.4f'%(sum(_h[_c[ord(c)]][0] for c in s.upper())/_u)
-WALL=[('k','XNDL'),('','Producer & DJ,'),('','turntablist,'),('','visual concepter,'),('','musicologist.')]
+WALL=[('k','XNDL'),('','Musicologist'),('','& underground'),('','evangelist.')]
 MAIN=[('Bandcamp','https://xndl.bandcamp.com/'),('Spotify','https://open.spotify.com/user/1167102850'),('YouTube','https://www.youtube.com/channel/UCfSwOnK5WikgI7LxJCPllNA'),('Instagram','https://www.instagram.com/xndl/')]
 MUSIC=[('Subvert','https://www.subvert.fm/xndl/'),('Apple Music','https://music.apple.com/us/artist/xndl/100964417'),('SoundCloud','https://soundcloud.com/xndl'),('Mixcloud','https://www.mixcloud.com/xndl/'),('Jamendo','https://www.jamendo.com/artist/338122/xndl'),('Last.fm','https://www.last.fm/music/XNDL')]
 SOC=[('Facebook','https://www.facebook.com/75.xndl/'),('TikTok','https://www.tiktok.com/@xndl_sv'),('Pinterest','https://pin.it/1UiVEx0Mb')]
@@ -25,7 +25,7 @@ css='''@font-face{font-family:Anton;src:url(fonts/anton-latin-400-normal.woff2) 
 body{font:15px/1.75 Cousine,monospace;letter-spacing:1px;text-transform:uppercase}a{color:inherit;text-decoration:none}:focus-visible{outline:3px solid #fff;outline-offset:4px}
 .w{width:min(1140px,100% - 40px);margin:auto}h1,h2,p{margin:0;font-weight:400}h1{container-type:inline-size}
 h1 span{display:block;font:400 calc(99.4cqw/var(--w))/1 Anton,Impact,sans-serif;font-kerning:none;letter-spacing:0;white-space:nowrap;margin:0 0 .06em}.k{color:var(--red)}
-header{background:#221f1f url(img/grund.webp) center/cover;border-bottom:8px solid var(--red);padding:clamp(40px,4vw,64px) 0}header .w{display:grid;grid-template-columns:1.12fr 1fr;gap:clamp(30px,5vw,64px);align-items:center}
+header{background:#0a0a0a url(img/wald2.webp) top/cover;border-bottom:8px solid var(--red);padding:clamp(40px,4vw,64px) 0}header .w{display:grid;grid-template-columns:1.12fr 1fr;gap:clamp(30px,5vw,64px);align-items:center}
 header img{display:block;border-radius:50%;box-shadow:0 0 0 8px #000;margin-inline:auto;width:min(100%,400px);height:auto}header p{margin:26px 0 0}header p a{text-decoration:underline 1px;text-underline-offset:4px}header p a:hover{color:var(--red)}
 nav{display:flex;flex-wrap:wrap;gap:10px}nav a{font:400 17px/1 Anton,Impact,sans-serif;letter-spacing:.3px;background:var(--red);padding:15px 22px}nav a:hover{background:#fff;color:#000}header nav{margin-top:24px}
 section{padding:64px 0 0}h2{font:400 clamp(38px,5vw,60px)/1 Anton,Impact,sans-serif;letter-spacing:0;color:var(--red);margin-bottom:26px}
@@ -49,7 +49,7 @@ def im(f): x,y=size(f);return '<img src="img/%s.webp" width="%d" height="%d" alt
 H='''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>XNDL | Producer, DJ and visual concepter</title><meta name="description" content="%s"><link rel="canonical" href="https://xndl.de/"><meta property="og:type" content="profile"><meta property="og:title" content="XNDL"><meta property="og:description" content="%s"><meta property="og:url" content="https://xndl.de/"><meta property="og:image" content="https://xndl.de/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#000000"><link rel="icon" href="favicon.ico" sizes="48x48"><link rel="preload" href="fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><script type="application/ld+json">%s</script><style>
 %s
 </style></head><body>
-<header><div class="w"><h1>%s</h1><div><img src="img/xndl-rund.webp" width="900" height="900" alt="Portrait of XNDL"><p>Underground evangelist. Producer of %s, %s and %s. Founder of %s, %s and %s.</p><nav aria-label="XNDL on">%s</nav></div></div></header>
+<header><div class="w"><h1>%s</h1><div><img src="img/xndl-wald.webp" width="900" height="900" alt="Portrait of XNDL"><p>Producer, DJ, turntablist and visual concepter. The head behind %s, %s and %s. Founder of %s, %s and %s.</p><nav aria-label="XNDL on">%s</nav></div></div></header>
 <main class="w"><section class="two"><div><h2>Listen</h2><ol>%s</ol><p class="cap">From the album %s</p></div><div><h2>Watch</h2><button class="v" data-id="%s" data-t="%s" aria-label="Play video: %s"><img src="img/video.webp" width="640" height="360" alt=""><i></i></button><p class="cap">%s. Loads from YouTube after your click.</p></div></section>
 <section><h2>Projects</h2><div class="pr">%s</div></section>
 <section class="two"><div><h2>More music</h2><nav aria-label="More music">%s</nav></div><div><h2>Social</h2><nav aria-label="Social">%s</nav></div></section></main>
