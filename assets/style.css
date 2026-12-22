@@ -167,6 +167,9 @@ nav#nav{gap:clamp(14px,2.7vw,60px)}
 #up{border:1px solid #0006;box-shadow:0 0 0 1px #fff5}
 #nav .hm svg{display:block;margin-top:-2px}@media(min-width:861px){#nav .hm span{display:none}}@media(max-width:860px){#nav .hm svg{display:none}}
 .embs.one{grid-template-columns:minmax(0,560px)}
+/* phone: titles never wider than the screen, long names and addresses may break */
+@media(max-width:860px){.ttl,.ah .ttl,.ah:not(.pic) .ttl{font-size:min(clamp(56px,17vw,110px),calc((100vw - 44px)/var(--lw)))}}
+main p,main li,main dd,main figcaption,.tl span,.app strong,.tile strong,.nc h2,.nc h3,.post h1,.rt h1{overflow-wrap:anywhere}
 /* footer */
 .soc{background:var(--red);color:#000;display:flex;justify-content:center;gap:clamp(30px,8vw,110px);padding:34px 20px}.soc svg{width:52px;height:52px;display:block}.soc a:hover{color:#fff}
 .fb{display:flex;align-items:center;gap:24px;width:min(1140px,100% - 40px);margin:auto;padding:22px 0;font-size:12px}.fb p{margin:0}.fb p:last-child{margin-left:auto}.fb a{padding:12px 0 12px 20px}.fb a:hover{color:var(--red)}
