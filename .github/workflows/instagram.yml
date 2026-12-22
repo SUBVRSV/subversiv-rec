@@ -4,6 +4,8 @@ on:
   schedule:
     - cron: '23 19 * * *'
   workflow_dispatch:
+    inputs:
+      immer: {description: 'Auch ohne neue Posts bauen', type: boolean, default: false}
 permissions:
   contents: write
 concurrency: instagram
@@ -34,11 +36,11 @@ jobs:
           python3 tools/insta_posts.py
           if cmp -s ig/posts.json /tmp/alt.json; then echo "neu=nein" >> "$GITHUB_OUTPUT"; echo "Keine neuen Posts"; else echo "neu=ja" >> "$GITHUB_OUTPUT"; fi
       - name: Bauen und veroeffentlichen
-        if: steps.neu.outputs.neu == 'ja'
+        if: steps.neu.outputs.neu == 'ja' || inputs.immer
         run: |
           cd /home/claude/sv && python3 tools/emit.py s | tee /tmp/bau.txt
           grep -q "broken 0" /tmp/bau.txt
           git config --global user.name "instagram-job" && git config --global user.email "actions@users.noreply.github.com"
           cd "$GITHUB_WORKSPACE/web" && find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .github ! -name README.md -exec rm -rf {} + && cp -a /home/claude/sv/site/. .
-          git add -A && git commit -qm "Neue Instagram-Posts" && git push
-          cd "$GITHUB_WORKSPACE/src" && cp -a /home/claude/sv/ig . && git add -A && git commit -qm "Neue Instagram-Posts" && git push
+          git add -A && (git diff --cached --quiet || git commit -qm "Neue Instagram-Posts") && git push
+          cd "$GITHUB_WORKSPACE/src" && cp -a /home/claude/sv/ig . && git add -A && (git diff --cached --quiet || git commit -qm "Neue Instagram-Posts") && git push
