@@ -4,12 +4,15 @@ WIP=True
 IG=[("https://www.instagram.com/p/Dgi0ap-gIty/","Assassin LP on the turntable"),("https://www.instagram.com/p/DgQgexuAyy3/","XNDL in front of a mirror"),("https://www.instagram.com/reel/Dfe01Q4g9I2/","Sampler pads in red light"),("https://www.instagram.com/p/DfP9rNlgPy4/","She Wants Revenge LP on the turntable")]
 # Instagram´ism videos: (file in ig/video without extension, title). Newest first. Rule: only posts/stories tagged #xndl #subversivrec #subversivrts #stoichproject
 IGV=[('DgkBaP7x-Ob','STOICH - Operation W-E-I-R-D-O (edit)')]
-def igv():
+def igv(n=99):
     o=''
-    for f,ti in IGV:
+    for f,ti in IGV[:n]:
         j=ROOT+'ig/video/%s.jpg'%f;w,h=Image.open(j).size
         o+='<figure style="--r:%.4f"><button type="button" data-v="{{m:video/ig/%s.mp4}}" aria-label="Play video: %s"><img src="%s" alt="" loading="lazy"><i></i></button><figcaption>%s</figcaption></figure>'%(w/h,f,E_(ti),im(j,'img/video/ig-%s.webp'%f,1280,80,480,55),E_(ti))
     return '<div class="igv">%s</div>'%o if o else ''
+# absolute address, needed for link previews. Change when the domain moves
+BASE='https://subvrsv.github.io/subversiv-rec/'
+SHARE={}  # page path -> image for link previews
 IMG={}   # key -> (source, maxsize, quality, preview maxsize, preview quality)
 def im(src,key,mx,q=80,pm=None,pq=None): IMG[key]=(src,mx,q,pm or mx,pq or q);return '{{i:%s}}'%key
 def cov(path,big=False):
@@ -30,8 +33,7 @@ LOGO=lambda:im(SRC+'Bilder/02_SUBVRSV-ARTS/sv-logo-round-120x120.webp','img/logo
 def header(): return '''<a class="skip" href="#main">Skip to content</a><header id="top"><a class="logo" href="{{u:}}"><img src="%s" width="56" height="56" alt="SUBVERSIV*REC. home"></a>
 <button id="burger" aria-expanded="false" aria-controls="nav">Menu</button>
 <nav id="nav" aria-label="Main"><a href="{{u:releases/}}">Releases</a><a href="{{u:artists/}}">Artists</a><a href="{{u:arts/}}">SŪBVRSV*RTS</a><a href="{{u:about/}}">About</a>
-<a href="{{u:music/}}">Music</a>
-<span class="dd"><button aria-expanded="false">Media</button><span><a href="{{u:people/}}">people</a><a href="{{u:flyers/}}">flyers &amp; artwork</a><a href="{{u:news/}}">news</a></span></span>
+<span class="dd"><button aria-expanded="false">Media</button><span><a href="{{u:music/}}">music &amp; videos</a><a href="{{u:people/}}">people</a><a href="{{u:flyers/}}">flyers &amp; artwork</a><a href="{{u:news/}}">news</a></span></span>
 <span class="dd"><button aria-expanded="false">External</button><span><a href="https://open.spotify.com/playlist/4PLXSY5QTFoOuBzYRHa3lU">spotify</a><a href="https://www.youtube.com/user/xndl/playlists">youtube</a><a href="https://www.instagram.com/xndl">Instagram (XNDL)</a><a href="https://xndl.bandcamp.com/">bandcamp</a><a href="https://www.discogs.com/label/7301-subversivrec">discogs</a></span></span></nav>
 <button id="find" aria-label="Search the archive"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.500" d="M10 3a7 7 0 1 1 0 14 7 7 0 0 1 0-14zm5 12 6 6"/></svg></button></header>'''%LOGO()
 def footer(): return '''<footer><div class="soc">%s</div><div class="fb"><img src="%s" width="40" height="40" alt=""><p>Copyright © 2002-2026 SUBVERSIV*REC / OFFBEAT*NET</p><p><a href="{{u:imprint/}}">Impressum</a> <a href="{{u:privacy/}}">Datenschutz</a></p></div></footer>
@@ -80,6 +82,7 @@ for r in R:
     if r['no'] and not any(r['no'].replace('|','')[:6] in v.replace('|','') for k,v in det): det.insert(1,('Catalogue no.',r['no']))
     if not det: det=[('Section',LAB[r['cat']])]+([('Released',str(r['year']))] if r['year'] else [])
     body='<article class="rel"><div class="rc">%s</div><div class="rt"><h1>%s</h1><p class="by">%s</p><dl>%s</dl>%s</div><div class="rx">%s%s</div><div class="ry">%s</div></article>'%(cover(r,True),E_(r['title']),r['ahtml'],''.join('<div><dt>%s</dt><dd>%s</dd></div>'%(E_(k),E_(v)) for k,v in det),('<a class="btn" href="%s">View on Discogs</a>'%dg if dg else ''),'<h2>About this release</h2>'+paras(r['intro']) if r['intro'].strip() else '',(bc(r['bc'],r['title']) if r['bc'] else '')+''.join(yt(i,n) for i,n,_ in YT if (r['id']==2314 and i=='Qq9grLe5x_U')or(r['id']==2311 and i=='_AAv5chhGyw')or(r['id']=='stoich-total-rejection-of-pleasure' and i in('eb8S3-XcEGs','PGFUTDsfkN8'))or(r['id']==2289 and i in('9w_hcehmrgw','zQvHKRaMbt4','QQg-KNOpa7Q','GVzSgi-pvrA'))),('<h2>Tracklist</h2>'+tl(r)) if r['tracks'] else '')
+    if r['cover']: SHARE['release/%s/'%r['slug']]=r['cover']
     page('release/%s/'%r['slug'],r['title']+' by '+r['artist'],(r['artist']+' - '+r['title']+'. '+', '.join(v for k,v in r['det'][:2]))[:155],body)
 # ---- artists
 def key(a): 
@@ -119,6 +122,7 @@ for a in ART:
     vs=[v for v in YT if n in v[2]]
     if n in BCA: b+='<section><h2>Music</h2><div class="embs">%s</div></section>'%''.join(bc(i,BCN[i]) for i in BCA[n])
     if vs: b+='<section><h2>Videos</h2><div class="embs">%s</div></section>'%''.join(yt(v[0],v[1]) for v in vs)
+    if n in PIC: SHARE['artist/%s/'%a['slug']]=PIC[n]
     page('artist/%s/'%a['slug'],n,'%s in the SUBVERSIV*REC. archive: releases, tracks and Discogs profile.'%n,b)
 # ---- music
 def player(rid,ti): 
@@ -133,16 +137,6 @@ def gal(folder,pre,skip=()):
         o+='<a href="%s"><img src="%s" width="%d" height="%d" loading="lazy" decoding="async" alt="%s"></a>'%(im(s,k+'.webp',1200,80,0),im(s,k+'-s.webp',420,72,250,42),w,h,E_({'arts':'Artwork','flyers':'Flyer or artwork','people':'Photo','prints':'Print, canvas or object','vinyl':'Rejection Of Pleasure, vinyl and tape'}[pre]+' %d'%n))
     return '<div class="gal">%s</div>'%o
 page('arts/','SŪBVRSV*RTS','Audio-visual infiltration: artworks by XNDL.',h1('SŪBVRSV*RTS','audio-visual infiltration in 365 artworks (to be continued)')+'<div class="txt"><p>Initiated, designed and implemented by XNDL to create non-conform artwork and designs for the label SUBVERSIV*REC. and music projects like STOICH. The concept designs were mostly AI-generated and then post-processed with graphics software.</p><p>Some of the images may be disturbing to some people. They merely reflect a personal perception and are in no way created with a negative intention, even though they might represent negative intentions of purely fictional personalities. Any similarities with living or already deceased persons are purely coincidental.</p></div>'+gal('10_Instagram-Artworks','arts')[:-6]+gal('02_SUBVRSV-ARTS','arts',('sv-logo','Logomark'))[len('<div class="gal">'):]+'<h2 class="big gh">Prints &amp; canvases</h2>'+gal('11_Instagram-Prints','prints')+'<h2 class="big gh">Rejection Of Pleasure on vinyl</h2>'+gal('12_Instagram-Vinyl','vinyl')+'<p class="c"><a class="btn" href="https://www.instagram.com/subversiv_arts/">SŪBVRSV*RTS on Instagram</a></p>')
-def pick():
-    o='';n=0
-    for f in ('10_Instagram-Artworks','02_SUBVRSV-ARTS','11_Instagram-Prints','12_Instagram-Vinyl'):
-        for x in sorted(os.listdir(SRC+'Bilder/'+f)):
-            if x.startswith(('sv-logo','Logomark')): continue
-            n+=1;k='img/%s/%s-s.webp'%({'1':'arts','0':'arts'}.get(f[0]) if f[:2] in('10','02') else {'11':'prints','12':'vinyl'}[f[:2]],slug(x[:-5]))
-            o+='<button type="button" aria-pressed="false" data-n="%d"><img src="{{i:%s}}" alt="Bild %d" loading="lazy"><b>%d</b></button>'%(n,k,n,n);PICK.append((n,f+'/'+x))
-    return o
-PICK=[]
-if WIP: page('auswahl/','Bilder aussortieren','Interne Auswahlseite',h1('Aussortieren','Klick an, was weg soll. Unten steht die Liste, die kopierst du mir in den Chat.')+'<div class="sel">%s</div><div class="selbar"><button class="btn" type="button" id="selcopy">Liste kopieren</button><output>Noch nichts ausgewählt</output></div>'%pick())
 page('flyers/','Flyers & artwork','Flyers, banners and artwork from the archive.',h1('Flyers &amp; artwork')+gal('03_Flyer-Artwork','flyers'))
 page('people/','People','Photos from the SUBVERSIV*REC. years.',h1('People','Thanks to all of you for the good times and all the memories… in the end that´s all what remains')+gal('04_People','people'))
 # ---- news
@@ -152,7 +146,23 @@ for _p in P.values():
         if _p['slug'].startswith(_k): _p['cover']=_v;print('news image',_p['slug'])
 for _p in P.values():
     if 'STOICH-1st-demo' in str(_p.get('cover')): _p['cover']='Bilder/10_Instagram-Artworks/10-stoich-record-heads.webp'
-NEWS=[2534,2402,1962,1839,1762,1737,1722,2203,1690,1644,973,977,1706]
+P[90002]=dict(id=90002,slug='stoich-working-on-new-tracks',date='2026-12-22',title='STOICH - working on new tracks',cat='sv',cover='Bilder/10_Instagram-Artworks/00-stoich-mushroom-heads.webp',tracks=[],intro='''STOICH are back in the lab. DRUNKEN CHILD and XNDL are working on a few new tracks at the moment.
+
+No date, no pressure. It is done when it is done.
+
+A first taste is already here: „Operation W-E-I-R-D-O“ (edit), from the forthcoming release „tape dust manifesto“. Share it, love it, hate it.
+
+If you want to know what happens next, follow XNDL or the STOICH project on Instagram. Updates will show up there first.''')
+P[90001]=dict(id=90001,slug='new-website-new-infrastructure',date='2026-12-22',title='New website. Same attitude.',cat='sv',cover='Bilder/10_Instagram-Artworks/03-one-click-wonder.webp',tracks=[],intro='''We tore the old website down and rebuilt it from scratch, on a completely new infrastructure. Faster, leaner, no database, no plugins.
+
+The look stayed. The archive grew.
+
+What is new: every artist now has a page of their own, with releases, tracks and a link to Discogs. All releases can be filtered by year and label. The search finds artists, releases, tracks and catalogue numbers. You can listen to selected tracks right here, and the SUBVRSV*RTS gallery has been sorted out and extended.
+
+What is gone: cookies, tracking and forms. Videos only load after your click.
+
+This is an archive, not a shop. Have a look around, and if something is missing or wrong, let us know.''')
+NEWS=[90002,90001,2534,2402,1962,1839,1762,1737,1722,2203,1690,1644,973,977,1706]
 def ncard(i,lv='h2'):
     p=P[i];tx_=re.sub(r'\s+',' ',re.sub('<[^>]+>',' ',paras(p['intro'].split('Platforms:')[0].split('You can find')[0])));tx_=html.unescape(tx_).strip().replace('idiots.What','idiots. What');s=tx_[:330];s=s[:s.rfind(' ')]+'…' if len(tx_)>330 else s
     return '<article class="nc"><a href="{{u:news/%s/}}" tabindex="-1" aria-hidden="true"><span class="nimg"><img class="bl" src="%s" alt="" loading="lazy"><img src="%s" alt="" loading="lazy"></span></a><%s><a href="{{u:news/%s/}}">%s</a></%s><p>%s</p><a class="more" href="{{u:news/%s/}}" aria-label="Read more: %s">Read more</a></article>'%(p['slug'],cov(p['cover']),cov(p['cover']),lv,p['slug'],E_(p['title']),lv,E_(s),p['slug'],E_(p['title']))
@@ -162,7 +172,8 @@ for i in NEWS:
     if i==1962: tx=tx[:tx.index('Platforms:')]
     if i==1706: tx=tx[:tx.index('You can find')]
     if i==1690: tx=re.sub(r' => \S+','',tx)
-    ex={1962:bc('2029605769','Instrumentals #1'),1762:bc('4052991193','Official Live Bootleg'),1722:yt('zQvHKRaMbt4','Legba (live remix)'),2402:yt('eb8S3-XcEGs','Total Rejection Of Pleasure (official teaser)'),1706:'<a class="btn" href="https://open.spotify.com/playlist/4PLXSY5QTFoOuBzYRHa3lU">Open the Spotify playlist</a>'}.get(i,'')
+    ex={90002:igv(1)+'<p class="c"><a class="btn" href="https://www.instagram.com/xndl/">XNDL on Instagram</a><a class="btn" href="https://www.instagram.com/stoich_project/">STOICH on Instagram</a></p>',90001:'<p class="c"><a class="btn" href="{{u:releases/}}">Releases</a><a class="btn" href="{{u:artists/}}">Artists</a><a class="btn" href="{{u:arts/}}">SŪBVRSV*RTS</a></p>',1962:bc('2029605769','Instrumentals #1'),1762:bc('4052991193','Official Live Bootleg'),1722:yt('zQvHKRaMbt4','Legba (live remix)'),2402:yt('eb8S3-XcEGs','Total Rejection Of Pleasure (official teaser)'),1706:'<a class="btn" href="https://open.spotify.com/playlist/4PLXSY5QTFoOuBzYRHa3lU">Open the Spotify playlist</a>'}.get(i,'')
+    SHARE['news/%s/'%p['slug']]=p['cover']
     page('news/%s/'%p['slug'],p['title'],p['title'],'<article class="post"><img src="%s" alt=""><h1 class="big">%s</h1><p class="sub"><time datetime="%s">%s</time></p><div class="txt">%s</div>%s</article>'%(cov(p['cover'],True),E_(p['title']),p['date'],'%s.%s.%s'%(p['date'][8:],p['date'][5:7],p['date'][:4]),paras(tx),ex))
 # ---- about, legal
 page('about/','About','About the label SUBVERSIV*REC. and the Offbeat Network.',h1('About')+'<div class="letters">'+fit('r','Founded in 2002','by XNDL and Matt.')+'''<p class="s">SUBVERSIV*REC. was an abstract hip hop and experimental music label. It released the „who-is-who“ of the underground &amp; abstract hip hop scene at that time: Anticon, Project Blowed, Plague Language, Busdriver, Buck65, The Grouch, Astronautalis, The Shapeshifters and many more. More than 50 releases, its own worldwide-operating distribution &amp; event network, two online shops and a clothing line called subversiv*clothing.</p>'''
@@ -179,8 +190,9 @@ home='''<h1 class="vh">SUBVERSIV*REC.</h1><section class="hero"><video autoplay 
 <section class="wrap news"><h2 class="big">The News</h2><div class="n3">%s</div><p class="c"><a class="btn" href="{{u:news/}}">All news</a></p></section>
 <section class="wrap"><h2 class="big">audio-visual infiltration</h2>%s</section>
 <section class="what"><span class="tri"></span><img class="dude" src="%s" alt="A person in a red hoodie reaches out a hand"><div class="wrap"><h2 class="big">SUBVERSIV*REC.</h2><hr><img class="tag" src="%s" width="228" height="103" alt="subversiv records tag"><h3>What?</h3><p>„SUBVERSIV*REC. was founded as an abstract hip hop and experimental music label in 2002 by XNDL and MATT (Vinylkingz Record Store).</p><p>The label has been releasing the „who-is-who“ of the underground &amp; abstract hip hop scene at that time. Underground artists and collectives like Anticon, Project Blowed, Plague Language and artists like Busdriver, Buck65, The Grouch, Astronautalis, The Shapeshifters and many more…</p><p>2007 the label was officially closed“</p><p class="cta"><a class="btn" href="{{u:releases/}}">%d releases</a><a class="btn" href="{{u:artists/}}">%d artists</a></p></div></section>
-<section class="wrap ig"><h2 class="big">Instagram´ism</h2>'''+igv()+'''<div class="g4">%s</div><p class="c"><a class="btn" href="https://www.instagram.com/xndl/">Follow @xndl on Instagram</a></p></section>
-<section class="album"><img class="bg" src="%s" alt=""><span class="dots"></span><div class="wrap"><h2 class="big">First STOICH album</h2><p class="big w">[Drunken Child &amp; XNDL]</p><div class="two">%s%s</div></div></section>'''%(im(ROOT+'poster.jpg','img/poster.webp',960,70,640,40),''.join(ncard(i,'h3') for i in(2534,2402,1962)),yt('utmkabxIDl8','XNDL - Antestor'),im(cr('dude8-crop-sv.webp'),'img/dude.webp',930,85,700,70),im(SRC+'Bilder/08_Records/subversiv-logo-trans.webp','img/tag.webp',228,90),len(R),len(ART),''.join('<a style="--r:%.4f" href="%s"><img src="%s" alt="%s" loading="lazy"></a>'%((lambda z:z[0]/z[1])(Image.open(ROOT+'ig/%d.webp'%(k+1)).size),u,im(ROOT+'ig/%d.webp'%(k+1),'img/ig%d.webp'%(k+1),640,80,300,55),E_(t_)) for k,(u,t_) in enumerate(IG)),im(cr('erik-muller-zrfD9aVUVsU-unsplash-1.webp'),'img/hall.webp',1000,75,800,50),tile(al),tile(lp))
+<section class="wrap ig"><h2 class="big">Instagram´ism</h2><div class="g4">%s</div><p class="c"><a class="btn" href="https://www.instagram.com/xndl/">Follow @xndl on Instagram</a></p></section>@@IGV@@
+<section class="album"><img class="bg" src="%s" alt=""><span class="dots"></span><div class="wrap"><h2 class="big">First STOICH album</h2><p class="big w">[Drunken Child &amp; XNDL]</p><div class="two">%s%s</div></div></section>'''%(im(ROOT+'poster.jpg','img/poster.webp',960,70,640,40),''.join(ncard(i,'h3') for i in NEWS[:3]),yt('utmkabxIDl8','XNDL - Antestor'),im(cr('dude8-crop-sv.webp'),'img/dude.webp',930,85,700,70),im(SRC+'Bilder/08_Records/subversiv-logo-trans.webp','img/tag.webp',228,90),len(R),len(ART),''.join('<a style="--r:%.4f" href="%s"><img src="%s" alt="%s" loading="lazy"></a>'%((lambda z:z[0]/z[1])(Image.open(ROOT+'ig/%d.webp'%(k+1)).size),u,im(ROOT+'ig/%d.webp'%(k+1),'img/ig%d.webp'%(k+1),640,80,300,55),E_(t_)) for k,(u,t_) in enumerate(IG)),im(cr('erik-muller-zrfD9aVUVsU-unsplash-1.webp'),'img/hall.webp',1000,75,800,50),tile(al),tile(lp))
+home=home.replace('@@IGV@@','<section class="wrap st"><h2 class="big">Story´ism</h2>%s</section>'%igv() if IGV else '')
 page('','SUBVERSIV*REC.','Archive of the abstract hip hop label SUBVERSIV*REC., founded in 2002 by XNDL and Matt. Releases, artists, music and artwork.',home,'home')
 # ---- search index
 IX=[]

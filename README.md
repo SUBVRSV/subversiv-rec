@@ -18,3 +18,9 @@ Branch `main`: fertige Website (GitHub Pages). Branch `source`: alles, woraus si
 
 ## Regeln
 Look beibehalten (Schwarz, #c01616, Weiss, Anton + Cousine, grosse Typo als Block). Nichts verkaufen. Keine Live-Remixe. Bilder nicht beschneiden. Kuenstler korrekt zu Discogs verlinken, XNDL immer auf artist/xndl. GREIF ist ein eigenes Projekt. Mail-Eintraege (MX) der Domains nie aendern.
+
+## Story´ism und Instagram
+- Auf die Seite kommen nur eigene Storys und Posts von @xndl mit mindestens einem Hashtag: #xndl #subversivrec #subversivrts #stoichproject. Nie fremde Reels.
+- `python3 tools/insta_tags.py xndl` listet die neuesten oeffentlichen Posts und markiert Treffer. Storys sind nicht oeffentlich abrufbar, die schickt XNDL als Datei.
+- Video als `ig/video/NAME.mp4` plus Standbild `NAME.jpg` ablegen und in `tools/render.py` oben in `IGV` eintragen (neueste zuerst).
+- `BASE` in `tools/render.py` beim Domainumzug anpassen (Linkvorschau).

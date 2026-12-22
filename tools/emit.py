@@ -2,6 +2,18 @@ from render import *
 from concurrent.futures import ThreadPoolExecutor
 css=open(ROOT+'tools/style.css').read();js=open(ROOT+'tools/app.js').read()
 F=ROOT+'npm/node_modules/@fontsource/';fonts=re.findall(r'FONT/([\w-]+\.woff2)',css);fp=lambda f:F+('anton' if f[0]=='a' else 'cousine')+'/files/'+f
+def sharepic(src,out):
+    "1200x630 preview: whole picture on its own blurred, darkened backdrop"
+    from PIL import ImageFilter,ImageEnhance
+    a=Image.open(src if src[0]=='/' else SRC+src).convert('RGBA');k=Image.new('RGBA',a.size,'black');k.alpha_composite(a);a=k.convert('RGB')
+    s=max(1200/a.width,630/a.height);z=a.resize((int(a.width*s/8)+1,int(a.height*s/8)+1)).filter(ImageFilter.GaussianBlur(6));x,y=(z.width-150)//2,(z.height-78)//2
+    bg=ImageEnhance.Brightness(z.crop((x,y,x+150,y+79))).enhance(.4).resize((1200,630),Image.BICUBIC)
+    s=min(1120/a.width,590/a.height);a=a.resize((int(a.width*s),int(a.height*s)),Image.LANCZOS);bg.paste(a,((1200-a.width)//2,(630-a.height)//2))
+    os.makedirs(os.path.dirname(out),exist_ok=True);bg.save(out,quality=80,optimize=False)
+def meta(path,g,rel):
+    s=BASE+('share/%s.jpg'%path.strip('/').replace('/','-') if path in SHARE else 'share/start.jpg')
+    return ('<meta property="og:description" content="%s"><meta property="og:type" content="website"><meta property="og:site_name" content="SUBVERSIV*REC."><meta property="og:url" content="%s"><meta property="og:image" content="%s"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">'%(E_(g['desc']),BASE+path,s)
+      +'<link rel="icon" href="%sfavicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="192x192" href="%sicon-192.png"><link rel="apple-touch-icon" href="%sapple-touch-icon.png">'%(rel,rel,rel))
 def back(path):
     s=path.strip('/').split('/')
     n={'artist':('artists/','All artists'),'release':('releases/','All releases'),'news':('news/','All news')}.get(s[0]) if len(s)==2 else None
@@ -18,6 +30,11 @@ def site():
         for k,d in ex.map(lambda k:(k,enc_(*IMG[k][:3])),IMG): w(k,d)
     for f in set(fonts): w('assets/'+f,open(fp(f),'rb').read())
     w('assets/style.css',css.replace('FONT/',''));w('assets/app.js',js);w('assets/search.js','window.SVIX='+json.dumps(IX,ensure_ascii=False,separators=(',',':')))
+    for p_,s_ in SHARE.items(): sharepic(s_,OUT+'share/%s.jpg'%p_.strip('/').replace('/','-'))
+    w('share/start.jpg',open(ROOT+'ig/share-start.jpg','rb').read())
+    lg=Image.open(SRC+'Bilder/02_SUBVRSV-ARTS/sv-logo-round-120x120.webp').convert('RGBA')
+    lg.resize((48,48),Image.LANCZOS).save(OUT+'favicon.ico',sizes=[(16,16),(32,32),(48,48)]);lg.resize((192,192),Image.LANCZOS).save(OUT+'icon-192.png')
+    ap=Image.new('RGBA',(180,180),'black');l2=lg.resize((164,164),Image.LANCZOS);ap.alpha_composite(l2,(8,8));ap.convert('RGB').save(OUT+'apple-touch-icon.png')
     w('video/clown.mp4',open(ROOT+'clown.mp4','rb').read())
     for f,_ in IGV: w('video/ig/%s.mp4'%f,open(ROOT+'ig/video/%s.mp4'%f,'rb').read())
     for f in have: w('audio/'+f,open(ROOT+'audio/'+f,'rb').read())
@@ -26,7 +43,7 @@ def site():
         if not path: x=x.replace('{{u:}}','./')
         x=re.sub(r'\{\{u:([^}]*)\}\}',lambda m:(rel+m[1]) or './',x);x=re.sub(r'\{\{[im]:([^}]*)\}\}',lambda m:rel+m[1],x)
         x=x.replace('href="%s"'%(rel+path),'href="%s" aria-current="page"'%(rel+path)) if path else x
-        return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>%s</title><meta name="description" content="%s">%s<meta property="og:title" content="%s"><meta name="theme-color" content="#000000"><link rel="icon" href="%simg/logo.webp"><link rel="stylesheet" href="%sassets/style.css?v=VER_"></head><body class="%s">%s<script>window.SVURL=p=>"%s"+p</script><script src="%sassets/search.js?v=VER_"></script><script src="%sassets/app.js?v=VER_"></script></body></html>'.replace('VER_',VER)%(E_(g['title']+('' if not path else ' | SUBVERSIV*REC.')),E_(g['desc']),'<meta name="robots" content="noindex">' if WIP else '',E_(g['title']),rel,rel,g['cls'] or 'sub-page',x,rel,rel,rel)
+        return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>%s</title><meta name="description" content="%s">%s<meta property="og:title" content="%s"><meta name="theme-color" content="#000000">%s<link rel="stylesheet" href="%sassets/style.css?v=VER_"></head><body class="%s">%s<script>window.SVURL=p=>"%s"+p</script><script src="%sassets/search.js?v=VER_"></script><script src="%sassets/app.js?v=VER_"></script></body></html>'.replace('VER_',VER)%(E_(g['title']+('' if not path else ' | SUBVERSIV*REC.')),E_(g['desc']),'<meta name="robots" content="noindex">' if WIP else '',E_(g['title']),meta(path,g,rel),rel,g['cls'] or 'sub-page',x,rel,rel,rel)
     for p,g in PG.items(): w(p+'index.html',doc(p,g,p.count('/')))
     nf=dict(title='Page not found',desc='',cls='',body=h1('404','This page does not exist. Use the search or go back to the start page.')+'<p class="c"><a class="btn" href="{{u:}}">Start page</a></p>')
     w('404.html',doc('404',nf,0))
