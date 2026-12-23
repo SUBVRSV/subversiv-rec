@@ -1,4 +1,5 @@
-# Master-Stil für Reels (STOICH / XNDL / SUBVRSV*RTS)
+# Master-Stil für STOICH
+Verspielt, trippig in den Motiven, angestaubt, dreckig. Das Gegenstück für XNDL steht im XNDL-Master.
 Abgenommen am 23.12.2026. Referenz: "STOICH New Tracks Reel MASTER.mp4", 59 s, 1080x1920, 30 fps.
 
 ## Look
