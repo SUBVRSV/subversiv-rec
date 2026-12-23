@@ -43,3 +43,4 @@ Vögel, STOÏCH-Logo, Bandcamp-Adresse, Formate, Musik- und Footage-Nennung, Kon
 - "Beast From The East": 90 bpm, Raster 0,17 s + k * 2/3 s, Drums voll ab 21,50 s, Ausschnitt ab 15,97 s.
 - Historische Clips fürs Relaunch Reel und das geplante O.T.M.-Reel: O.T.M. X-Large Festival (Publikum, Scratch-Session mit Stempel 18/6/99), O.T.M. Liveshow um 1999, OTM_SihlAreal (Zürich 2003), SUBVERSION Vol. 2 Trailer (Abraxas 2006). Private Szenen aus SihlAreal nicht verwenden.
 - Aus dem Video genommene Fotos (Wunsch XNDL): mta07, mta08, DSCN3864, P1010107, cocane-subversion 033 und 021, IMG-1196, 1.webp, mikesch02, IMG-2445. Auf der Webseite bleiben sie.
+- O.T.M.-Reel (23.12.2026): otm.py, runotm.sh, otm/audio.py. Nur historische Aufnahmen auf eigenem Originalton: X-Large Scratch-Session 18/6/99, O.T.M. live, DJ BLOODFIRE & XNDL ca. 2001, Sihl City 2003. Geteiltes Bild (ganz oben, Nahaufnahme unten) laeuft synchron zum Ton.
