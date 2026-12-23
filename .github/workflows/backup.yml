@@ -1,0 +1,62 @@
+# Packt jede Woche alle Webseiten samt Bauplaenen in ein ZIP und legt es in Teilen im Release "backup" ab.
+# Das Google-Skript "SUBVRSV Backup" holt es von dort ins Google Drive.
+name: Backup woechentlich
+on:
+  schedule:
+    - cron: '17 1 * * 1'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/backup.yml']
+permissions:
+  contents: write
+concurrency: backup
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Alles holen
+        run: |
+          mkdir -p b/Webseiten b/Bauplan && cd b
+          g=https://github.com/SUBVRSV
+          git clone -q --depth 1 -b main $g/subversiv-rec Webseiten/subversiv-rec
+          git clone -q --depth 1 -b main $g/subvrsv.github.io Webseiten/subvrsv.github.io
+          git clone -q --depth 1 -b main $g/xndl.de Webseiten/xndl.de
+          git clone -q --depth 1 -b source $g/subversiv-rec Bauplan/source
+          find . -name .git -prune -exec rm -rf {} +
+          cat > LIESMICH.txt <<'T'
+          SUBVRSV*RTS, komplettes Backup der Webseiten
+
+          Webseiten/subvrsv.github.io   = https://subvrsv.de
+          Webseiten/subversiv-rec       = https://subvrsv.de/subversiv-rec
+          Webseiten/xndl.de             = https://xndl.de
+          Bauplan/source                = Texte, Bilder und Skripte, aus denen das Archiv gebaut wird
+
+          Wiederherstellen: Die Ordner unter "Webseiten" sind fertige Webseiten. Es gibt keine Datenbank.
+          Bei GitHub in das gleichnamige Repository legen, oder bei einem anderen Anbieter hochladen:
+          den Inhalt von subvrsv.github.io in das Hauptverzeichnis der Domain, subversiv-rec als Unterordner davon.
+          Mails und DNS liegen bei IONOS und sind nicht Teil dieses Backups.
+          T
+          sed -i 's/^          //' LIESMICH.txt
+          test -s Webseiten/subversiv-rec/index.html && test -s Webseiten/subvrsv.github.io/index.html && test -s Webseiten/xndl.de/index.html && test -s Bauplan/source/tools/build.py
+      - name: Packen und teilen
+        run: |
+          d=$(date -u +%F); cd b && zip -qr -1 ../backup.zip . && cd .. && unzip -tq backup.zip
+          mkdir t && split -b 25165824 -d -a 2 backup.zip t/teil-
+          python3 - "$d" <<'P'
+          import json,os,sys,hashlib
+          h=hashlib.md5()
+          with open('backup.zip','rb') as f:
+              for c in iter(lambda:f.read(1<<20),b''): h.update(c)
+          json.dump(dict(datum=sys.argv[1],groesse=os.path.getsize('backup.zip'),md5=h.hexdigest(),teile=sorted(os.listdir('t'))),open('t/info.json','w'))
+          P
+          cat t/info.json
+      - name: Ablegen
+        run: |
+          r="-R ${{ github.repository }}"
+          gh release delete backup $r --yes --cleanup-tag 2>/dev/null || true
+          sleep 5
+          gh release create backup t/* $r --target main --title "Backup der Webseiten" --notes "Automatisch, jede Woche neu. Die Teile ergeben zusammen eine ZIP-Datei."
