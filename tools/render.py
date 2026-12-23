@@ -220,6 +220,7 @@ for _p in P.values():
         if _p['slug'].startswith(_k): _p['cover']=_v;print('news image',_p['slug'])
 for _p in P.values():
     if 'STOICH-1st-demo' in str(_p.get('cover')): _p['cover']='Bilder/10_Instagram-Artworks/10-stoich-record-heads.webp'
+P[1722]['intro']=P[1722]['intro'].replace('Live recording of the first song','The first song')  # shows the regular Legba video
 P[90002]=dict(id=90002,slug='stoich-working-on-new-tracks',date='2026-12-22',title='STOICH - working on new tracks',cat='sv',cover='Bilder/10_Instagram-Artworks/00-stoich-mushroom-heads.webp',tracks=[],intro='''STOICH are back in the lab. DRUNKEN CHILD and XNDL are working on new tracks.
 
 No date. No pressure. Done when it's done.
