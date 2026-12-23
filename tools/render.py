@@ -84,8 +84,9 @@ def rdesc(r):
     d=r['artist']+' - '+r['title']+(' (%s)'%r['year'] if r.get('year') else '')+'. '+', '.join(v for k,v in r['det'][:2])
     t=[x[2] for x in r['tracks'] if x[0]!='n']
     return cut_(d+('. Tracks: '+', '.join(t) if t and len(d)<120 else ''))
+NOIDX=('imprint/','privacy/')   # not for search engines: noindex and not in the sitemap
 def page(path,title,desc,body,cls=''):
-    body=me(body,path); PG[path]=dict(title=title,desc=desc,body=body,cls=cls)
+    body=me(body,path); PG[path]=dict(title=title,desc=desc,body=body,cls=cls,noindex=path in NOIDX)
 from fontTools.ttLib import TTFont as _TF
 import glob as _g
 _f=[_TF(p) for p in [ROOT+'npm/node_modules/@fontsource/anton/files/anton-%s-400-normal.woff2'%x for x in ('latin','latin-ext')]]
