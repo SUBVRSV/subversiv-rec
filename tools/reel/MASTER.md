@@ -41,3 +41,5 @@ Vögel, STOÏCH-Logo, Bandcamp-Adresse, Formate, Musik- und Footage-Nennung, Kon
 - Jedes Reel bekommt eigenes Material, keine Szene doppelt. Viel Technik: Plattenspieler, Drumcomputer, Mischpulte. SUBVRSV*RTS-Artworks sparsam.
 - Claim: SUBCULTURE SINCE 1998.
 - "Beast From The East": 90 bpm, Raster 0,17 s + k * 2/3 s, Drums voll ab 21,50 s, Ausschnitt ab 15,97 s.
+- Historische Clips fürs Relaunch Reel und das geplante O.T.M.-Reel: O.T.M. X-Large Festival (Publikum, Scratch-Session mit Stempel 18/6/99), O.T.M. Liveshow um 1999, OTM_SihlAreal (Zürich 2003), SUBVERSION Vol. 2 Trailer (Abraxas 2006). Private Szenen aus SihlAreal nicht verwenden.
+- Aus dem Video genommene Fotos (Wunsch XNDL): mta07, mta08, DSCN3864, P1010107, cocane-subversion 033 und 021, IMG-1196, 1.webp, mikesch02, IMG-2445. Auf der Webseite bleiben sie.
