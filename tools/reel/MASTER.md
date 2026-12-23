@@ -39,5 +39,5 @@ Vögel, STOÏCH-Logo, Bandcamp-Adresse, Formate, Musik- und Footage-Nennung, Kon
 - Quellen: eigene Instagram-Clips (DYpphhasISm Kopfhörer, Dcj6wAdMw7p Schreibtisch von oben, Dfe01Q4g9I2 und DfI12RsIRAh Pads in Farbe), Fotos in src/Bilder/04_People, echte Drucke in 11_Instagram-Prints.
 - Relaunch Reel REAL PEOPLE: cutreal.py (baut auf cutweb.py auf), runreal.sh. Teilt keine Aufnahme mit dem STOICH-Reel. Frühere Fassungen A und B sind überholt.
 - Jedes Reel bekommt eigenes Material, keine Szene doppelt. Viel Technik: Plattenspieler, Drumcomputer, Mischpulte. SUBVRSV*RTS-Artworks sparsam.
-- Claim: UNDERGROUND HIP HOP HISTORY SINCE 1998.
+- Claim: SUBCULTURE SINCE 1998.
 - "Beast From The East": 90 bpm, Raster 0,17 s + k * 2/3 s, Drums voll ab 21,50 s, Ausschnitt ab 15,97 s.

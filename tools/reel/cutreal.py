@@ -61,8 +61,8 @@ def base(b,f):
         im,s=shot(b,f);im=word(im,'sv','SUBVERSIV*REC.',j,WHITE if b<12 else RED,1000,.76,1400);return sticker(im,'THE ARCHIVE',60,1640,-3,92,WHITE,INK) if b>=12 else im,0
     if b<15:   # the claim
         im,s=shot(b,f);im=dark(im,1290,.07)
-        for q,(t,x0) in enumerate((('UNDERGROUND',13),('HIP HOP HISTORY',13.5),('SINCE 1998.',14))):
-            if b>=x0:ink(im,typ('h%d'%q,[t],w=920,cy=[.70,.79,.885][q])[(j+q)%3],RED if q==2 else WHITE)
+        for q,(t,x0) in enumerate((('SUBCULTURE',13),('SINCE 1998.',14))):
+            if b>=x0:ink(im,typ('h%d'%q,[t],w=960,cy=[.745,.865][q])[(j+q)%3],RED if q else WHITE)
         return im,0
     if b<23:
         im,s=shot(b,f);return tag(im,'REAL PEOPLE',150,s[2]!='R'),0
@@ -100,7 +100,7 @@ def base(b,f):
     if b>=83:ink(im,typ('e2c',['XNDL.DE'],w=700,cy=.575)[j%3],WHITE)
     if b>=84:
         
-        if 'e3' not in m._s:m._s['e3']=[[rough(c.block([t],w=wd,cy=cy),i,.06) for i in range(3)] for t,wd,cy in(('UNDERGROUND HIP HOP HISTORY',900,.690),('SINCE 1998',420,.738))]
+        if 'e3' not in m._s:m._s['e3']=[[rough(c.block([t],w=wd,cy=cy),i,.06) for i in range(3)] for t,wd,cy in(('SUBCULTURE',560,.700),('SINCE 1998',560,.755))]
         ink(im,m._s['e3'][0][j%3],WHITE);ink(im,m._s['e3'][1][j%3],RED)
         if 'cr2' not in m._s:
             p=c.Image.new('L',(W,H));d=c.ImageDraw.Draw(p);ft=c.font('cousine',34)
@@ -108,7 +108,7 @@ def base(b,f):
             m._s['cr2']=np.array(p)
         ink(im,m._s['cr2'],WHITE)
     return im,0
-CU=sorted(set([s[0] for s in SH]+[13.5,8,23,27,27.5,28,28.5,29,30,33,48,49,50,51,53,54,61,69,82,83,84]))
+CU=sorted(set([s[0] for s in SH]+[8,23,27,27.5,28,28.5,29,30,33,48,49,50,51,53,54,61,69,82,83,84]))
 w.base=base;w.cuts=lambda:CU;w.DROP=(8,48,60)
 if __name__=='__main__':
     if A[1]=='s':
