@@ -132,6 +132,10 @@ for r in R:
         r['tracks']=[['t',*x] for x in (('A1','Tullie The Rapper – Lincoln Continental'),('A2','Tullie The Rapper – Lincoln Continental Edited'),('A3','Tullie The Rapper – True Romance'),('B1','Demune – Vent'),('B2','Rush Ya – Heart Called Machine'),('B3','Otem Rellik – I’m Back Home / Tear Me Apart'),('B4','Hungry Giant – What I Said!'))]
 import credits as CR
 for r in R:
+    if r['slug'] in BCS: r['bc']=BCS[r['slug']]
+    r['intro']=r['intro'].replace('released on 2009 ond ','released on ');r['tracks']=[[y.replace('Tenedenz','Tendenz') if isinstance(y,str) else y for y in x] for x in r['tracks']]
+    r['det']=[(a,b.replace('Dez. ','December ').replace('23. December','23 December') if a=='Released' else b) for a,b in r['det']]
+for r in R:
     if CR.num(r) in CR.TR and sum(x[0]=='t' for x in r['tracks'])<=1: r['tracks']=[['t',p,x.replace('Xndl –','XNDL –')] for p,x in CR.TR[CR.num(r)]]
     mn=CR.mine(r)
     for x in r['tracks']:

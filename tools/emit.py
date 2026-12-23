@@ -1,3 +1,4 @@
+import subprocess
 from render import *
 from concurrent.futures import ThreadPoolExecutor
 css=open(ROOT+'tools/style.css').read();js=open(ROOT+'tools/app.js').read()
@@ -114,7 +115,8 @@ def site():
     open(ROOT+'root/robots.txt','w').write('User-agent: *\nAllow: /\nSitemap: https://subvrsv.de/sitemap.xml\nSitemap: https://subvrsv.de/subversiv-rec/sitemap.xml\n')
     open(ROOT+'root/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://subvrsv.de/</loc></url></urlset>')
     nf=dict(title='Page not found',desc='',cls='',body=h1('404','This page does not exist. Use the search or go back to the start page.')+'<p class="c"><a class="btn" href="{{u:}}">Start page</a></p>')
-    w('404.html',doc('404',nf,0))
+    subprocess.run(['python3',ROOT+'tools/nf.py'],check=True)
+    w('404.html',doc('404',nf,0).replace('<meta charset="utf-8">','<meta charset="utf-8"><base href="/subversiv-rec/"><meta name="robots" content="noindex">',1))
     # old WordPress addresses
     old={r['old']:'release/%s/'%r['slug'] for r in R if r['old']};old.update({P[i]['slug']:'news/%s/'%P[i]['slug'] for i in NEWS});old.update({'subversivrecords':'releases/','discography':'releases/','subversivarts':'arts/','2-4':'flyers/','subversiv-impressions':'people/','cognitive-defect-rec':'about/','videos':'music/'})
     for o,n in old.items():
