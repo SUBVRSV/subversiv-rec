@@ -25,6 +25,7 @@ jobs:
           git clone -q --depth 1 -b main $g/subversiv-rec Webseiten/subversiv-rec
           git clone -q --depth 1 -b main $g/subvrsv.github.io Webseiten/subvrsv.github.io
           git clone -q --depth 1 -b main $g/xndl.de Webseiten/xndl.de
+          git clone -q --depth 1 $g/Greif-xpedition Webseiten/Greif-xpedition
           git clone -q --depth 1 -b source $g/subversiv-rec Bauplan/source
           find . -name .git -prune -exec rm -rf {} +
           cat > LIESMICH.txt <<'T'
@@ -33,6 +34,7 @@ jobs:
           Webseiten/subvrsv.github.io   = https://subvrsv.de
           Webseiten/subversiv-rec       = https://subvrsv.de/subversiv-rec
           Webseiten/xndl.de             = https://xndl.de
+          Webseiten/Greif-xpedition     = https://greif-xpedition.subvrsv.de
           Bauplan/source                = Texte, Bilder und Skripte, aus denen das Archiv gebaut wird
 
           Wiederherstellen: Die Ordner unter "Webseiten" sind fertige Webseiten. Es gibt keine Datenbank.
@@ -41,7 +43,7 @@ jobs:
           Mails und DNS liegen bei IONOS und sind nicht Teil dieses Backups.
           T
           sed -i 's/^          //' LIESMICH.txt
-          test -s Webseiten/subversiv-rec/index.html && test -s Webseiten/subvrsv.github.io/index.html && test -s Webseiten/xndl.de/index.html && test -s Bauplan/source/tools/build.py
+          test -s Webseiten/subversiv-rec/index.html && test -s Webseiten/subvrsv.github.io/index.html && test -s Webseiten/xndl.de/index.html && test -s Webseiten/Greif-xpedition/index.html && test -s Bauplan/source/tools/build.py
       - name: Packen und teilen
         run: |
           d=$(date -u +%F); cd b && zip -qr -1 ../backup.zip . && cd .. && unzip -tq backup.zip
