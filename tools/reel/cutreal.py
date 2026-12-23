@@ -100,11 +100,11 @@ def base(b,f):
     if b>=83:ink(im,typ('e2c',['XNDL.DE'],w=700,cy=.575)[j%3],WHITE)
     if b>=84:
         
-        if 'e3' not in m._s:m._s['e3']=[[rough(c.block([t],w=wd,cy=cy),i,.06) for i in range(3)] for t,wd,cy in(('SUBCULTURE',560,.700),('SINCE 1998',560,.755))]
+        if 'e3' not in m._s:m._s['e3']=[[rough(c.block([t],w=wd,cy=cy),i,.06) for i in range(3)] for t,wd,cy in(('SUBCULTURE',560,.690),('SINCE 1998',560,.763))]
         ink(im,m._s['e3'][0][j%3],WHITE);ink(im,m._s['e3'][1][j%3],RED)
         if 'cr2' not in m._s:
             p=c.Image.new('L',(W,H));d=c.ImageDraw.Draw(p);ft=c.font('cousine',34)
-            for y,q in((1530,'MUSIC: XNDL - BEAST FROM THE EAST'),):d.text(((W-d.textlength(q,font=ft))/2,y),q,font=ft,fill=255)
+            for y,q in((1610,'MUSIC: XNDL - BEAST FROM THE EAST'),):d.text(((W-d.textlength(q,font=ft))/2,y),q,font=ft,fill=255)
             m._s['cr2']=np.array(p)
         ink(im,m._s['cr2'],WHITE)
     return im,0
