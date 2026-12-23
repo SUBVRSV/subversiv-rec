@@ -199,3 +199,4 @@ header:has(.open){background:#000}
 .sub-page:not(.wide) .letters.im{width:min(520px,100%);margin:0 auto 60px}.im .fit{margin:0!important}.im .fit a{text-decoration:underline .05em;text-underline-offset:.08em}.im .fit a:hover{color:var(--red)}.im .ad{width:min(1100px,100vw - 40px);margin:44px 0 0 50%;transform:translateX(-50%);text-align:center}.im .ad+.ad{margin-top:14px}
 .sub-page:not(.wide) .letters.ab{width:min(720px,100%);margin:0 auto}.ab .fit{margin:44px 0 26px!important}
 .im .fit+.fit:nth-of-type(6){margin-top:26px!important}
+.gal.rg a[hidden]{display:none}

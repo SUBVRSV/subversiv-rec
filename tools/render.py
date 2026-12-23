@@ -125,7 +125,7 @@ def scan(r):
     S=CR.scans(r)
     if not S or not r['cover']: return ''
     g=[(cov(r['cover'],True),cov(r['cover']),'cover')]+[(im(f,'img/scan/%s.webp'%os.path.basename(f)[:-4],900,82),im(f,'img/scan/%s-s.webp'%os.path.basename(f)[:-4],200,74),'picture %d'%i) for i,f in enumerate(S,2)]
-    return '<div class="gal rg">%s</div><p class="gn">%d pictures</p>'%(''.join('<a href="%s"><img src="%s" loading="lazy" decoding="async" alt="%s"></a>'%(a,b,E_(r['artist']+' - '+r['title']+', '+c)) for a,b,c in g),len(g))
+    return '<div class="gal rg">%s</div><p class="gn">%d pictures</p>'%(''.join('<a href="%s"%s><img src="%s" loading="lazy" decoding="async" alt="%s"></a>'%(a,' hidden' if c=='cover' else '',b,E_(r['artist']+' - '+r['title']+', '+c)) for a,b,c in g),len(g))
 def tl(r):
     o='';au=AUD.get(r['id'],{});n=0
     for k,pos,x,h in r['tracks']:
