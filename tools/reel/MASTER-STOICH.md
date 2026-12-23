@@ -33,3 +33,9 @@ LSD-Effekte, Wabern und Strudel, laufende Banderolen, graue Affen-Leinwandbilder
 
 ## Ende
 Vögel, STOÏCH-Logo, Bandcamp-Adresse, Formate, Musik- und Footage-Nennung, Konten.
+
+## Gilt für alle Reels (XNDL, 23.12.2026)
+- Immer echte Aufnahmen einbauen: Menschen, Plattenspieler, Scratchen, Produzieren, alte Live-Fotos. Nie nur KI-Artworks. "Das macht es authentisch."
+- Quellen: eigene Instagram-Clips (DYpphhasISm Kopfhörer, Dcj6wAdMw7p Schreibtisch von oben, Dfe01Q4g9I2 und DfI12RsIRAh Pads in Farbe), Fotos in src/Bilder/04_People, echte Drucke in 11_Instagram-Prints.
+- Relaunch Reel: cutweb.py, film2.js, runweb.sh. Fassung A (STOICH-Stil, von ihm bevorzugt) und B (XNDL-Block Film noir).
+- "Beast From The East": 90 bpm, Raster 0,17 s + k * 2/3 s, Drums voll ab 21,50 s, Ausschnitt ab 15,97 s.
