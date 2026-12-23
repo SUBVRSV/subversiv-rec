@@ -1,3 +1,5 @@
+Aktueller Master: MASTER-STIL.md mit cutbase.py, cutfast.py, mixrap.py und runfast.sh. Darunter die erste Fassung vom 22.12.2026.
+
 # Reel-Stil (Dezember 2026, von XNDL abgenommen: "genau so")
 Hochkant 1080x1920, 30 fps, unter 60 s, harte Schnitte auf Kick und Snare der eigenen Musik.
 - Schwarz, #c01616, Knochenweiss. Anton gross, Zeilen auf volle Breite, Woerter gestapelt.
