@@ -68,7 +68,7 @@ def full(n,b,b0,L,f):
 A12='/home/claude/sv/src/Bilder/12_Instagram-Vinyl/';import glob
 P['mon']='/home/claude/stoichreel/img/0033659695.jpg';P['vset']=glob.glob(A12+'00*')[0];P['tbox']=glob.glob(A12+'08*')[0]
 # calm: one slow push per picture, no slicing
-CALM=dict(cd3=(.50,.42,.41,.47,.40,.365),album=(.51,.50,.56,.44,.505,.40),plate=(.50,.44,.56,.52,.42,.42),vset=(.47,.50,.56,.50,.56,.46),mon=(.66,.50,.56,.70,.42,.46),tape2=(.46,.50,.56,.45,.44,.48),cd2=(.66,.44,.56,.70,.38,.42),tbox=(.50,.52,.56,.50,.56,.46),tape=(.52,.50,.56,.54,.52,.46))
+CALM=dict(cd3=(.50,.42,.41,.47,.40,.365),album=(.51,.50,.56,.44,.505,.40),plate=(.50,.44,.56,.52,.42,.42),vset=(.40,.34,.54,.45,.33,.44),mon=(.66,.50,.56,.70,.42,.46),tape2=(.46,.50,.56,.45,.44,.48),cd2=(.66,.44,.56,.70,.38,.42),tbox=(.50,.52,.56,.50,.56,.46),tape=(.52,.50,.56,.54,.52,.46))
 def calm(n,b,b0,L):
     if n not in _im:
         a=load(P[n]);k=2200/a.shape[1];a=cv2.resize(a,None,fx=k,fy=k,interpolation=cv2.INTER_CUBIC) if k>1 else a;a=cv2.addWeighted(a,1.5,cv2.GaussianBlur(a,(0,0),2.2),-.5,0);_im[n]=cv2.LUT(a,np.clip((np.arange(256)-120)*1.18+110,0,255).astype(np.uint8))
@@ -205,8 +205,13 @@ def base(b,f):
         im=dirty(calm('album',b,43.6,3.6),f);return sticker(im,'REJECTION OF PLEASURE',60,1500,-3,100) if b>=45 else im
     if b<48:return goat(1 if b<47.5 else 3,f)
     if b<60:
-        S5=[(48,4,'plate','VINYL',210),(52,2,'mon','CD',210),(54,2,'cd3','DIGIPACK',190),(56,2,'tape2','TAPE',210),(58,2,'tape','ONLY A FEW LEFT',130)]
-        i=[z for z in range(5) if S5[z][0]<=b+1e-6][-1];b0,L,n,t,z=S5[i];return sticker(dirty(calm(n,b,b0,L),f),t,60,1500,[-3,3][i%2],z)
+        if 53<=b<55:
+            if 'bear' not in _s:
+                q=cv2.resize(cv2.imread('elgrane.jpg',0),(1060,1060),interpolation=cv2.INTER_AREA);Z=np.zeros((H,W),np.uint8);Z[230:1290,10:1070]=q;_s['bear']=[rough(Z,i,.08) for i in range(3)]
+            im=ink(bgp('blk',f),_s['bear'][j%3],BONE);ink(im,typ('eg1',['EL GRAN E RECORDS'],w=940,cy=.70)[j%3],BONE);return ink(im,typ('eg2',['US + CANADA'],w=940,cy=.80)[(j+1)%3],RED)
+        S5=[(48,3,'plate','GREEN VINYL',140),(51,2,'vset','BLACK VINYL',140),(55,1.5,'mon','CD',210),(56.5,1.5,'cd3','DIGIPACK',190),(58,2,'tape','ONLY A FEW TAPES',118)]
+        i=[z for z in range(5) if S5[z][0]<=b+1e-6][-1];b0,L,n,t,z=S5[i];im=sticker(dirty(calm(n,b,b0,L),f),t,60,1500,[-3,3][i%2],z)
+        return sticker(im,'US VERSION:',60,1330,-2,104,INK,WHITE) if i==1 else im
     if b<64:
         q=int(b-60);k,cc=[('red',WHITE),('blk',BONE),('bone',INK),('blk',BONE)][q]
         if q<3:return ink(bgp(k,f),typ('by%d'%q,[['BUY'],['THAT'],['SH*T']][q],w=1000)[j%3],cc)
@@ -221,7 +226,7 @@ XF=[(36,1.9),(42,1.4),(44,.7)]   # rap fades into the singing: picture fades wit
 def cred():
     if 'cr' not in _s:
         p=c.Image.new('L',(W,H));d=c.ImageDraw.Draw(p);ft=c.font('cousine',32)
-        for y,q in((1590,'MUSIC: STOICH - OPERATION WEIRDO'),(1634,'FOOTAGE: 05H03 BY ERMINA'),(1678,'SUBVRSV.DE'),(1722,'@STOICH_PROJECT @XNDL @DRUNKENCHILD1212')):d.text(((W-d.textlength(q,font=ft))/2,y),q,font=ft,fill=255)
+        for y,q in((1590,'MUSIC: STOICH - OPERATION WEIRDO'),(1634,'US + CANADA: ELGRANERECORDS.BANDCAMP.COM'),(1678,'SUBVRSV.DE'),(1722,'@STOICH_PROJECT @XNDL @DRUNKENCHILD1212')):d.text(((W-d.textlength(q,font=ft))/2,y),q,font=ft,fill=255)
         _s['cr']=np.array(p)
     return _s['cr']
 def scene(t,f):
@@ -231,7 +236,7 @@ def scene(t,f):
             k=(b-x+l/2)/l;k=k*k*(3-2*k);return cv2.convertScaleAbs(base(b,f),alpha=max(0,abs(2*k-1))),1
     return base(b,f),1 if 36<=b<47 or 48<=b<60 else 0
 c.scene=scene;c.DROP=(12,48)
-c.CUT=sorted(set([-2,0,1,2,3]+[x for x,_ in A0+A1+A2]+[8,9,10,11,16,17,18,19]+[28+(1+i*.5)/1.6 for i in range(6)]+[20,20.5,21,22,23,24,25,28,29,30,31,33,34,35,43]+[45,47,47.5,48,52,54,56,58,60,61,62,63]+[64,64.5,65,65.5,66,67,67.5,68.5,69]))
+c.CUT=sorted(set([-2,0,1,2,3]+[x for x,_ in A0+A1+A2]+[8,9,10,11,16,17,18,19]+[28+(1+i*.5)/1.6 for i in range(6)]+[20,20.5,21,22,23,24,25,28,29,30,31,33,34,35,43]+[45,47,47.5,48,51,53,55,56.5,58,60,61,62,63]+[64,64.5,65,65.5,66,67,67.5,68.5,69]))
 N=int((74*B+1.1)*30)
 if __name__=='__main__':
     if sys.argv[1]=='s':

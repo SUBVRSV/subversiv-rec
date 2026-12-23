@@ -4,7 +4,7 @@ WIP=False
 IG=json.load(open('/home/claude/sv/ig/posts.json'))  # all posts of @xndl, newest first, filled by tools/insta_posts.py
 # Instagram´ism videos: (file in ig/video without extension, title). Newest first. Rule: only posts/stories tagged #xndl #subversivrec #subversivrts #stoichproject
 IGV=[('DE2lAtYMO-n','XNDL - Nostalgie'),('DEr5UeAsk19','XNDL - Solitary'),('DNb0VlgMT9C','XNDL - Death in February')]
-EXTRAV=[('DgkBaP7x-Ob','STOICH - Operation W-E-I-R-D-O (edit)')]  # used in news posts only
+EXTRAV=[('stoich-new-tracks-reel','STOICH - New tracks (reel)'),('DgkBaP7x-Ob','STOICH - Operation W-E-I-R-D-O (edit)')]  # used in news posts only
 def igp():
     o=''
     for k,p in enumerate(IG):
@@ -211,13 +211,19 @@ for _p in P.values():
         if _p['slug'].startswith(_k): _p['cover']=_v;print('news image',_p['slug'])
 for _p in P.values():
     if 'STOICH-1st-demo' in str(_p.get('cover')): _p['cover']='Bilder/10_Instagram-Artworks/10-stoich-record-heads.webp'
-P[90002]=dict(id=90002,slug='stoich-working-on-new-tracks',date='2026-12-22',title='STOICH - working on new tracks',cat='sv',cover='Bilder/10_Instagram-Artworks/00-stoich-mushroom-heads.webp',tracks=[],intro='''STOICH are back in the lab. DRUNKEN CHILD and XNDL are working on a few new tracks at the moment.
+P[90002]=dict(id=90002,slug='stoich-working-on-new-tracks',date='2026-12-22',title='STOICH - working on new tracks',cat='sv',cover='Bilder/10_Instagram-Artworks/00-stoich-mushroom-heads.webp',tracks=[],intro='''STOICH are back in the lab. DRUNKEN CHILD and XNDL are working on new tracks.
 
-No date, no pressure. It is done when it is done.
+No date. No pressure. Done when it's done.
 
-A first taste is already here: „Operation W-E-I-R-D-O“ (edit), from the forthcoming release „tape dust manifesto“. Share it, love it, hate it.
+First sign of life: „Operation W-E-I-R-D-O“, taken from the forthcoming release „Tape Dust Manifesto: Field Notes From The Static Age“. Share it, love it, hate it.
 
-If you want to know what happens next, follow XNDL or the STOICH project on Instagram. Updates will show up there first.''')
+The album „Rejection Of Pleasure“ is out on vinyl, CD and tape, with only a few tapes left. Support independent artists. Buy that sh*t on Bandcamp, directly from STOICH.
+
+US, Canada and overseas: please get the US version directly from El Gran E Records in Richardson, Texas. Theirs is pressed on black vinyl and comes with an unreleased digital bonus track. Ours is the green one.
+
+You can also stream STOICH on Spotify, Apple Music, Amazon Music and everywhere else. If you want to know what happens next, follow XNDL or the STOICH project on Instagram.
+
+Music: STOICH - Operation Weirdo. Artwork and visuals: XNDL for SUBVRSV*RTS.''')
 P[90001]=dict(id=90001,slug='new-website-new-infrastructure',date='2026-12-22',title='New website. Same attitude.',cat='sv',cover='Bilder/10_Instagram-Artworks/03-one-click-wonder.webp',tracks=[],intro='''We tore the old website down and rebuilt it from scratch, on a completely new infrastructure. Faster, leaner, no database, no plugins.
 
 The look stayed. The archive grew.
@@ -237,7 +243,7 @@ for i in NEWS:
     if i==1962: tx=tx[:tx.index('Platforms:')]
     if i==1706: tx=tx[:tx.index('You can find')]
     if i==1690: tx=re.sub(r' => \S+','',tx)
-    ex={90002:igv(EXTRAV)+'<p class="c"><a class="btn" href="https://www.instagram.com/xndl/">XNDL on Instagram</a><a class="btn" href="https://www.instagram.com/stoich_project/">STOICH on Instagram</a></p>',90001:'<p class="c"><a class="btn" href="{{u:releases/}}">Releases</a><a class="btn" href="{{u:artists/}}">Artists</a><a class="btn" href="{{u:arts/}}">SUBVRSV*RTS</a></p>',1962:bc('2029605769','Instrumentals #1'),1762:bc('4052991193','Official Live Bootleg'),1722:yt('zQvHKRaMbt4','Legba (live remix)'),2402:yt('eb8S3-XcEGs','Total Rejection Of Pleasure (official teaser)'),1706:'<a class="btn" href="https://open.spotify.com/playlist/4PLXSY5QTFoOuBzYRHa3lU">Open the Spotify playlist</a>'}.get(i,'')
+    ex={90002:igv(EXTRAV[:1])+'<p class="c"><a class="btn" href="https://stoich.bandcamp.com/album/total-rejection-of-pleasure">Green vinyl, CD, tape: STOICH</a><a class="btn" href="https://elgranerecords.bandcamp.com/album/total-rejection-of-pleasure-us-version">Black vinyl, US version: El Gran E Records</a></p>'+igv(EXTRAV[1:])+'<p class="c"><a class="btn" href="https://www.instagram.com/xndl/">XNDL on Instagram</a><a class="btn" href="https://www.instagram.com/stoich_project/">STOICH on Instagram</a></p>',90001:'<p class="c"><a class="btn" href="{{u:releases/}}">Releases</a><a class="btn" href="{{u:artists/}}">Artists</a><a class="btn" href="{{u:arts/}}">SUBVRSV*RTS</a></p>',1962:bc('2029605769','Instrumentals #1'),1762:bc('4052991193','Official Live Bootleg'),1722:yt('zQvHKRaMbt4','Legba (live remix)'),2402:yt('eb8S3-XcEGs','Total Rejection Of Pleasure (official teaser)'),1706:'<a class="btn" href="https://open.spotify.com/playlist/4PLXSY5QTFoOuBzYRHa3lU">Open the Spotify playlist</a>'}.get(i,'')
     SHARE['news/%s/'%p['slug']]=p['cover']
     page('news/%s/'%p['slug'],p['title'],p['title'],'<article class="post"><img src="%s" alt=""><h1 class="big">%s</h1><p class="sub"><time datetime="%s">%s</time></p><div class="txt">%s</div>%s</article>'%(cov(p['cover'],True),E_(p['title']),p['date'],'%s.%s.%s'%(p['date'][8:],p['date'][5:7],p['date'][:4]),paras(tx),ex))
 # ---- about, legal
