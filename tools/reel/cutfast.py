@@ -83,9 +83,9 @@ def calm(n,b,b0,L):
         # dust and scratches travel with the record, so the vinyl itself is seen running
         if 'dust' not in _s:
             r_=np.random.default_rng(8);D=np.zeros((1200,1200),np.uint8)
-            for _ in range(70):
+            for _ in range(46):
                 R=int(r_.uniform(255,545));t0=r_.uniform(0,360);cv2.ellipse(D,(600,600),(R,R),0,t0,t0+r_.uniform(2,22),int(r_.integers(70,170)),1,cv2.LINE_AA)
-            for _ in range(900):
+            for _ in range(0):
                 R=r_.uniform(245,565);t0=r_.uniform(0,6.28);cv2.circle(D,(int(600+R*math.cos(t0)),int(600+R*math.sin(t0))),int(r_.choice([1,1,1,2,3])),int(r_.integers(90,245)),-1,cv2.LINE_AA)
             for t0 in(.6,3.4):   # two soft pressing marks
                 L_=np.zeros_like(D);cv2.ellipse(L_,(600,600),(400,400),math.degrees(t0),0,16,60,260,cv2.LINE_AA);D=cv2.max(D,cv2.GaussianBlur(L_,(0,0),24))
@@ -95,34 +95,23 @@ def calm(n,b,b0,L):
     return cv2.warpAffine(a,np.array([[z,0,W/2-cx*z],[0,z,H/2-cy*z]],np.float32),(W,H),flags=cv2.INTER_AREA if z<1 else cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)
 _d={}
 def dirty(im,f,k=1.):
-    # fine worn print, same grain as the lettering: pin-hole wear, hairlines, small raster, faded ink. no blots, no eaten edges
+    # same photocopy print as portraits and studio shots (tone()), but the light ink takes the colour of the picture. toner wear instead of white dust
     if not _d:
-        x=np.arange(256)/255.;_d['lut']=np.clip((x**1.12*1.10-.035)*255,0,228).astype(np.uint8)
-        th=math.radians(33);u=(c.xx*math.cos(th)+c.yy*math.sin(th))*math.pi/4.6;v=(-c.xx*math.sin(th)+c.yy*math.cos(th))*math.pi/4.6;_d['scr']=((np.cos(u)*np.cos(v)+1)*127).astype(np.uint8);L=[]
+        _d['w']=[np.clip(c.ROUGH[i]*13+noise(1.4,900+i)*7+noise(150,910+i)*9,-46,46).astype(np.float32) for i in range(3)]
+        L=[]
         for q in range(3):
-            r=np.random.default_rng(300+q);fine=noise(1.5,800+q)*.75+noise(3,810+q)*.45;den=np.clip(noise(170,820+q)*.35,-.5,.7)
-            dk=np.where(fine>1.62-den,185,0).astype(np.uint8);li=np.where(fine<-1.78+den*.9,165,0).astype(np.uint8)
-            fld=np.clip(noise(210,840+q)*.5+noise(60,850+q)*.35+.25,0,1.6);sp=noise(1.3,860+q);li=np.maximum(li,np.where(sp>2.35-fld*.75,195,0).astype(np.uint8))   # settled dust in drifts
-            for _ in range(70):   # fibres
-                x0,y0=r.uniform(0,W),r.uniform(0,H);an=r.uniform(0,6.28);cu=r.normal(0,.16);p=[(x0,y0)]
-                for i in range(int(r.integers(8,26))):an+=cu+r.normal(0,.10);x0+=4*math.cos(an);y0+=4*math.sin(an);p.append((x0,y0))
-                cv2.polylines(li if r.random()<.75 else dk,[np.array(p,np.int32)],False,int(r.integers(120,215)),1,cv2.LINE_AA)
-            for _ in range(52):   # hairlines
-                x0=r.uniform(-60,W);y0=r.uniform(-200,H);l=int(r.uniform(120,1100));an=r.normal(math.pi/2,.10);wv=np.cumsum(r.normal(0,.35,l//30+2));p=[(int(x0+i*30*math.cos(an)+wv[i]),int(y0+i*30*math.sin(an))) for i in range(l//30+1)]
-                cv2.polylines(li,[np.array(p,np.int32)],False,int(r.integers(50,140)),1,cv2.LINE_AA)
-            for _ in range(420):cv2.circle(li if r.random()<.65 else dk,(int(r.integers(0,W)),int(r.integers(0,H))),int(r.integers(1,3)),int(r.integers(120,220)),-1,cv2.LINE_AA)
-            for _ in range(10):cv2.ellipse(li,(int(r.integers(0,W)),int(r.integers(0,H))),(int(r.integers(8,30)),int(r.integers(4,16))),int(r.integers(0,360)),0,int(r.integers(60,200)),130,1,cv2.LINE_AA)
-            L.append((cv2.merge([dk]*3),cv2.merge([li]*3)))
+            r=np.random.default_rng(500+q);li=np.zeros((H,W),np.uint8)
+            for _ in range(9):
+                x0=r.uniform(0,W);y0=r.uniform(-300,H);l=int(r.uniform(300,1400));an=r.normal(math.pi/2,.05);wv=np.cumsum(r.normal(0,.3,l//40+2));p=[(int(x0+i*40*math.cos(an)+wv[i]),int(y0+i*40*math.sin(an))) for i in range(l//40+1)];cv2.polylines(li,[np.array(p,np.int32)],False,int(r.integers(50,110)),1,cv2.LINE_AA)
+            L.append(cv2.merge([li]*3))
         _d['p']=L
-    g=cv2.cvtColor(im,cv2.COLOR_BGR2GRAY);y=cv2.cvtColor(g,cv2.COLOR_GRAY2BGR);o=cv2.LUT(cv2.addWeighted(im,.60,y,.40,0),_d['lut'])
-    h=np.clip((g.astype(np.int16)-_d['scr'].astype(np.int16)+30)*3+128,0,255).astype(np.uint8);h=cv2.addWeighted(h,.36,np.full_like(h,255),.64,0);o=cv2.multiply(o,cv2.merge([h]*3),scale=1.12/255);o=cv2.add(o,(15,18,20,0))
-    d,l=_d['p'][(f//4)%3];o=cv2.addWeighted(o,1,d,-.8,0);o=cv2.addWeighted(o,1,cv2.multiply(l,(214/255.,226/255.,232/255.,0)),.72*k,0)
-    if 'air' not in _d:
-        r=np.random.default_rng(77);_d['air']=[(r.uniform(0,W),r.uniform(0,H),r.uniform(-26,26),r.uniform(-34,14),r.uniform(1.2,4.6),r.uniform(0,6.28)) for _ in range(150)]
-    A=np.zeros((H//2,W//2),np.uint8);t=f/30.
-    for x,y_,vx,vy,rd,ph in _d['air']:   # dust in the air, drifting
-        X_=(x+vx*t+22*math.sin(t*.9+ph))%W;Y_=(y_+vy*t+14*math.sin(t*1.3+ph*2))%H;cv2.circle(A,(int(X_*8),int(Y_*8)),int(rd*8),int(120+95*math.sin(t*2+ph)),-1,cv2.LINE_AA,4)
-    A=cv2.resize(cv2.GaussianBlur(A,(0,0),.9),(W,H));return cv2.addWeighted(o,1,cv2.merge([A]*3),.75,0)
+    g=cv2.cvtColor(im,cv2.COLOR_BGR2GRAY);g=cv2.addWeighted(g,1.6,cv2.GaussianBlur(g,(0,0),9),-.6,0);g=cv2.GaussianBlur(g,(0,0),1.6).astype(np.float32)
+    v=np.clip((g-104)*1.42+128+8,0,255)+_d['w'][(f//4)%3]
+    m=np.clip((v-c.SCR.astype(np.float32))*3+128,0,255)/255.;m=cv2.GaussianBlur(m,(0,0),.7)[...,None]
+    b=cv2.GaussianBlur(im,(0,0),4).astype(np.float32);y=b.mean(2,keepdims=True);b=b*.80+y*.20;b=b*(np.clip(y*.55+118,0,214)/np.maximum(b.max(2,keepdims=True),24));b=np.minimum(b,np.array([204,216,224],np.float32))
+    o=np.array(INK,np.float32)*(1-m)+b*m
+    o=o*.86+np.clip((im.astype(np.float32)-40)*1.1,0,220)*.14
+    return cv2.addWeighted(np.clip(o,0,255).astype(np.uint8),1,_d['p'][(f//4)%3],.5*k,0)
 _b={}
 def band(im,s,b,b0,y=1330,ang=-7,bg=RED,fg=WHITE,h=190):   # tape across the whole screen, text runs through
     if len(s)>9:h=138
@@ -177,13 +166,13 @@ def goat(v,f):   # the SUBVRSV goat, whole figure, four colourings
     return ink(bgp('blk',f),D,BONE if v==2 else RED)
 def seq(L,b):return L[[z for z in range(len(L)) if L[z][0]<=b+1e-6][-1]]
 def S(b0,step,names):return [(b0+i*step,n) for i,n in enumerate(names)]
-A1=[(4,'$barm'),(5,'$bscra'),(6,'@r'),(7,'@c')]
+A1=[(4,'$barm'),(5,'$bp4'),(5.5,'$bp3'),(6,'@r'),(7,'@c')]
 A0=[(3,'$bp1'),(3.5,'$bp2')]
-A2=[(12,'$bp3'),(12.5,'$rhead2'),(13,'!0'),(14,'!1'),(15,'!2'),(15.5,'!3')]
+A2=[(12,'$bglow'),(12.5,'$rhead2'),(13,'!0'),(14,'!1'),(15,'!2'),(15.5,'!3')]
 A3=S(46,.5,['skel','forest','!1','!3'])
 PR=[(48,'plate','VINYL'),(49,'#','VINYL'),(50,'sleeve','VINYL'),(51,'inner','VINYL'),(52,'#','CD'),(53,'cd','CD'),(54,'cd2','CD'),(55,'cd3','CD'),(56,'#','TAPE'),(57,'tape','TAPE'),(58,'tape2','ONLY A FEW TAPES'),(59,'tape','ONLY A FEW TAPES')]
 def shot(n,b,b0,f,i):
-    if n[0]=='$':return studio(n[2:],(b-b0)*B+dict(p1=.33,p2=.62,p3=.42).get(n[2:],0),dict(r=DR,b=BONE)[n[1]])
+    if n[0]=='$':return studio(n[2:],(b-b0)*B+dict(p1=.33,p2=.62,p3=.42,p4=.26).get(n[2:],0),dict(r=DR,b=BONE)[n[1]])
     if n[0]=='!':return goat(int(n[1]),f)
     if n[0]=='@':return birds(b*B,dict(r=DR,b=BONE,c=None)[n[1]])
     return foot(n[1:],(b-b0)*B+.1,[BONE,DR][i%2],n!='~bull') if n[0]=='~' else full(n,b,b0,.5,f)
@@ -207,7 +196,7 @@ def base(b,f):
         im=page('newsst',(b-26)*B+.9);return sticker(im,'SUBVRSV.DE',60,1500,3,110,WHITE,INK) if b>=27 else im
     if b<32:return o(min(19.99,16+(b-28)*1.6))
     if b<36:
-        im=studio('scrc',(b-32)*B,BONE) if b<33 else shot('$bp2',b,33,f,0) if b<33.5 else shot('$bp1',b,33.5,f,0) if b<34 else studio('scrb',(b-34)*B,BONE)
+        im=studio('scrc',(b-32)*B,BONE) if b<33 else studio('scrb',(b-33)*B,BONE)
         if 'gr' not in _s:_s['gr']=cv2.merge([np.clip((1190-c.yy)/330,.10,.92).astype(np.float32)]*3)
         im=np.clip(im*_s['gr'],0,255).astype(np.uint8);return stack('wd',['BE A','WEIRDO','AS FU*K!'],min(3,int(b-32)+1),j,[WHITE,WHITE,WHITE],w=560,cy=.685,gap=24,im=im)
     if b<42:return birds((b-35.4)*B*.9)
@@ -242,7 +231,7 @@ def scene(t,f):
             k=(b-x+l/2)/l;k=k*k*(3-2*k);return cv2.convertScaleAbs(base(b,f),alpha=max(0,abs(2*k-1))),1
     return base(b,f),1 if 36<=b<47 or 48<=b<60 else 0
 c.scene=scene;c.DROP=(12,48)
-c.CUT=sorted(set([-2,0,1,2,3]+[x for x,_ in A0+A1+A2]+[8,9,10,11,16,17,18,19]+[28+(1+i*.5)/1.6 for i in range(6)]+[20,20.5,21,22,23,24,25,28,29,30,31,33,33.5,34,35,43]+[45,47,47.5,48,52,54,56,58,60,61,62,63]+[64,64.5,65,65.5,66,67,67.5,68.5,69]))
+c.CUT=sorted(set([-2,0,1,2,3]+[x for x,_ in A0+A1+A2]+[8,9,10,11,16,17,18,19]+[28+(1+i*.5)/1.6 for i in range(6)]+[20,20.5,21,22,23,24,25,28,29,30,31,33,34,35,43]+[45,47,47.5,48,52,54,56,58,60,61,62,63]+[64,64.5,65,65.5,66,67,67.5,68.5,69]))
 N=int((74*B+1.1)*30)
 if __name__=='__main__':
     if sys.argv[1]=='s':
