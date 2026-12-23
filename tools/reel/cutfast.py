@@ -23,7 +23,7 @@ def studio(n,t,hi):
             ok,a=q.read()
             if not ok:break
             L.append(cv2.cvtColor(a,cv2.COLOR_BGR2GRAY))
-        z=np.stack(L[::6]);lo,h9=np.percentile(z,[8,97.5]);x=np.clip((np.arange(256)-lo)/max(20,h9-lo),0,1)**.62*255;_v[k]=[cv2.LUT(a,x.astype(np.uint8)) for a in L]
+        z=np.stack(L[::6]);lo,h9=np.percentile(z,[8,90 if n[0]=='p' and len(n)==2 else 97.5]);x=np.clip((np.arange(256)-lo)/max(20,h9-lo),0,1)**.62*255;_v[k]=[cv2.LUT(a,x.astype(np.uint8)) for a in L]
     L=_v[k];a=cv2.resize(L[min(len(L)-1,int(max(0,t)*30))],(W,H),interpolation=cv2.INTER_CUBIC);return tone(cv2.cvtColor(a,cv2.COLOR_GRAY2BGR),INK,hi,1.45,-6)
 # records turn in steps, like a flip book
 def spin(n,k):
@@ -177,13 +177,13 @@ def goat(v,f):   # the SUBVRSV goat, whole figure, four colourings
     return ink(bgp('blk',f),D,BONE if v==2 else RED)
 def seq(L,b):return L[[z for z in range(len(L)) if L[z][0]<=b+1e-6][-1]]
 def S(b0,step,names):return [(b0+i*step,n) for i,n in enumerate(names)]
-A1=[(4,'$barm'),(5,'$bdj'),(6,'@r'),(7,'@c')]
-A0=[(3,'$bpad')]
-A2=[(12,'$bglow'),(12.5,'$rhead2'),(13,'!0'),(14,'!1'),(15,'!2'),(15.5,'!3')]
+A1=[(4,'$barm'),(5,'$bscra'),(6,'@r'),(7,'@c')]
+A0=[(3,'$bp1'),(3.5,'$bp2')]
+A2=[(12,'$bp3'),(12.5,'$rhead2'),(13,'!0'),(14,'!1'),(15,'!2'),(15.5,'!3')]
 A3=S(46,.5,['skel','forest','!1','!3'])
 PR=[(48,'plate','VINYL'),(49,'#','VINYL'),(50,'sleeve','VINYL'),(51,'inner','VINYL'),(52,'#','CD'),(53,'cd','CD'),(54,'cd2','CD'),(55,'cd3','CD'),(56,'#','TAPE'),(57,'tape','TAPE'),(58,'tape2','ONLY A FEW TAPES'),(59,'tape','ONLY A FEW TAPES')]
 def shot(n,b,b0,f,i):
-    if n[0]=='$':return studio(n[2:],(b-b0)*B,dict(r=DR,b=BONE)[n[1]])
+    if n[0]=='$':return studio(n[2:],(b-b0)*B+dict(p1=.33,p2=.62,p3=.42).get(n[2:],0),dict(r=DR,b=BONE)[n[1]])
     if n[0]=='!':return goat(int(n[1]),f)
     if n[0]=='@':return birds(b*B,dict(r=DR,b=BONE,c=None)[n[1]])
     return foot(n[1:],(b-b0)*B+.1,[BONE,DR][i%2],n!='~bull') if n[0]=='~' else full(n,b,b0,.5,f)
@@ -207,7 +207,7 @@ def base(b,f):
         im=page('newsst',(b-26)*B+.9);return sticker(im,'SUBVRSV.DE',60,1500,3,110,WHITE,INK) if b>=27 else im
     if b<32:return o(min(19.99,16+(b-28)*1.6))
     if b<36:
-        im=studio('djb',(b-32)*B,BONE) if b<34 else studio('djc',(b-34)*B,BONE)
+        im=studio('scrc',(b-32)*B,BONE) if b<33 else shot('$bp2',b,33,f,0) if b<33.5 else shot('$bp1',b,33.5,f,0) if b<34 else studio('scrb',(b-34)*B,BONE)
         if 'gr' not in _s:_s['gr']=cv2.merge([np.clip((1190-c.yy)/330,.10,.92).astype(np.float32)]*3)
         im=np.clip(im*_s['gr'],0,255).astype(np.uint8);return stack('wd',['BE A','WEIRDO','AS FU*K!'],min(3,int(b-32)+1),j,[WHITE,WHITE,WHITE],w=560,cy=.685,gap=24,im=im)
     if b<42:return birds((b-35.4)*B*.9)
@@ -242,7 +242,7 @@ def scene(t,f):
             k=(b-x+l/2)/l;k=k*k*(3-2*k);return cv2.convertScaleAbs(base(b,f),alpha=max(0,abs(2*k-1))),1
     return base(b,f),1 if 36<=b<47 or 48<=b<60 else 0
 c.scene=scene;c.DROP=(12,48)
-c.CUT=sorted(set([-2,0,1,2,3]+[x for x,_ in A0+A1+A2]+[8,9,10,11,16,17,18,19]+[28+(1+i*.5)/1.6 for i in range(6)]+[20,20.5,21,22,23,24,25,28,29,30,31,33,34,35,43]+[45,47,47.5,48,52,54,56,58,60,61,62,63]+[64,64.5,65,65.5,66,67,67.5,68.5,69]))
+c.CUT=sorted(set([-2,0,1,2,3]+[x for x,_ in A0+A1+A2]+[8,9,10,11,16,17,18,19]+[28+(1+i*.5)/1.6 for i in range(6)]+[20,20.5,21,22,23,24,25,28,29,30,31,33,33.5,34,35,43]+[45,47,47.5,48,52,54,56,58,60,61,62,63]+[64,64.5,65,65.5,66,67,67.5,68.5,69]))
 N=int((74*B+1.1)*30)
 if __name__=='__main__':
     if sys.argv[1]=='s':
