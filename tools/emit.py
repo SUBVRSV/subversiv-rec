@@ -130,6 +130,7 @@ def site():
             for u in re.findall(r'(?:href|src|poster|data-src)="([^"#]+?)"',s):
                 if re.match(r'https?:|mailto:',u):continue
                 u=u.split('?')[0]
+                if u.startswith('/subversiv-rec/'):u=os.path.relpath(u[16:] or '.',os.path.dirname(f) or '.')+('/' if u.endswith('/') else '')   # absolute address of our own site (404 page)
                 q=os.path.normpath(os.path.join(os.path.dirname(f),u));q=(q+'/index.html').replace('./','',1) if u.endswith('/') else q
                 if q not in files: bad+=1;print('BROKEN',f,u)
     print('files',len(files),'broken',bad,'MB',round(sum(os.path.getsize(OUT+f) for f in files)/1e6,1),'without audio',round(sum(os.path.getsize(OUT+f) for f in files if not f.startswith('audio'))/1e6,1))
