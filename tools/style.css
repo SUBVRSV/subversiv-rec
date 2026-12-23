@@ -201,3 +201,4 @@ header:has(.open){background:#000}
 .im .fit+.fit:nth-of-type(6){margin-top:26px!important}
 .gal.rg a[hidden]{display:none}
 @media(max-width:860px){.wt .tag{display:block;width:min(100%,520px);height:auto;margin:0 auto 30px}}
+@media(max-width:860px){.sub-page header,.sub-page header.on{background:#000}.back{background:#000!important}}
