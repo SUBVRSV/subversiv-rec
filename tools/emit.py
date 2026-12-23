@@ -65,7 +65,7 @@ def site():
     lg=Image.open(SRC+'Bilder/02_SUBVRSV-ARTS/sv-logo-round-120x120.webp').convert('RGBA')
     lg.resize((48,48),Image.LANCZOS).save(OUT+'favicon.ico',sizes=[(16,16),(32,32),(48,48)]);lg.resize((192,192),Image.LANCZOS).save(OUT+'icon-192.png')
     ap=Image.new('RGBA',(180,180),'black');l2=lg.resize((164,164),Image.LANCZOS);ap.alpha_composite(l2,(8,8));ap.convert('RGB').save(OUT+'apple-touch-icon.png')
-    w('video/clown.mp4',open(ROOT+'clown.mp4','rb').read())
+    w('video/clown.mp4',open(ROOT+'clown.mp4','rb').read());w('video/birds.mp4',open(ROOT+'birds-web.mp4','rb').read())
     for f,_ in IGV+EXTRAV: w('video/ig/%s.mp4'%f,open(ROOT+'ig/video/%s.mp4'%f,'rb').read())
     for f in have: w('audio/'+f,open(ROOT+'audio/'+f,'rb').read())
     def doc(path,g,depth):
