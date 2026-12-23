@@ -1,4 +1,4 @@
-Zwei Master: MASTER-STOICH.md (abgenommen; cutbase.py, cutfast.py, mixrap.py, runfast.sh) und MASTER-XNDL.md (Film noir, Entwurf; noir.py). Darunter die erste Fassung vom 22.12.2026.
+Ein Master für alles: MASTER.md (cutbase.py, cutfast.py, mixrap.py, runfast.sh; Relaunch: cutweb.py, film2.js, runweb.sh). Film noir (noir.py) ist verworfen, nicht mehr verwenden. Darunter die erste Fassung vom 22.12.2026.
 
 # Reel-Stil (Dezember 2026, von XNDL abgenommen: "genau so")
 Hochkant 1080x1920, 30 fps, unter 60 s, harte Schnitte auf Kick und Snare der eigenen Musik.

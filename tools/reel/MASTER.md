@@ -1,5 +1,5 @@
-# Master-Stil für STOICH
-Verspielt, trippig in den Motiven, angestaubt, dreckig. Das Gegenstück für XNDL steht im XNDL-Master.
+# Master-Stil für alle Reels (STOICH, XNDL, SUBVRSV*RTS, SUBVERSIV*REC.)
+Verspielt, trippig in den Motiven, angestaubt, dreckig. Seit 23.12.2026 der einzige Standard, auch für XNDL. Film noir wurde probiert und verworfen ("passt nicht").
 Abgenommen am 23.12.2026. Referenz: "STOICH New Tracks Reel MASTER 3.mp4", 59 s, 1080x1920, 30 fps.
 
 ## Look
@@ -37,5 +37,5 @@ Vögel, STOÏCH-Logo, Bandcamp-Adresse, Formate, Musik- und Footage-Nennung, Kon
 ## Gilt für alle Reels (XNDL, 23.12.2026)
 - Immer echte Aufnahmen einbauen: Menschen, Plattenspieler, Scratchen, Produzieren, alte Live-Fotos. Nie nur KI-Artworks. "Das macht es authentisch."
 - Quellen: eigene Instagram-Clips (DYpphhasISm Kopfhörer, Dcj6wAdMw7p Schreibtisch von oben, Dfe01Q4g9I2 und DfI12RsIRAh Pads in Farbe), Fotos in src/Bilder/04_People, echte Drucke in 11_Instagram-Prints.
-- Relaunch Reel: cutweb.py, film2.js, runweb.sh. Fassung A (STOICH-Stil, von ihm bevorzugt) und B (XNDL-Block Film noir).
+- Relaunch Reel: cutweb.py, film2.js, runweb.sh. Abgenommen ist Fassung A, sie ist die zweite Referenz neben dem STOICH Reel MASTER 4. Fassung B (Film noir) ist verworfen.
 - "Beast From The East": 90 bpm, Raster 0,17 s + k * 2/3 s, Drums voll ab 21,50 s, Ausschnitt ab 15,97 s.
