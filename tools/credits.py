@@ -26,6 +26,8 @@ def credits(r):
             for y in b.split(' / '):
                 m=re.match(r'^(.*?)(?: \(((?:[A-D]?\d|[AB]\b|BI|Video)[^()]*)\))?$',y);p=d.setdefault(k,{}).setdefault(m[1],[])
                 if m[2] and m[2] not in p: p.append(m[2])
+    if r['artist']=='XNDL' and 'DJ mix' not in d:   # his own releases: he did everything himself (his word), named exceptions stay
+        for k in('Produced by','Mastered by','Artwork'): d.setdefault(k,{'XNDL':[]})
     z=lambda k:(len(ORD)+10+[b for a,b in END].index(k)) if k in dict((b,a) for a,b in END) else ORD.index(k)-.5 if k in ORD else ORD.index('Artwork')+.2 if k=='Additional artwork' else len(ORD)
     return [(k,[(n,', '.join(p)) for n,p in d[k].items()]) for k in sorted(d,key=z)]
 def mine(r):
