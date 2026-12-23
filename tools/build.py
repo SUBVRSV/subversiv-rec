@@ -109,7 +109,7 @@ def paras(s):
     s=re.sub(r'\nJTN\w+={0,2}','',s);s=re.sub(r'Free Download @ Jamendo','',s);s=re.sub(r'\n[^\n]*by XNDL$','',s)
     ps=[x.strip() for x in re.split(r'\n\s*\n',s) if x.strip()]
     return clean(''.join('<p>%s</p>'%esc(x).replace('\n','<br>') for x in ps))
-AUD={'xndl-uar':{1:'uar-begins.mp3'},2271:{i:'mmxiv-%02d.mp3'%i for i in range(1,12)},2278:{1:'landung.mp3'},2289:{i:'bootleg-%02d.mp3'%i for i in range(1,5)},2263:{4:'buck65-ice.mp3',9:'sixtoo-paper-people.mp3'}}
+AUD={'xndl-uar':{1:'uar-begins.mp3',4:'uar-beast-from-the-east.mp3'},2271:{i:'mmxiv-%02d.mp3'%i for i in range(1,12)},2278:{1:'landung.mp3'},2289:{i:'bootleg-%02d.mp3'%i for i in range(1,5)},2263:{4:'buck65-ice.mp3',9:'sixtoo-paper-people.mp3'}}
 have=set(os.listdir(ROOT+'audio'))
 R=[]
 for pid,(ar,ti,y,no,dg) in REL.items():
@@ -130,6 +130,12 @@ for r in R:
     if r['id']==2386:
         r['det']=[('Label','Ponowai Flora – FLORA SP'),('Format','Vinyl, 12″, EP'),('Released','2008')]
         r['tracks']=[['t',*x] for x in (('A1','Tullie The Rapper – Lincoln Continental'),('A2','Tullie The Rapper – Lincoln Continental Edited'),('A3','Tullie The Rapper – True Romance'),('B1','Demune – Vent'),('B2','Rush Ya – Heart Called Machine'),('B3','Otem Rellik – I’m Back Home / Tear Me Apart'),('B4','Hungry Giant – What I Said!'))]
+import credits as CR
+for r in R:
+    if CR.num(r) in CR.TR and sum(x[0]=='t' for x in r['tracks'])<=1: r['tracks']=[['t',p,x.replace('Xndl –','XNDL –')] for p,x in CR.TR[CR.num(r)]]
+    mn=CR.mine(r)
+    for x in r['tracks']:
+        if x[0]=='t' and x[1].lstrip('0') in mn and 'xndl' not in x[2].lower(): x[2]+=' (%s)'%mn[x[1].lstrip('0')]
 assert len({r['slug'] for r in R})==len(R),[r['slug'] for r in R]
 # ---------- who is on what
 for a in ART:a['main']=[];a['on']=[]

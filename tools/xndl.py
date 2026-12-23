@@ -13,8 +13,8 @@ MUSIC=[('Subvert','https://www.subvert.fm/xndl/'),('Apple Music','https://music.
 SOC=[('TikTok','https://www.tiktok.com/@xndl_sv'),('Pinterest','https://pin.it/1UiVEx0Mb')]
 PROJ=[('STOICH','with Drunken Child, since 2022','stoich',A+'artist/stoich/'),('RUSHYA','A Modern Day McCarthy, 2006','rushya2','https://open.spotify.com/album/6vzB3jpGgE8nMyo3Ks9Em6'),('GUNPORN','The instrumentals','gunporn','https://xndl.bandcamp.com/album/gunporn-instrumentals'),('SUBVERSIV*REC.','The label archive, 2002 to 2007','rec',A),('SUBVRSV*RTS','Concept art, video, visual design','rts-eye',A+'arts/'),('GREIF*XPEDITION','Krisenhandbuch, auf Deutsch','greif-logo','https://greif-xpedition.subvrsv.de/')]
 TR=[('mmxiv-01','Azkes Malaikes'),('mmxiv-04','Materialistisch empirisch nicht belegbar'),('mmxiv-08','Attraktivität im ästhetischen Sinne'),('mmxiv-09','§ 212 II StGB')]
-TOP=[('uar-begins','UAR begins')]   # own mp3s from UAR, first in the list
-BC=[('3419628843','Beast from the East')]   # tracks played by the Bandcamp player, on top of the list
+TOP=[('uar-begins','UAR begins'),('uar-beast-from-the-east','Beast from the East')]   # own mp3s from UAR, first in the list
+BC=[]   # tracks played by the Bandcamp player, on top of the list
 EXT=[]   # (url, title, note): entries that open elsewhere
 VID=('cJVSLcBAX3c','XNDL - Logical consequence')
 own=lambda u:u.startswith('https://subvrsv.de')
@@ -55,7 +55,7 @@ H='''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="view
 %s
 </style></head><body>
 <header><div class="w"><div class="tx"><h1>%s</h1><p><b>XNDL</b> is a DJ, turntablist and visual concepter, and the producer of %s, %s and %s. Head of %s, %s and %s.</p><nav aria-label="XNDL on">%s</nav></div><img src="img/xndl-portrait6.webp" width="920" height="928" alt="Portrait of XNDL"></div></header>
-<main class="w"><section class="two"><div><h2>Listen</h2><ol>%s</ol><p class="cap">The first two from %s, the second loads from Bandcamp after your click. The rest from %s.</p></div><div><h2>Watch</h2><button class="v" data-id="%s" data-t="%s" aria-label="Play video: %s"><img src="img/video.webp" width="640" height="360" alt=""><i></i></button><p class="cap">%s. Loads from YouTube after your click.</p></div></section>
+<main class="w"><section class="two"><div><h2>Listen</h2><ol>%s</ol><p class="cap">The first two from %s, the rest from %s.</p></div><div><h2>Watch</h2><button class="v" data-id="%s" data-t="%s" aria-label="Play video: %s"><img src="img/video.webp" width="640" height="360" alt=""><i></i></button><p class="cap">%s. Loads from YouTube after your click.</p></div></section>
 <section><h2>Projects</h2><div class="pr">%s</div></section>
 <section class="two"><div><h2>More music</h2><nav aria-label="More music">%s</nav></div><div><h2>Social</h2><nav aria-label="Social">%s</nav></div></section></main>
 <footer class="w"><a href="mailto:info@subvrsv.de">info@subvrsv.de</a><a href="press/">Press kit</a>%s%s</footer>

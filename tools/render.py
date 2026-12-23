@@ -88,7 +88,7 @@ def page(path,title,desc,body,cls=''):
     body=me(body,path); PG[path]=dict(title=title,desc=desc,body=body,cls=cls)
 from fontTools.ttLib import TTFont as _TF
 import glob as _g
-_f=[_TF(p) for p in sorted(_g.glob('/home/claude/sv/site/**/*nton*.woff2',recursive=True))]
+_f=[_TF(p) for p in [ROOT+'npm/node_modules/@fontsource/anton/files/anton-%s-400-normal.woff2'%x for x in ('latin','latin-ext')]]
 def _w(t):
     n=0
     for ch in t.upper():
@@ -115,6 +115,16 @@ def bc(i,ti):
     c=next((r['cover'] for r in R if r['bc']==i and r['cover']),None) or BCOV.get(i)
     x=emb('data-bc="%s"'%i,ti,'<img src="%s" alt="" loading="lazy" decoding="async">'%cov(c,True) if c else '','Open player','Bandcamp',BCURL[i])
     return x.replace('class="emb pic"','class="emb pic bcq"')
+def cr_(r):
+    L=CR.credits(r)
+    if not L: return ''
+    n_=lambda n:linkart(n,r['id'])[0]
+    return '<h2>Credits</h2><dl class="cr">%s</dl>'%''.join('<div><dt>%s</dt><dd>%s</dd></div>'%(E_(k),', '.join(n_(n)+(' <small>(%s)</small>'%E_(p) if p else '') for n,p in v)) for k,v in L)
+def scan(r):
+    S=CR.scans(r)
+    if not S or not r['cover']: return ''
+    g=[(cov(r['cover'],True),cov(r['cover']),'cover')]+[(im(f,'img/scan/%s.webp'%os.path.basename(f)[:-4],900,82),im(f,'img/scan/%s-s.webp'%os.path.basename(f)[:-4],200,74),'picture %d'%i) for i,f in enumerate(S,2)]
+    return '<div class="gal rg">%s</div><p class="gn">%d pictures</p>'%(''.join('<a href="%s"><img src="%s" loading="lazy" decoding="async" alt="%s"></a>'%(a,b,E_(r['artist']+' - '+r['title']+', '+c)) for a,b,c in g),len(g))
 def tl(r):
     o='';au=AUD.get(r['id'],{});n=0
     for k,pos,x,h in r['tracks']:
@@ -125,7 +135,7 @@ def tl(r):
         o+='<li%s><span class="pos">%s</span><span>%s</span>%s</li>'%(' class="has"' if b else '',pos,h,b)
     return '<ol class="tl">%s</ol>'%o if o else ''
 PK={'XNDL':'XNDL-Press-Kit-2026','STOICH':'STOICH-Press-Sheet','Gunporn':'GUNPORN-Press-Sheet','Rushya':'RUSHYA-Press-Sheet'}
-def pk(n): return ('<a class="btn" href="https://xndl.de/press/">XNDL press kit</a>' if n=='XNDL' else '')+('<a class="btn" href="https://xndl.de/press/%s.pdf">%s press kit (PDF)</a>'%(PK[n],n if n in('XNDL','STOICH') else n.upper()) if n in PK else '')
+def pk(n): return ('<a class="btn" href="https://xndl.de/">xndl.de</a><a class="btn" href="https://xndl.de/press/">XNDL press kit</a>' if n=='XNDL' else '')+('<a class="btn" href="https://xndl.de/press/%s.pdf">%s press kit (PDF)</a>'%(PK[n],n if n in('XNDL','STOICH') else n.upper()) if n in PK else '')
 def pkr(r):
     s=r['slug'];return pk('Gunporn' if s.startswith('gunporn-') else 'STOICH' if 'stoich' in s else 'Rushya' if 'rushya' in s else '')
 LAB={'sv':'SUBVERSIV*REC.','cd':'COGNITIVE*DEFECT REC.','co':'Co-operations'}
@@ -138,8 +148,9 @@ for r in R:
     dg='https://www.discogs.com/'+r['dg'] if r['dg'] else ''
     det=[d for d in r['det']];
     if r['no'] and not any(r['no'].replace('|','')[:6] in v.replace('|','') for k,v in det): det.insert(1,('Catalogue no.',r['no']))
+    ck=dict(CR.credits(r));det=[d for d in det if not(d[0] in('Artwork','Audio mastering','Audio-mastering','Audio Mastering') and ('Artwork' if d[0]=='Artwork' else 'Mastered by') in ck)]
     if not det: det=[('Section',LAB[r['cat']])]+([('Released',str(r['year']))] if r['year'] else [])
-    body='<article class="rel"><div class="rc">%s</div><div class="rt"><h1>%s</h1><p class="by">%s</p><dl>%s</dl>%s</div><div class="rx">%s%s</div><div class="ry">%s</div></article>'%(cover(r,True),E_(r['title']),r['ahtml'],''.join('<div><dt>%s</dt><dd>%s</dd></div>'%(E_(k),E_(v)) for k,v in det),('<a class="btn" href="%s">View on Discogs</a>'%dg if dg else '')+pkr(r),'<h2>About this release</h2>'+paras(r['intro']) if r['intro'].strip() else '',(bc(r['bc'],r['title']) if r['bc'] else '')+''.join(yt(i,n) for i,n,_ in YT if (r['id']==2314 and i=='Qq9grLe5x_U')or(r['id']==2311 and i=='_AAv5chhGyw')or(r['id']=='stoich-total-rejection-of-pleasure' and i in('eb8S3-XcEGs','PGFUTDsfkN8'))or(r['id']==2289 and i in('9w_hcehmrgw','zQvHKRaMbt4','QQg-KNOpa7Q','GVzSgi-pvrA'))),('<h2>Tracklist</h2>'+tl(r)) if r['tracks'] else '')
+    body='<article class="rel"><div class="rc'+(' zo' if CR.scans(r) and r['cover'] else '')+'">%s</div><div class="rt"><h1>%s</h1><p class="by">%s</p><dl>%s</dl>%s</div><div class="rx">%s%s</div><div class="ry">%s</div></article>'%(cover(r,True)+scan(r),E_(r['title']),r['ahtml'],''.join('<div><dt>%s</dt><dd>%s</dd></div>'%(E_(k),E_(v)) for k,v in det),('<a class="btn" href="%s">View on Discogs</a>'%dg if dg else '')+pkr(r),'<h2>About this release</h2>'+paras(r['intro']) if r['intro'].strip() else '',cr_(r)+(bc(r['bc'],r['title']) if r['bc'] else '')+''.join(yt(i,n) for i,n,_ in YT if (r['id']==2314 and i=='Qq9grLe5x_U')or(r['id']==2311 and i=='_AAv5chhGyw')or(r['id']=='stoich-total-rejection-of-pleasure' and i in('eb8S3-XcEGs','PGFUTDsfkN8'))or(r['id']==2289 and i in('9w_hcehmrgw','zQvHKRaMbt4','QQg-KNOpa7Q','GVzSgi-pvrA'))),('<h2>Tracklist</h2>'+tl(r)) if r['tracks'] else '')
     if r['cover']: SHARE['release/%s/'%r['slug']]=r['cover']
     page('release/%s/'%r['slug'],r['title']+' by '+r['artist'],rdesc(r),body)
 # ---- artists
@@ -154,7 +165,7 @@ def fit(cls,*lines):
     return '<p class="fit %s">%s</p>'%(cls,' '.join('<span%s style="--w:%.4f">%s</span>'%(' class="mac"' if re.search('[ŪÄÖÜ]',l) else '',_w(l),E_(l)) for l in lines))
 page('artists/','Artists','%d artists from the SUBVERSIV*REC. archive, each with releases, tracks and Discogs profile.'%len(ART),h1('Artists')+'<div class="az" role="group" aria-label="Filter by first letter"><button aria-pressed="true" data-l="">All</button>%s</div>'%''.join('<button aria-pressed="false" data-l="%s">%s</button>'%(c,c) for c in L)+'<ul class="wall">%s</ul>'%' '.join('<li data-l="%s"><a href="{{u:artist/%s/}}">%s</a></li>'%(key(a),a['slug'],E_(a['name'])) for a in ART)+'<div class="letters">'+fit('r','Visual & Motion','Design')+'<p class="mid jus">Gordon (Project Mooncircle), <b>Andy K,</b> Chojin, <b>Thesis Sahib,</b> La Mano Fria (Beta Bodega Coalition), <b>Pierre_Enorm,</b> XNDL, <b>Profanity State,</b> F. Zimmer &amp; many more</p>'+fit('r','Thanks a lot for','your support, music','and creativity!')+'</div>','wide sub-page')
 bio_x=''.join('<p>%s</p>'%E_(x) for x in ["XNDL is a producer, DJ, turntablist and sound designer from Augsburg, Germany. He has been collecting music since he was about five years old. His first record was “One Step Beyond” by Madness.", "Today the collection holds 4,000 to 5,000 records, CDs and tapes. On top of that come 41 public playlists with thousands of songs from close to 100 genres. There is only one rule: it has to be extreme or special. Black metal, thrash, death and doom metal, sludge, hardcore and crust punk stand next to abstract hip hop, breakcore, drum and bass, early reggae, dark wave and gothic country.", "Behind the turntables since the nineties, first with his crew O.T.M., and producing since 2002, he makes music that sounds like the soundtrack to a film nobody dared to shoot: dark and electronic, with traces of hip hop, drum and bass, industrial, new wave and ambient.", "He produced GUNPORN, with Bleubird, Siaz, Nomad and Marcus Graap on the mics, and RUSHYA with ANCIENT MITH from Denver. With CFX he made dark, soundtrack-like electronic albums. Since 2022 he has been the producer of STOICH, with DRUNKEN CHILD from San Diego on vocals.", "The structures around the music are his own. He started the Offbeaters artist community in 1999, the Offbeat*Network in 2001 and, together with Matt of Vinylkingz, the label SUBVERSIV*REC. in 2002. He still runs its archive, and he is the head of SUBVRSV*RTS, his label for concept art, video and visual design.", "He has mastered numerous releases with artists like Botanica Del Jibaro, Shapeshifters, Anticon and Plague Language. And then there is XOX, his alter ego for strange cover versions, with a voice he never intended to have but unmistakably owns.", "He makes music for one person only: himself. By day he is a manager with two degrees in the tech and digital world of an international company. That pays the bills, so the music never has to. It owes nothing to trends, charts or algorithms.", "When the turntables are off, he plays shooters and survival games. In the old days he played Tactical Ops and Counter-Strike in leagues like the ESL."])
-BIO={'XNDL':bio_x,'STOICH':'<p>STOICH are an international Alternative / Post Hip-Hop project of DRUNKEN CHILD (raps/vocals) and XNDL (production, artwork and visuals), which started in summer 2022. One month later the first 4 track demo „official live bootleg“ incl. music videos was released.</p><p>Musically and in terms of content there are no restrictions. The spectrum extends from dark electronic productions to dub, reggae, jungle, illbient and glitch, but also classic boom bap or soundtrack-like classical sounds.</p>','Drunken Child':'<p>DRUNKEN CHILD is an indie rapper from San Diego. Together with XNDL he forms STOICH.</p>','O.T.M.':'<p>O.T.M. (Offbeat Turntable Mechanics) is the former turntablism crew of XNDL. Their track opens the first Offbeats compilation’s B-side era of 2002, and together they organised a couple of events and concerts such as the Tightclub series.</p>'}
+BIO={'XNDL':bio_x,'Ancient Mith':'<p>Ancient Mith, also known as Edward Atlantis, is a rapper from Denver. Together with XNDL he forms RUSHYA.</p>','STOICH':'<p>STOICH are an international Alternative / Post Hip-Hop project of DRUNKEN CHILD (raps/vocals) and XNDL (production, artwork and visuals), which started in summer 2022. One month later the first 4 track demo „official live bootleg“ incl. music videos was released.</p><p>Musically and in terms of content there are no restrictions. The spectrum extends from dark electronic productions to dub, reggae, jungle, illbient and glitch, but also classic boom bap or soundtrack-like classical sounds.</p>','Drunken Child':'<p>DRUNKEN CHILD is an indie rapper from San Diego. Together with XNDL he forms STOICH.</p>','O.T.M.':'<p>O.T.M. (Offbeat Turntable Mechanics) is the former turntablism crew of XNDL. Their track opens the first Offbeats compilation’s B-side era of 2002, and together they organised a couple of events and concerts such as the Tightclub series.</p>'}
 BIO['O.T.M.']='<p>O.T.M. (Offbeat Turntable Mechanics) is the former turntablism crew of XNDL. They appear on the first Offbeats compilation from 2002 and organised a couple of events and concerts in the past, among them the Tightclub series.</p>'
 LINKS=json.load(open(ROOT+'tools/links.json'));NEWV=json.load(open(ROOT+'tools/ytnew.json'))
 NEWV.pop('108545',None)  # iCON the Mic King: channel is about marketing now

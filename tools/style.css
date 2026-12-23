@@ -194,3 +194,4 @@ header:has(.open){background:#000}
 .app li{grid-template-columns:76px 1fr}.th img,.th .nocover{width:76px;height:76px}.gal{columns:2}dl div{grid-template-columns:104px 1fr}}
 @media(max-width:860px){#nav a[aria-current]{align-self:auto;box-shadow:none;padding:14px 10px}.az button{padding:7px 12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.gal.rg{columns:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:10px}.gal.rg a{margin:0;aspect-ratio:1;display:grid;place-items:center;border:1px solid #5a5a5a;background:#000;overflow:hidden}.gal.rg img{border:0;width:100%;height:100%;object-fit:contain}.gal.rg a:hover{border-color:#fff}.gn{font-size:12px;color:#c4c4c4;margin:8px 0 0}.rc.zo>img{cursor:zoom-in}.cr{margin:0 0 34px}.cr small{color:#b4b4b4;font-size:inherit}#lb .c{position:absolute;bottom:28px;left:0;right:0;margin:0;text-align:center;pointer-events:none}

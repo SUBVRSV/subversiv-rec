@@ -73,7 +73,7 @@ REL = {
 }
 D="release/"
 EXTRA=[
-dict(key='xndl-uar-extended-edition',cat='sv',artist='XNDL',title='UAR (Extended Edition)',year=2026,no='',dg='',cover='/home/claude/sv/covers/uar.jpg',det=[('Label', 'subversiv*rec'), ('Format', 'Digital, WAV'), ('Released', '12 May 2026'), ('Artwork', 'XNDL / SUBVRSV*RTS')],intro='The extended edition of UAR with a new master and two exclusive bonus tracks. The concept album about humanity’s incorrigibility.',tracks=['1 UAR begins', '2 this is UAR', '3 logical consequence', '4 beast from the east', '5 local UAR', '6 UAR is over', '7 bomb-ay-the-harder-way (bonus track)', '8 es war einmal (bonus track)']),
+dict(key='xndl-uar-extended-edition',cat='sv',artist='XNDL',title='UAR (Extended Edition)',year=2026,no='',dg='',cover='/home/claude/sv/covers/uar-extended.jpg',det=[('Label', 'subversiv*rec'), ('Format', 'Digital, WAV'), ('Released', '12 May 2026'), ('Artwork', 'XNDL / SUBVRSV*RTS')],intro='The extended edition of UAR with a new master and two exclusive bonus tracks. The concept album about humanity’s incorrigibility.',tracks=['1 UAR begins', '2 this is UAR', '3 logical consequence', '4 beast from the east', '5 local UAR', '6 UAR is over', '7 bomb-ay-the-harder-way (bonus track)', '8 es war einmal (bonus track)']),
 dict(key='xndl-schoenheit',cat='sv',artist='XNDL',title='Schönheit',year=2026,no='',dg='',cover='/home/claude/sv/covers/schoenheit.jpg',det=[('Label', 'subversiv*rec'), ('Format', 'Digital, Single'), ('Released', '5 January 2026')],intro='',tracks=['1 Schönheit']),
 dict(key='xndl-uar',cat='sv',artist='XNDL',title='UAR',year=2024,no='',dg='release/32140443',cover='/home/claude/sv/covers/uar.jpg',bc='2174483145',det=[('Label', 'subversiv*rec'), ('Format', 'Digital, 6 × File, WAV'), ('Released', '20 October 2024'), ('Artwork', 'XNDL / SUBVRSV*RTS')],intro='The concept album about humanity’s incorrigibility. All tracks were produced in 2024.',tracks=['1 UAR begins', '2 this is UAR', '3 logical consequence', '4 beast from the east', '5 local UAR', '6 UAR is over']),
 dict(key='xndl-bibbity',cat='sv',artist='XNDL',title='Bibbity (Instrumental Version)',year=2024,no='',dg='',cover='/home/claude/sv/covers/bibbity.jpg',det=[('Label', 'subversiv*rec'), ('Format', 'Digital, Single'), ('Released', '18 May 2024')],intro='',tracks=['1 Bibbity (Instrumental Version)']),
@@ -267,7 +267,7 @@ Micill Write|606846||
 Conspiracy|229351||2180
 Time|591494||2116
 Gelly F1sh|11570558||
-Ancient Mith|302464|Ancient Mith|
+Ancient Mith|302464|Ancient Mith|Edward Atlantis|
 Kegs|228360|Kegs|2193
 Extra Kool|313866|Extra Kool|
 Circus||feat\. Circus|2189
@@ -279,6 +279,5 @@ Cyne|93025|Cyne|
 Amateur Dramatics|338393|Amateur Dramatics|
 Betties Blues|320954|Betties Blues|
 Mystified|249584|Mystified|
-Edward Atlantis|2806298|Edward Atlantis|
 Chryso|986467|Chryso|
 The Mole|214930|The Mole|2340,2187"""

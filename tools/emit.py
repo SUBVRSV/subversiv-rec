@@ -96,6 +96,7 @@ def site():
         if z and z not in have_: z='releases/'
         p='../'*(d.count('/')+1)+z
         w(d+'/index.html','<!DOCTYPE html><meta charset="utf-8"><title>SUBVERSIV*REC.</title><meta name="robots" content="noindex"><link rel="canonical" href="%s"><meta http-equiv="refresh" content="0;url=%s"><a href="%s">SUBVERSIV*REC.</a>'%(BASE+z,p,p));nr+=1
+    w('artist/edward-atlantis/index.html','<!DOCTYPE html><meta charset="utf-8"><title>Moved</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=../ancient-mith/"><a href="../ancient-mith/">Edward Atlantis is Ancient Mith</a>')
     print('extra redirects',nr)
     k=open(ROOT+'tools/klammer.html',encoding='utf8').read()
     for a,b in KL.items(): k=k.replace('@@%s@@'%a,b).replace('@@%sF@@'%a,b.split('/')[-1])
