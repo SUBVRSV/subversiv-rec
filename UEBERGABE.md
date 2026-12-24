@@ -35,10 +35,19 @@ Alles Bearbeitbare liegt in **subversiv-rec, Branch `source`**: Texte und Bilder
 ## Fertige Reels (Dezember 2026)
 STOICH New Tracks, Relaunch Reel REAL PEOPLE, OTM Reel (Originalton), OTM Reel 2 Live (dunkel, Live-Aufnahmen). Vorschauen in Drive, Ordner Video. Volle Qualität: aus dem ursprünglichen Chat.
 
-## Profile
-- Erledigt: YouTube (Bio, Links), Bandcamp XNDL (Links), Bandcamp STOICH (Bio, Link). Instagram XNDL zeigt schon auf xndl.de.
-- Offen, Anmeldung nötig: Discogs (XNDL zeigt noch auf xndl.subvrsv.de, Label prüfen), SoundCloud, Spotify for Artists. Instagram stoich_project, subversivrec, subversiv_arts prüfen (Links dort nur in der Handy-App änderbar).
+## Profile (Stand 24.12.2026, abends)
+- Erledigt: YouTube, Bandcamp XNDL, Spotify XNDL (Bio, Links, neues Profilbild), Instagram XNDL (Profilbild), Bandcamp STOICH und Spotify STOICH (Bio), Discogs XNDL, STOICH und Label (Links).
+- Discogs: neu angelegt sind XNDL „Schönheit“ (39531554) und STOICH „Bibbity“ (39531569). Von „Not On Label“ auf subversiv*rec umgezogen: UAR, Rejection Of Pleasure (Instrumentals I), Stoich (Instrumentals #1*) mit SV|047/2022, Stoich (Official Live Bootleg) mit SV|046/2022. Weitere Singles will Thomas dort nicht anlegen. UAR Extended Edition ist auf Subvert erschienen.
+- Offen: SoundCloud-Hauptprofil „xndl“ (angemeldet war nur „xndl-75“). Discogs-Porträt XNDL zeigt noch das Nike-Logo, Austausch braucht CC0-Freigabe durch Thomas. Instagram stoich_project, subversivrec, subversiv_arts: Links nur in der Handy-App änderbar.
+- Jamendo XNDL: Bio (en, de), Bild und Webseite am 24.12. gespeichert, Facebook entfernt; öffentlich noch die alte Fassung. Zu klären: gehört das dort eingetragene Twitter-Konto „xndl“ ihm?
+- Hyperfollow XNDL (DistroKid, Anmeldung nötig): Facebook raus, alte Adressen durch subvrsv.de/subversiv-rec/, .../arts/, .../artist/xndl/ und .../artist/stoich/ ersetzen.
+- xndl.de verlinkt alles von Hyperfollow außer Facebook, Spotify geht aufs Künstlerprofil.
+- YouTube: tote Links www.xndl.subvrsv.de („logical consequence“) und www.stoich.subvrsv.de („breadcrumbs to empathy“) in den Videotexten.
+- Katalognummern: letzte vergebene ist SV|050|2024. UAR, Instrumentals I, Schönheit und Bibbity haben keine; Thomas entscheidet, ob ab 051 weitergezählt wird.
 - Texte: Drive, Presskit, „Pressetexte“.
+
+## Rohmaterial der Reels
+- Clips: „Offbeaters Reel-Werkstatt.zip“. Fertige Tonmischungen (WAV) und Tonquellen: „Offbeaters Ton.zip“. Es gibt in diesem Chat keine besseren Originale; ungeschnittene Live-Videos liegen in Drive, Ordner „OTM live“, der Rest bei Thomas.
 
 ## Offen
 1. HTTPS für offbeaters.de und offbeaters.com: GitHub stellt das Zertifikat aus, danach in den Pages-Einstellungen beider Projekte „Enforce HTTPS“ einschalten.
