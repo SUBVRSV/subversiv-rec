@@ -17,6 +17,7 @@ Bei IONOS leiten außerdem um: xndl.offbeaters.com auf xndl.de, subversiv-rec.of
 Alles Bearbeitbare liegt in **subversiv-rec, Branch `source`**: Texte und Bilder (`src/`), Bauskripte (`tools/`), Instagram-Bestand (`ig/`), Dachseite (`root/`), Reels (`tools/reel/`, dort MASTER.md und README.md).
 - Arbeitsordner heißt in den Skripten `/home/claude/sv`: Branch `source` dorthin kopieren. Dazu die Schritte „Arbeitsordner anlegen“ aus `.github/workflows/instagram.yml` übernehmen (Audio, Assets, Schriften aus main).
 - Archiv bauen: `python3 tools/emit.py s`, am Ende muss „broken 0“ stehen. Veröffentlichen: `bash push.sh "Text"`.
+- `push.sh` bricht ab, wenn ein anderer Chat inzwischen etwas veröffentlicht hat. Dann zuerst den Stand vom Branch `source` holen und `.stand` auf dessen Commit setzen.
 - xndl.de: `tools/xndl.py`. Alte Adressen: `tools/alt.py`. offbeaters: `tools/offb.py`.
 - Nie löschen: CNAME-Dateien und die google...html der Dachseite.
 
@@ -56,3 +57,9 @@ STOICH New Tracks, Relaunch Reel REAL PEOPLE, OTM Reel (Originalton), OTM Reel 2
 4. SUBVRSV*RTS-Artworks, die offline sollen. Danach Seiten für Reels neu filmen.
 5. Ende Januar 2027 in die Google Search Console schauen.
 6. Optional: Videos O.T.M. (e_3iv9bEQBo) und DJ BLOODFIRE & XNDL (qkgi7oVH-lA) auf die Seite nehmen.
+
+## Stand 24.12.2026 abends (alter Chat)
+- Neue News „A tribute to conFUSION“ (`news/a-tribute-to-confusion/`), Text und Flyerliste in `tools/render.py` (P[90003], CFLY), Video in `ig/video/confusion-tribute.mp4` (720er Webfassung).
+- Video „OTM conFUSION Long Version“ (2:20, Ton komplett live von conFUSION-Partys, alle Raps MC Marvelous). Vorschau liegt in Drive unter Video.
+- Gründer der Reihe: O.T.M. (Smoke, Why?, XNDL) mit der befreundeten Drum-and-Bass-Crew NME Click aus Ulm (Splendid, Bootlek, Grim Reaper, MC Marvelous).
+- Flyer vom 14.09.2001 (Living) absichtlich nicht im Video und nicht in der News.

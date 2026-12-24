@@ -4,7 +4,7 @@ WIP=False
 IG=json.load(open('/home/claude/sv/ig/posts.json'))  # all posts of @xndl, newest first, filled by tools/insta_posts.py
 # Instagram´ism videos: (file in ig/video without extension, title). Newest first. Rule: only posts/stories tagged #xndl #subversivrec #subversivrts #stoichproject
 IGV=[('DE2lAtYMO-n','XNDL - Nostalgie'),('DEr5UeAsk19','XNDL - Solitary'),('DNb0VlgMT9C','XNDL - Death in February')]
-EXTRAV=[('stoich-new-tracks-reel','STOICH - New tracks (reel)'),('DgkBaP7x-Ob','STOICH - Operation W-E-I-R-D-O (edit)')]  # used in news posts only
+EXTRAV=[('stoich-new-tracks-reel','STOICH - New tracks (reel)'),('DgkBaP7x-Ob','STOICH - Operation W-E-I-R-D-O (edit)'),('confusion-tribute','O.T.M. - A tribute to conFUSION')]  # used in news posts only
 def igp():
     o=''
     for k,p in enumerate(IG):
@@ -244,7 +244,40 @@ What is new: every artist now has a page of their own, with releases, tracks and
 What is gone: cookies, tracking and forms. Videos only load after your click.
 
 This is an archive, not a shop. Have a look around, and if something is missing or wrong, let us know.''')
-NEWS=[90002,90001,2534,2402,1962,1839,1762,1737,1722,2203,1690,1644,973,977,1706]
+P[90003]=dict(id=90003,slug='a-tribute-to-confusion',date='2026-12-24',title='A tribute to conFUSION',cat='sv',cover='Bilder/04_People/confusion8-02.webp',tracks=[],intro='''It is about time to give this party series the tribute it deserves.
+
+conFUSION was founded by O.T.M. (Smoke, Why? and XNDL) together with their friends from the drum & bass crew NME Click from Ulm. The first flyer says 10 September 1999, Kerosin, Augsburg. The last one in our archive is from October 2007.
+
+Drum & bass, underground hip hop, raggacore, jungle, dancehall and live acts, all in one night. The hardest sound we could get, no compromise, and musically anything was possible. There were always guests from the OFFBEATERS and SUBVERSIV*REC. circle, and they always played live.
+
+100% independent. We rented the clubs and we booked the acts. In the end 500 to 600 people came every night. The photo flyers were militant and provocative, and the after parties were legendary.
+
+All the sound in this video was recorded live at conFUSION parties. Every rap you hear is by MC Marvelous.
+
+The parties we still have on record:
+10.09.1999 Kerosin, Augsburg
+21.01.2000 Kerosin, Augsburg
+14.04.2000 Kerosin, Augsburg
+17.11.2000 Kerosin, Augsburg
+09.02.2001 Kerosin, Augsburg
+14.09.2001 Living
+27.07.2002 Kantine, Augsburg
+20.12.2003 Kantine, Augsburg
+04.06.2004 Kerosin, Augsburg (five years of conFUSION)
+16.05.2007 Kantine, Augsburg (feat. Panacea)
+20.10.2007 Kantine, Augsburg (Resurrection)
+
+Shouts to the whole NME Click: Splendid, Bootlek, Grim Reaper and MC Marvelous. And to everybody who was there.
+
+Something missing or wrong? Got photos, flyers or tapes? Let us know.''')
+CFLY=['flyerC-01a','flyerC-02a','confusion3-flyer','flyerC-04a','confusionV-Kopie','confusion7','confusion7-plakat-outlines-Kopie','OTMNME-800x']
+def cgal():
+    o=''
+    for f in CFLY:
+        q=SRC+'Bilder/03_Flyer-Artwork/'+f+'.webp';w,h=Image.open(q).size;k='img/flyers/'+slug(f)
+        o+='<a href="%s"><img src="%s" width="%d" height="%d" loading="lazy" decoding="async" alt="conFUSION flyer"></a>'%(im(q,k+'.webp',1200,80,0),im(q,k+'-s.webp',420,72,250,42),w,h)
+    return '<div class="gal">%s</div>'%o
+NEWS=[90003,90002,90001,2534,2402,1962,1839,1762,1737,1722,2203,1690,1644,973,977,1706]
 def ncard(i,lv='h2'):
     p=P[i];tx_=re.sub(r'\s+',' ',re.sub('<[^>]+>',' ',paras(p['intro'].split('Platforms:')[0].split('You can find')[0])));tx_=html.unescape(tx_).strip().replace('idiots.What','idiots. What');s=tx_[:330];s=s[:s.rfind(' ')]+'…' if len(tx_)>330 else s
     return '<article class="nc"><a href="{{u:news/%s/}}" tabindex="-1" aria-hidden="true"><span class="nimg"><img class="bl" src="%s" alt="" loading="lazy"><img src="%s" alt="" loading="lazy"></span></a><%s><a href="{{u:news/%s/}}">%s</a></%s><p>%s</p><a class="more" href="{{u:news/%s/}}">Read more<span class="vh"> about %s</span></a></article>'%(p['slug'],cov(p['cover']),cov(p['cover']),lv,p['slug'],E_(p['title']),lv,E_(s),p['slug'],E_(p['title']))
@@ -254,7 +287,7 @@ for i in NEWS:
     if i==1962: tx=tx[:tx.index('Platforms:')]
     if i==1706: tx=tx[:tx.index('You can find')]
     if i==1690: tx=re.sub(r' => \S+','',tx)
-    ex={90002:igv(EXTRAV[:1])+'<p class="c"><a class="btn" href="https://stoich.bandcamp.com/album/total-rejection-of-pleasure">Green vinyl, CD, tape: STOICH</a><a class="btn" href="https://elgranerecords.bandcamp.com/album/total-rejection-of-pleasure-us-version">Black vinyl, US version: El Gran E Records</a></p>'+igv(EXTRAV[1:])+'<p class="c"><a class="btn" href="https://www.instagram.com/xndl/">XNDL on Instagram</a><a class="btn" href="https://www.instagram.com/stoich_project/">STOICH on Instagram</a></p>',90001:'<p class="c"><a class="btn" href="{{u:releases/}}">Releases</a><a class="btn" href="{{u:artists/}}">Artists</a><a class="btn" href="{{u:arts/}}">SUBVRSV*RTS</a></p>',1962:bc('2029605769','Instrumentals #1'),1762:bc('4052991193','Official Live Bootleg'),1722:yt('n0SIcuJgFyw','Legba'),2402:yt('eb8S3-XcEGs','Total Rejection Of Pleasure (official teaser)'),1706:'<a class="btn" href="https://open.spotify.com/playlist/4PLXSY5QTFoOuBzYRHa3lU">Open the Spotify playlist</a>'}.get(i,'')
+    ex={90003:igv(EXTRAV[2:])+cgal()+'<p class="c"><a class="btn" href="{{u:flyers/}}">All flyers</a><a class="btn" href="{{u:people/}}">People</a></p>',90002:igv(EXTRAV[:1])+'<p class="c"><a class="btn" href="https://stoich.bandcamp.com/album/total-rejection-of-pleasure">Green vinyl, CD, tape: STOICH</a><a class="btn" href="https://elgranerecords.bandcamp.com/album/total-rejection-of-pleasure-us-version">Black vinyl, US version: El Gran E Records</a></p>'+igv(EXTRAV[1:2])+'<p class="c"><a class="btn" href="https://www.instagram.com/xndl/">XNDL on Instagram</a><a class="btn" href="https://www.instagram.com/stoich_project/">STOICH on Instagram</a></p>',90001:'<p class="c"><a class="btn" href="{{u:releases/}}">Releases</a><a class="btn" href="{{u:artists/}}">Artists</a><a class="btn" href="{{u:arts/}}">SUBVRSV*RTS</a></p>',1962:bc('2029605769','Instrumentals #1'),1762:bc('4052991193','Official Live Bootleg'),1722:yt('n0SIcuJgFyw','Legba'),2402:yt('eb8S3-XcEGs','Total Rejection Of Pleasure (official teaser)'),1706:'<a class="btn" href="https://open.spotify.com/playlist/4PLXSY5QTFoOuBzYRHa3lU">Open the Spotify playlist</a>'}.get(i,'')
     SHARE['news/%s/'%p['slug']]=p['cover']
     page('news/%s/'%p['slug'],p['title'],p['title'],'<article class="post"><img src="%s" alt=""><h1 class="big">%s</h1><p class="sub"><time datetime="%s">%s</time></p><div class="txt">%s</div>%s</article>'%(cov(p['cover'],True),E_(p['title']),p['date'],'%s.%s.%s'%(p['date'][8:],p['date'][5:7],p['date'][:4]),paras(tx),ex))
 # ---- about, legal
