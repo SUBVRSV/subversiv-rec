@@ -4,7 +4,7 @@ WIP=False
 IG=json.load(open('/home/claude/sv/ig/posts.json'))  # all posts of @xndl, newest first, filled by tools/insta_posts.py
 # Instagram´ism videos: (file in ig/video without extension, title). Newest first. Rule: only posts/stories tagged #xndl #subversivrec #subversivrts #stoichproject
 IGV=[('DE2lAtYMO-n','XNDL - Nostalgie'),('DEr5UeAsk19','XNDL - Solitary'),('DNb0VlgMT9C','XNDL - Death in February')]
-EXTRAV=[('stoich-new-tracks-reel','STOICH - New tracks (reel)'),('DgkBaP7x-Ob','STOICH - Operation W-E-I-R-D-O (edit)'),('confusion-tribute','O.T.M. - A tribute to conFUSION')]  # used in news posts only
+EXTRAV=[('stoich-new-tracks-reel','STOICH - New tracks (reel)'),('DgkBaP7x-Ob','STOICH - Operation W-E-I-R-D-O (edit)'),('confusion-tribute','Offbeat Turntable Mechanics - A tribute to conFUSION')]  # used in news posts only
 def igp():
     o=''
     for k,p in enumerate(IG):
@@ -246,13 +246,13 @@ What is gone: cookies, tracking and forms. Videos only load after your click.
 This is an archive, not a shop. Have a look around, and if something is missing or wrong, let us know.''')
 P[90003]=dict(id=90003,slug='a-tribute-to-confusion',date='2026-12-24',title='A tribute to conFUSION',cat='sv',cover='Bilder/04_People/confusion8-02.webp',tracks=[],intro='''It is about time to give this party series the tribute it deserves.
 
-conFUSION was founded by O.T.M. (Smoke, Why? and XNDL) together with their friends from the drum & bass crew NME Click from Ulm. The first flyer says 10 September 1999, Kerosin, Augsburg. The last one in our archive is from October 2007.
+conFUSION was founded by O.T.M., the Offbeat Turntable Mechanics (Smoke, Why? and XNDL), together with their friends from the drum & bass crew NME Click from Ulm. The first flyer says 10 September 1999, Kerosin, Augsburg. The last one in our archive is from October 2007.
 
 Drum & bass, underground hip hop, raggacore, jungle, dancehall and live acts, all in one night. The hardest sound we could get, no compromise, and musically anything was possible. There were always guests from the OFFBEATERS and SUBVERSIV*REC. circle, and they always played live. Every event was one of a kind.
 
-100% independent. We rented the clubs and we booked the acts. In the end 500 to 600 people came every night. The photo flyers were militant and provocative, and the after parties were legendary.
+100% independent. We rented the clubs and we booked the acts. The photo flyers were militant and provocative, and the after parties were legendary.
 
-All the sound in this video was recorded live at conFUSION parties. Every rap you hear is by MC Marvelous. The Zürich footage in between shows O.T.M. on their own, live at Sihl City in 2003.
+All the sound in this video was recorded live at conFUSION parties. Every rap you hear is by MC Marvelous. The Zürich footage in between shows the Offbeat Turntable Mechanics on their own, live at Sihl City in 2003.
 
 The parties we still have on record:
 10.09.1999 Kerosin, Augsburg
