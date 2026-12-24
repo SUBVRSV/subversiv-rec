@@ -63,5 +63,5 @@ STOICH New Tracks, Relaunch Reel REAL PEOPLE, OTM Reel (Originalton), OTM Reel 2
 - Video „OTM conFUSION Long Version“ (2:20, Ton komplett live von conFUSION-Partys, alle Raps MC Marvelous). Vorschau liegt in Drive unter Video.
 - Gründer der Reihe: O.T.M. (Smoke, Why?, XNDL) mit der befreundeten Drum-and-Bass-Crew NME Click aus Ulm (Splendid, Bootlek, Grim Reaper, MC Marvelous).
 - Flyer vom 14.09.2001 (Living) absichtlich nicht im Video und nicht in der News.
-- conFUSION fand nicht in Zürich statt. Zürich (Sihl City 2003) war nur O.T.M., im Video steht es deshalb als eigenes Kapitel.
+- conFUSION fand nicht in Zürich statt. Zürich (Sihl City 2003) war nur O.T.M., im Video steht es als eigenes Kapitel. Weitere Sihl-Aufnahmen dienen dort auch als neutrales Bewegtbild ohne conFUSION-Datum (mit XNDL so abgesprochen).
 - Geplant ist ein eigenes Video zu SUBVERSION: der noch härtere Nachfolger von conFUSION, initiiert von XNDL zusammen mit Loki und Karl Kartner (Breakcore, Raggacore, Darkside Drum and Bass). Aufnahmen liegen auf Mixcloud, dafür wird die Originaldatei von XNDL gebraucht. Subversion-Material (Trailer Vol. 2, Fotos cocane-subversion-20060909) ist dafür reserviert.
