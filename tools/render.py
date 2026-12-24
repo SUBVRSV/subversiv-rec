@@ -248,11 +248,11 @@ P[90003]=dict(id=90003,slug='a-tribute-to-confusion',date='2026-12-24',title='A 
 
 conFUSION was founded by O.T.M. (Smoke, Why? and XNDL) together with their friends from the drum & bass crew NME Click from Ulm. The first flyer says 10 September 1999, Kerosin, Augsburg. The last one in our archive is from October 2007.
 
-Drum & bass, underground hip hop, raggacore, jungle, dancehall and live acts, all in one night. The hardest sound we could get, no compromise, and musically anything was possible. There were always guests from the OFFBEATERS and SUBVERSIV*REC. circle, and they always played live.
+Drum & bass, underground hip hop, raggacore, jungle, dancehall and live acts, all in one night. The hardest sound we could get, no compromise, and musically anything was possible. There were always guests from the OFFBEATERS and SUBVERSIV*REC. circle, and they always played live. No two parties were the same.
 
 100% independent. We rented the clubs and we booked the acts. In the end 500 to 600 people came every night. The photo flyers were militant and provocative, and the after parties were legendary.
 
-All the sound in this video was recorded live at conFUSION parties. Every rap you hear is by MC Marvelous.
+All the sound in this video was recorded live at conFUSION parties. Every rap you hear is by MC Marvelous. The Zürich footage in between shows O.T.M. on their own, live at Sihl City in 2003.
 
 The parties we still have on record:
 10.09.1999 Kerosin, Augsburg
