@@ -207,10 +207,35 @@ def player(rid,ti):
     r=[r for r in R if r['id']==rid][0];return '<section class="mus"><a class="sq" href="{{u:release/%s/}}">%s</a><div><h2>%s</h2>%s</div></section>'%(r['slug'],cover(r),E_(r['artist']+' - '+r['title']),tl(r))
 page('music/','Music & videos','Listen to XNDL, STOICH, O.T.M. and Drunken Child.',h1('Music &amp; videos','Press play next to a track. Videos start after a click.')+player(2289,'')+player(2271,'')+player(2278,'')+player(2263,'')+'<section><h2>Complete albums on Bandcamp</h2><div class="embs">%s</div></section>'%''.join(bc(i,BCN[i]) for i in ['731008013','4052991193','993547199','2029605769','1513443736','2381009835','2876993078','1217097490'])+'<section><h2>Videos</h2><div class="embs">%s</div></section>'%''.join(yt(v[0],v[1]) for v in YT))
 # ---- galleries
+# taken off the SUBVRSV*RTS page on Tom's request (2026-12-25); sources stay in src, delete a name here to bring a picture back
+ARTS_OFF={
+ '00-c-stoich-divers',
+ '04-synth-puppet',
+ '14-not-supporting-artists',
+ '16-stoich-skeletons',
+ '17-rescue-clown',
+ '19-headphones',
+ '21-stoich-forest-skull',
+ '24-subvrsv-gentlemen',
+ 'kopie-von-subversivarts-stoich-teaser01',
+ 'subversivarts-ad01-thinker',
+ 'subversivarts-hardworking',
+ 'subversivarts-hope-dies-last',
+ 'subversivarts-lonely-1',
+ 'subversivarts-stoich-sitout-1',
+ 'subversivarts-winner',
+ 'subversivarts-ww4',
+ 'subvrsv-master-himself-e-e',
+ 'xndl-film-noir-jesus-stands-in-front-of-a-church-creepy-dark-su-1eac87',
+ 'clown-01-portrait-e',
+ '02-planter-02',
+ '11-robots-01',
+ '20-apes-02',
+}
 def gal(folder,pre,skip=()):
     o='';n=0
     for f in sorted(os.listdir(SRC+'Bilder/'+folder)):
-        if any(s in f for s in skip): continue
+        if any(s in f for s in skip) or slug(f[:-5]) in ARTS_OFF: continue
         n+=1;s=SRC+'Bilder/'+folder+'/'+f;w,h=Image.open(s).size;k='img/%s/%s'%(pre,slug(f[:-5]))
         o+='<a href="%s"><img src="%s" width="%d" height="%d" loading="lazy" decoding="async" alt="%s"></a>'%(im(s,k+'.webp',1200,80,0),im(s,k+'-s.webp',420,72,250,42),w,h,E_({'arts':'Artwork','flyers':'Flyer or artwork','people':'Photo','prints':'Print, canvas or object','vinyl':'Rejection Of Pleasure, vinyl and tape'}[pre]+' %d'%n))
     return '<div class="gal">%s</div>'%o
