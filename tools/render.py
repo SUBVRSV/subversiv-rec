@@ -361,6 +361,6 @@ for i in NEWS: IX.append(['News',P[i]['title'],'','news/%s/'%P[i]['slug'],''])
 header();footer()
 
 # ---- umbrella page for subvrsv.de (draft lives in /subvrsv/ until the domain is moved)
-KL=dict(A1='%.4f'%_w('SUBVRSV*RTS'),A2='%.4f'%_w('NOISE FOR'),A3='%.4f'%_w('THE EYES,'),A6='%.4f'%_w('ALL BY XNDL.'),A4='%.4f'%_w('PICTURES FOR'),A5='%.4f'%_w('THE EARS.'),W1='%.4f'%_w('SUBVERSIV*REC.'),W2='%.4f'%_w('SUBVRSV*RTS'),W3='%.4f'%(_w('STOICH')+_w('XNDL')+.28),W4='%.4f'%_w('GREIF*XPEDITION'),I1='img/poster.webp',I2='img/k/arts-eye2.webp',I3='img/k/stoich.webp',I4='img/k/xndl.webp',I5='img/k/greif-logo2.webp')
-im(SRC+'Bilder/02_SUBVRSV-ARTS/SUBVRSV-eye-man.png','img/k/arts-eye2.webp',600,78)
+KL=dict(A1='%.4f'%_w('SUBVRSV*RTS'),A2='%.4f'%_w('NOISE FOR'),A3='%.4f'%_w('THE EYES,'),A6='%.4f'%_w('ALL BY XNDL.'),A4='%.4f'%_w('PICTURES FOR'),A5='%.4f'%_w('THE EARS.'),W1='%.4f'%_w('SUBVERSIV*REC.'),W2='%.4f'%_w('SUBVRSV*RTS'),W3='%.4f'%(_w('STOICH')+_w('XNDL')+.28),W4='%.4f'%_w('GREIF*XPEDITION'),I1='img/poster.webp',I2='img/k/arts-goat.webp',I3='img/k/stoich.webp',I4='img/k/xndl.webp',I5='img/k/greif-logo2.webp')
+im(SRC+'Bilder/10_Instagram-Artworks/02-subvrsv-propaganda.webp','img/k/arts-goat.webp',600,78)
 im(ROOT+'greif-logo.png','img/k/greif-logo2.webp',600,86)
