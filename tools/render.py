@@ -197,7 +197,7 @@ for a in ART:
     if vs: b+='<section><h2>Videos</h2><div class="embs">%s</div></section>'%''.join(yt(v[0],v[1]) for v in vs)
     if n=='STOICH':
         g=''
-        for f in ['10_Instagram-Artworks/00-stoich-mushroom-heads','05_STOICH/stoich-record-suit','10_Instagram-Artworks/05-stoich-eye-man','10_Instagram-Artworks/06-stoich-carrot-feet','10_Instagram-Artworks/16-stoich-skeletons','10_Instagram-Artworks/21-stoich-forest-skull','12_Instagram-Vinyl/00-vinyl-set','12_Instagram-Vinyl/08-tapes']:
+        for f in ['10_Instagram-Artworks/00-stoich-mushroom-heads','05_STOICH/stoich-record-suit','10_Instagram-Artworks/05-stoich-eye-man','10_Instagram-Artworks/06-stoich-carrot-feet','10_Instagram-Artworks/00-a-stoich-pilgrims','10_Instagram-Artworks/00-b-stoich-robot-01','12_Instagram-Vinyl/00-vinyl-set','12_Instagram-Vinyl/08-tapes']:
             q=SRC+'Bilder/'+f+'.webp';w_,h_=Image.open(q).size;d_,m_=f.split('/');k='img/%s/%s'%({'10_Instagram-Artworks':'arts','05_STOICH':'stoich','12_Instagram-Vinyl':'vinyl'}[d_],slug(m_));g+='<a href="%s"><img src="%s" width="%d" height="%d" loading="lazy" decoding="async" alt="%s"></a>'%(im(q,k+'.webp',1200,80,0),im(q,k+'-s.webp',420,72,250,42),w_,h_,'Rejection Of Pleasure, vinyl and tape' if 'Vinyl' in d_ else 'STOICH artwork by XNDL')
         b+='<section class="qs"><blockquote>%s</blockquote><p>Drunken Child &amp; XNDL</p></section><section><h2>Artwork</h2><div class="gal">%s</div><p class="c"><a class="btn" href="{{u:arts/}}">More from SUBVRSV*RTS</a></p></section>'%('We’re not just making music; we’re crafting an experience. We want to engage our audience on a profound level, sparking conversations and emotions through our sonic expressions.',g)
     if n in PIC: SHARE['artist/%s/'%a['slug']]=PIC[n]
@@ -243,7 +243,7 @@ page('arts/','SUBVRSV*RTS','SUBVRSV*RTS is the label of XNDL for concept art, vi
 page('flyers/','Flyers & artwork','Flyers, banners and artwork from the archive.',h1('Flyers &amp; artwork')+gal('03_Flyer-Artwork','flyers'))
 page('people/','People','Photos from the SUBVERSIV*REC. years.',h1('People','Thanks to all of you for the good times and all the memories… in the end that´s all what remains')+gal('04_People','people'))
 # ---- news
-THUMB={'hacked':'Bilder/10_Instagram-Artworks/01-vobis-numquam-subditus-ero.webp','new-project-with-drunken-child':ROOT+'yt/n0SIcuJgFyw.jpg','offbeaters-website':'Bilder/10_Instagram-Artworks/24-subvrsv-gentlemen.webp','subversiv-rec-on-spotify':'Bilder/10_Instagram-Artworks/19-headphones.webp','offbeats-update-june':'Bilder/10_Instagram-Artworks/02-subvrsv-propaganda.webp'}
+THUMB={'hacked':'Bilder/10_Instagram-Artworks/01-vobis-numquam-subditus-ero.webp','new-project-with-drunken-child':ROOT+'yt/n0SIcuJgFyw.jpg','offbeaters-website':'Bilder/10_Instagram-Artworks/11-xndl-nostalgie.webp','subversiv-rec-on-spotify':'Bilder/02_SUBVRSV-ARTS/SUBVRSV-eye-man.png','offbeats-update-june':'Bilder/10_Instagram-Artworks/02-subvrsv-propaganda.webp'}
 for _p in P.values():
     for _k,_v in THUMB.items():
         if _p['slug'].startswith(_k): _p['cover']=_v;print('news image',_p['slug'])
