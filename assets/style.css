@@ -208,3 +208,8 @@ header:has(.open){background:#000}
 .wst{display:grid;grid-template-columns:1.28fr 1fr;gap:44px;align-items:start}.wst img{width:100%;height:auto;display:block}.wst .letters{width:100%;margin:0}.wst .fit{margin:0!important}.wst .fit+.fit{margin-top:14px!important}.qs{text-align:center}.qs blockquote{margin:0 auto;max-width:980px;font:400 clamp(28px,4vw,54px)/1.06 Anton,Impact,sans-serif;color:var(--red);text-transform:uppercase;letter-spacing:0}.qs p{margin:22px 0 0}@media(max-width:860px){.wst{grid-template-columns:1fr;gap:20px}}
 @media(min-width:861px){.grid.five{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .ah.pic.cut{grid-template-columns:330px 1fr;gap:56px}.ah.pic.cut>img{width:100%;height:auto}.nt .tl+p{margin-top:18px}@media(max-width:860px){.ah.pic.cut{grid-template-columns:1fr;gap:28px}.ah.pic.cut>img{width:230px}}
+
+/* buttons: small and outlined like .back, several fit in one row on a phone */
+.btn{font-size:14px;line-height:1.3;padding:8px 13px;margin:0 8px 8px 0}
+.btn:not(.what .btn,.band .btn,.mo .btn){background:#000;border:1px solid var(--red)}
+.btn:not(.what .btn,.band .btn,.mo .btn):hover{background:var(--red);color:#fff}
