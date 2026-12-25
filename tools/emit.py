@@ -73,6 +73,7 @@ def site():
         if not path: x=x.replace('{{u:}}','./')
         x=re.sub(r'\{\{u:([^}]*)\}\}',lambda m:(rel+m[1]) or './',x);x=re.sub(r'\{\{[im]:([^}]*)\}\}',lambda m:rel+m[1],x)
         x=x.replace('href="%s"'%(rel+path),'href="%s" aria-current="page"'%(rel+path)) if path else x
+        x=re.sub(r'(<a class="btn"[^>]*>)([^<]* on )(Spotify|Apple Music|Amazon Music|Bandcamp|Subvert|Discogs|Instagram)(?=</a>)',r'\1<span class="vh">\2</span>\3',x)  # buttons show only the service, screen readers get the full text
         x=re.sub(r'<a ((?:[^>]*? )?)href="(https?://(?!subvrsv\.(?:github\.io|de)/)[^"]*)"',r'<a \1target="_blank" rel="noopener" href="\2"',x)
         return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>%s</title><meta name="description" content="%s">%s<meta property="og:title" content="%s"><meta name="theme-color" content="#000000">%s<link rel="stylesheet" href="%sassets/style.css?v=VER_"></head><body class="%s">%s<script>window.SVURL=p=>"%s"+p</script><script src="%sassets/search.js?v=VER_"></script><script src="%sassets/app.js?v=VER_"></script></body></html>'.replace('VER_',VER)%(E_(g['title']+(' | Abstract hip hop label archive' if not path else ' | SUBVERSIV*REC.')),E_(g['desc']),'<meta name="robots" content="noindex">' if WIP or g.get('noindex') else '',E_(g['title']),meta(path,g,rel),rel,g['cls'] or 'sub-page',x,rel,rel,rel)
     for p,g in PG.items(): w(p+'index.html',doc(p,g,p.count('/')))
