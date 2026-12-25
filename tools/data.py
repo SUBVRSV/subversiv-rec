@@ -289,7 +289,9 @@ Chryso|986467|Chryso|
 The Mole|214930|The Mole|2340,2187"""
 
 # streaming links: release key -> (Spotify album, Apple Music album, Amazon Music address); None = not found there
-# checked 2026-12-25 by title, artist and year. UAR (Extended Edition) is only on Subvert (SUBV in render.py)
+# checked 2026-12-25 by title, artist and year. Left out on purpose because Spotify plays (almost) nothing of them:
+# Atomik Age, Offbeats 3.0, Goose Bumps 4.0, Lipstick Of The Reddest Color. Farewell Archetypes 1 and 2 are one album there.
+# UAR (Extended Edition) is only on Subvert (SUBV in render.py)
 STREAM={
  'stoich-bibbity':('1G6wCa6n5gtypv3KkC3tsF', 'bibbity-single/1777552549', None),
  'stoich-down-south':('7vmawIu20pQziF0XHS5koq', 'down-south-feat-drunken-child-xndl-remix-vinyl-version/1734360809', None),
@@ -300,24 +302,24 @@ STREAM={
  2255:('6G09CFKtIhlPL9HHOweQCc', 'number-3-on-the-phone/1695602835', 'https://www.amazon.com/music/player/albums/B00860RSLU'),
  2243:('2xAgRepcQmOk1lIgezU8GF', None, 'https://www.amazon.com/dp/B0010GKDKU'),
  2241:(None, 'atomik-age/1730628800', 'https://www.amazon.com/music/player/albums/B0CV7J2ZJJ'),
- 2237:(None, None, 'https://music.amazon.com/albums/B00OKGDZ7A'),
+ 2237:('6iW1PGL6Tlzx7Cs9mFYx3O', None, 'https://music.amazon.com/albums/B00OKGDZ7A'),
  2235:('3hh0R9pLuqxxv9d8aSLICB', 'sound-advice/1694116396', None),
  2231:('1z00XkhOIDg3tDHHwnJSgj', 'boss-hogs/650227723', 'https://www.amazon.com/dp/B00CWLNEF8'),
  2225:('7ulzHSTdYsflAafCNMiNbD', 'sloppy-doctor/327875653', 'https://www.amazon.com/dp/B000S51TSO'),
  2187:('4fNKl8XwzncCtmUA3suGZP', 'war-time-theme-songs-for-the-modern-ego/518972707', 'https://www.amazon.com/dp/B007U74Y08'),
  2176:('4x9jAZZwC2b8uENQowUa2w', 'tenth-street-and-clarence/327876749', 'https://www.amazon.com/dp/B000SY5FBC'),
  2140:('3oQGw7G0rLnVwANWzeCsoK', 'adopted-by-aliens/1693521100', None),
- 2258:(None, 'plot-against-theme/1601288562', 'https://www.amazon.com/dp/B07Z847VFM'),
+ 2258:('5I5CEai7rJSBjjjE08H1K0', 'plot-against-theme/1601288562', 'https://www.amazon.com/dp/B07Z847VFM'),
  2253:('26R790ClfjrJqgQdMt9jiK', 'wooden-cast/1119410899', 'https://www.amazon.com/dp/B01GGU3O0U'),
- 2135:('5dKCqaqZvPeipi8DJZwvMa', None, None),
- 2372:('6930SQC4cXMQ9pAlTW1Nvv', None, None),
- 2375:('6Twj5JXO0olA28d6bOj8lx', None, None),
  2337:('0Qqu5i4stUIkPDsO5tJbA6', 'calderas-of-mind/1674708467', 'https://www.amazon.de/dp/B00R3JAR4A'),
- 'rushya-a-modern-day-mccarthy':('6vzB3jpGgE8nMyo3Ks9Em6', None, 'https://www.amazon.com/dp/B001668VO4'),
+ 'rushya-a-modern-day-mccarthy':('6vzB3jpGgE8nMyo3Ks9Em6','a-modern-day-mccarthy/262419802', 'https://www.amazon.com/dp/B001668VO4'),
+ 2215:('6iW1PGL6Tlzx7Cs9mFYx3O',None,'https://music.amazon.com/albums/B00OKGDZ7A'),
+ 2180:('5xpzmQhfJkpONrT1s2ahm8','local-only/1105842135',None),
+ 2185:('1TRl9ZktueroIAAcuou50B',None,None),
  2271:('3wGyhhYKCkIjNaLoEWeeo1', 'mmxiv/1509440066', 'https://www.amazon.com/dp/B087G5ZQYJ'),
  'xndl-schattenwelten':('3IaxLRvRcmvWBrlgV8cnbx', 'schattenwelten/1612036277', None),
  2284:('6XhJ1ePdcKNh3nuqC0MeZt', 'stoich-instrumentals-1-instrumental-version-ep/1643182603', None),
- 'stoich-xndl-rejection-of-pleasure-instrumentals-i':(None, 'rejection-of-pleasure-instrumentals-i/1731002964', 'https://music.amazon.com/albums/B0CVFXL3N3'),
+ 'stoich-xndl-rejection-of-pleasure-instrumentals-i':('5H2B3WHysIJdykv07vtL57', 'rejection-of-pleasure-instrumentals-i/1731002964', 'https://music.amazon.com/albums/B0CVFXL3N3'),
  'xndl-uar':(None, 'uar-ep/1775716196', None),
  'xndl-bibbity':(None, 'bibbity-instrumental-version-single/1747669444', None),
  'xndl-schoenheit':('1vk6JAZTeQnm3s7oqTJ81O', 'schoenheit-single/1866306101', None),
