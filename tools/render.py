@@ -244,7 +244,7 @@ What is new: every artist now has a page of their own, with releases, tracks and
 What is gone: cookies, tracking and forms. Videos only load after your click.
 
 This is an archive, not a shop. Have a look around, and if something is missing or wrong, let us know.''')
-P[90003]=dict(id=90003,slug='a-tribute-to-confusion',date='2026-12-24',title='A tribute to conFUSION',cat='sv',cover='Bilder/04_People/DSC00664.webp',tracks=[],intro='''It is about time to give this party series the tribute it deserves.
+P[90003]=dict(id=90003,slug='a-tribute-to-confusion',date='2026-12-24',title='A tribute to conFUSION',cat='sv',cover='Bilder/04_People/P1010163.webp',tracks=[],intro='''It is about time to give this party series the tribute it deserves.
 
 conFUSION was founded by O.T.M., the Offbeat Turntable Mechanics (Smoke, Why? and XNDL), together with their friends from the drum & bass crew NME Click from Ulm. The first flyer says 10 September 1999, Kerosin, Augsburg. The last one in our archive is from October 2007.
 
