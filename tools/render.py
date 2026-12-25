@@ -3,7 +3,7 @@ E_=esc
 WIP=False
 IG=json.load(open('/home/claude/sv/ig/posts.json'))  # all posts of @xndl, newest first, filled by tools/insta_posts.py
 # Instagram´ism videos: (file in ig/video without extension, title). Newest first. Rule: only posts/stories tagged #xndl #subversivrec #subversivrts #stoichproject
-IGV=[('DE2lAtYMO-n','XNDL - Nostalgie'),('DEr5UeAsk19','XNDL - Solitary'),('DNb0VlgMT9C','XNDL - Death in February')]
+IGV=[('confusion-tribute','Offbeat Turntable Mechanics - A tribute to conFUSION'),('DE2lAtYMO-n','XNDL - Nostalgie'),('DEr5UeAsk19','XNDL - Solitary'),('DNb0VlgMT9C','XNDL - Death in February')]
 EXTRAV=[('stoich-new-tracks-reel','STOICH - New tracks (reel)'),('DgkBaP7x-Ob','STOICH - Operation W-E-I-R-D-O (edit)'),('confusion-tribute','Offbeat Turntable Mechanics - A tribute to conFUSION')]  # used in news posts only
 def igp():
     o=''
@@ -262,6 +262,7 @@ The parties we still have on record:
 09.02.2001 Kerosin, Augsburg
 14.09.2001 Living
 27.07.2002 Kantine, Augsburg
+01.03.2003 Kantine, Augsburg
 20.12.2003 Kantine, Augsburg
 04.06.2004 Kerosin, Augsburg (five years of conFUSION)
 16.05.2007 Kantine, Augsburg (feat. Panacea)
